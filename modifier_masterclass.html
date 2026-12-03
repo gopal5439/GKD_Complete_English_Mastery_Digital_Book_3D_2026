@@ -1,0 +1,3371 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="rgb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modifier Masterclass Pro — 3D Grammar & Interactive Studio</title>
+<!-- Google Fonts with graceful offline system fallbacks -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================================================
+     1. CSS VARIABLES & 3-THEME SYSTEM (Real RGB, Crisp White, Midnight Dark)
+     ========================================================================== */
+  :root {
+    --font-bn: 'Tiro Bangla', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', Georgia, serif;
+    --font-en: 'Times New Roman', Times, Georgia, serif;
+    --font-ui: 'Tiro Bangla', 'Hind Siliguri', system-ui, sans-serif;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 9px;
+    --transition-smooth: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Theme 1: Real RGB (True animated neon spectrum borders & glassmorphism) */
+  [data-theme="rgb"] {
+    --bg-primary: #050711;
+    --bg-secondary: rgba(12, 17, 34, 0.84);
+    --bg-card: rgba(16, 22, 44, 0.88);
+    --bg-elevated: rgba(25, 34, 65, 0.94);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-primary: #00f5d4;
+    --accent-secondary: #ff2a85;
+    --accent-tertiary: #9b5de5;
+    --accent-gold: #fee440;
+    --border-subtle: rgba(0, 245, 212, 0.32);
+    --shadow-3d: 0 5px 0 #02040a, 0 12px 24px rgba(0, 245, 212, 0.18);
+    --shadow-3d-hover: 0 8px 0 #02040a, 0 16px 32px rgba(255, 42, 133, 0.32);
+    --card-glow: 0 10px 35px rgba(0, 245, 212, 0.09);
+    --gap-bg: rgba(0, 245, 212, 0.11);
+    --gap-border: #00f5d4;
+    --hint-bg: rgba(254, 228, 64, 0.14);
+    --hint-text: #fee440;
+    --ans-bg: rgba(0, 245, 212, 0.16);
+    --ans-text: #00f5d4;
+    --exp-bg: rgba(155, 93, 229, 0.22);
+    --exp-text: #f1f5f9;
+  }
+
+  /* Theme 2: Crisp White (High-contrast Academic Light Mode) */
+  [data-theme="white"] {
+    --bg-primary: #f4f7fb;
+    --bg-secondary: rgba(255, 255, 255, 0.95);
+    --bg-card: #ffffff;
+    --bg-elevated: #eef2f8;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --accent-primary: #1d4ed8;
+    --accent-secondary: #0f766e;
+    --accent-tertiary: #7e22ce;
+    --accent-gold: #b45309;
+    --border-subtle: #cbd5e1;
+    --shadow-3d: 0 4px 0 #cbd5e1, 0 8px 18px rgba(15, 23, 42, 0.08);
+    --shadow-3d-hover: 0 7px 0 #94a3b8, 0 14px 24px rgba(29, 78, 216, 0.16);
+    --card-glow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    --gap-bg: #eff6ff;
+    --gap-border: #2563eb;
+    --hint-bg: #fef3c7;
+    --hint-text: #92400e;
+    --ans-bg: #dcfce7;
+    --ans-text: #166534;
+    --exp-bg: #f3e8ff;
+    --exp-text: #3b0764;
+  }
+
+  /* Theme 3: Midnight Dark (Sleek Slate Mode) */
+  [data-theme="dark"] {
+    --bg-primary: #0b1120;
+    --bg-secondary: rgba(23, 33, 54, 0.94);
+    --bg-card: #162033;
+    --bg-elevated: #1f2d47;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-primary: #38bdf8;
+    --accent-secondary: #34d399;
+    --accent-tertiary: #c084fc;
+    --accent-gold: #fbbf24;
+    --border-subtle: #334155;
+    --shadow-3d: 0 4px 0 #060a12, 0 8px 20px rgba(0, 0, 0, 0.38);
+    --shadow-3d-hover: 0 7px 0 #060a12, 0 14px 26px rgba(56, 189, 248, 0.22);
+    --card-glow: 0 6px 24px rgba(0, 0, 0, 0.28);
+    --gap-bg: rgba(56, 189, 248, 0.12);
+    --gap-border: #38bdf8;
+    --hint-bg: rgba(251, 191, 36, 0.14);
+    --hint-text: #fbbf24;
+    --ans-bg: rgba(52, 211, 153, 0.15);
+    --ans-text: #34d399;
+    --exp-bg: rgba(192, 132, 252, 0.16);
+    --exp-text: #e2e8f0;
+  }
+
+  /* ==========================================================================
+     2. BASE, TYPOGRAPHY & REAL RGB ANIMATIONS
+     ========================================================================== */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-bn);
+    line-height: 1.78;
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* Real RGB Ambient Mesh & Animated Neon Spectrum */
+  [data-theme="rgb"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 10% 15%, rgba(0, 245, 212, 0.13), transparent 36%),
+      radial-gradient(circle at 90% 22%, rgba(255, 42, 133, 0.13), transparent 38%),
+      radial-gradient(circle at 50% 85%, rgba(155, 93, 229, 0.15), transparent 44%);
+    z-index: -2;
+    pointer-events: none;
+    animation: rgbAmbientPulse 10s ease-in-out infinite alternate;
+  }
+
+  @keyframes rgbAmbientPulse {
+    0% { opacity: 0.72; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.04); }
+  }
+
+  @keyframes rgbBorderFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .en-text {
+    font-family: var(--font-en);
+    letter-spacing: 0.015em;
+  }
+
+  /* Real RGB Animated Card Rim */
+  .rgb-rim {
+    position: relative;
+  }
+
+  [data-theme="rgb"] .rgb-rim::before {
+    content: "";
+    position: absolute;
+    inset: -1.5px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(120deg, #00f5d4, #00bbf9, #9b5de5, #ff2a85, #fee440, #00f5d4);
+    background-size: 300% 300%;
+    animation: rgbBorderFlow 6s linear infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ==========================================================================
+     3. LASER LIGHT TRAIL OVERLAY CANVAS
+     ========================================================================== */
+  #laserCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ==========================================================================
+     4. AUTO-HIDING STICKY TOP RIBBON & HAMBURGER DRAWER
+     ========================================================================== */
+  .top-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--bg-secondary);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+    padding: 0.65rem 1.25rem;
+  }
+
+  .top-header.header-hidden {
+    transform: translateY(-105%);
+  }
+
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #00f5d4, #9b5de5, #ff2a85);
+    background-size: 200% 200%;
+    animation: rgbBorderFlow 5s ease infinite;
+    box-shadow: 0 4px 14px rgba(0, 245, 212, 0.3);
+  }
+
+  .brand-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  /* Tactile 3D Button System: Elevates cleanly on hover/touch, strictly NO tilt/skew */
+  .btn-3d {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.48rem 0.88rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-family: var(--font-bn);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-3d);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    text-decoration: none;
+  }
+
+  .btn-3d:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-3d-hover);
+    border-color: var(--accent-primary);
+  }
+
+  .btn-3d:active {
+    transform: translateY(1px);
+  }
+
+  .btn-3d.active-pill {
+    background: var(--accent-primary);
+    color: #051018;
+    border-color: var(--accent-primary);
+    font-weight: 700;
+  }
+
+  [data-theme="white"] .btn-3d.active-pill {
+    color: #ffffff;
+  }
+
+  /* 3-Line Hamburger Button */
+  .hamburger-btn {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .hamburger-line {
+    width: 20px;
+    height: 2.5px;
+    background-color: var(--text-primary);
+    border-radius: 2px;
+  }
+
+  /* Navigation Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.68);
+    backdrop-filter: blur(4px);
+    z-index: 1100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(350px, 88vw);
+    height: 100vh;
+    background: var(--bg-card);
+    border-left: 1px solid var(--border-subtle);
+    z-index: 1200;
+    transform: translateX(102%);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-y: auto;
+  }
+
+  .nav-drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.94rem;
+    border: 1px solid var(--border-subtle);
+    transition: var(--transition-smooth);
+  }
+
+  .drawer-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  /* ==========================================================================
+     5. MAIN LAYOUT & HERO + 3D SYNTAX ORBIT VISUALIZER
+     ========================================================================== */
+  .main-container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 5.8rem 1.15rem 4rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 1.5rem;
+    align-items: stretch;
+    margin-bottom: 2.5rem;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hero-card, .orbit-3d-card {
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: 1.85rem;
+    box-shadow: var(--card-glow);
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    background: var(--gap-bg);
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.65rem, 3.4vw, 2.55rem);
+    line-height: 1.28;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero-desc {
+    color: var(--text-secondary);
+    font-size: 1.04rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 1.2rem;
+  }
+
+  .stat-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 0.9rem;
+  }
+
+  .stat-num {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  /* Interactive 3D Canvas Container */
+  .orbit-3d-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+  }
+
+  .canvas-3d-wrap {
+    position: relative;
+    width: 100%;
+    height: 310px;
+    border-radius: var(--radius-md);
+    background: radial-gradient(circle at center, rgba(0, 245, 212, 0.08), rgba(5, 7, 17, 0.92));
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  [data-theme="white"] .canvas-3d-wrap {
+    background: radial-gradient(circle at center, #e0f2fe, #f8fafc);
+  }
+
+  .canvas-3d-wrap:active {
+    cursor: grabbing;
+  }
+
+  #syntax3DCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .orbit-hud {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    font-size: 0.78rem;
+  }
+
+  .hud-pill {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    color: var(--accent-primary);
+    font-weight: 700;
+    pointer-events: auto;
+  }
+
+  .orbit-info-panel {
+    margin-top: 0.8rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border-left: 4px solid var(--accent-primary);
+    font-size: 0.92rem;
+  }
+
+  /* ==========================================================================
+     6. INTERACTIVE SENTENCE MODIFIER DISSECTOR LAB
+     ========================================================================== */
+  .lab-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--card-glow);
+  }
+
+  .dissect-stage {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 110px;
+    padding: 1.35rem;
+    margin: 1rem 0;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px dashed var(--accent-primary);
+  }
+
+  .word-chip {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-subtle);
+    cursor: pointer;
+    box-shadow: var(--shadow-3d);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .word-chip:hover {
+    transform: translateY(-3px);
+  }
+
+  .word-chip.role-pre {
+    border-color: #00f5d4;
+    background: rgba(0, 245, 212, 0.12);
+  }
+
+  .word-chip.role-head {
+    border-color: #fee440;
+    background: rgba(254, 228, 64, 0.16);
+  }
+
+  .word-chip.role-post {
+    border-color: #ff2a85;
+    background: rgba(255, 42, 133, 0.14);
+  }
+
+  .word-chip.role-sent {
+    border-color: #9b5de5;
+    background: rgba(155, 93, 229, 0.18);
+  }
+
+  [data-theme="white"] .word-chip.role-pre { border-color: #0284c7; background: #e0f2fe; }
+  [data-theme="white"] .word-chip.role-head { border-color: #d97706; background: #fef3c7; }
+  [data-theme="white"] .word-chip.role-post { border-color: #be185d; background: #fce7f3; }
+  [data-theme="white"] .word-chip.role-sent { border-color: #7e22ce; background: #f3e8ff; }
+
+  .chip-en {
+    font-family: var(--font-en);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .chip-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    margin-top: 0.2rem;
+    color: var(--text-secondary);
+  }
+
+  /* ==========================================================================
+     7. SECTION BLOCKS, RULE CARDS, TABLES & ERROR CLINIC
+     ========================================================================== */
+  .section-block {
+    margin-bottom: 3rem;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 2px solid var(--border-subtle);
+  }
+
+  .section-title {
+    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .step-badge {
+    background: var(--accent-primary);
+    color: #051018;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  [data-theme="white"] .step-badge {
+    color: #ffffff;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(315px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .rule-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem;
+    box-shadow: var(--card-glow);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .rule-card:hover {
+    border-color: var(--accent-primary);
+  }
+
+  .rule-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .rule-desc {
+    color: var(--text-secondary);
+    font-size: 0.97rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .example-box {
+    background: var(--bg-elevated);
+    border-left: 3.5px solid var(--accent-secondary);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    margin-top: 0.6rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+
+  .example-box:hover {
+    background: var(--gap-bg);
+  }
+
+  .example-en {
+    font-family: var(--font-en);
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    line-height: 1.55;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .mod-highlight {
+    color: var(--accent-primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 4px;
+  }
+
+  .example-reveal-panel {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--border-subtle);
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    display: none;
+    animation: fadeSlideDown 0.25s ease forwards;
+  }
+
+  .example-box.revealed .example-reveal-panel {
+    display: block;
+  }
+
+  .click-cue {
+    font-size: 0.78rem;
+    color: var(--accent-gold);
+    font-weight: 600;
+    margin-top: 0.35rem;
+    display: inline-block;
+  }
+
+  .example-box.revealed .click-cue {
+    display: none;
+  }
+
+  /* Responsive Table */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+    margin-bottom: 1.4rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+  }
+
+  th, td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.95rem;
+  }
+
+  th {
+    background: var(--bg-elevated);
+    color: var(--accent-primary);
+    font-weight: 700;
+  }
+
+  /* OSASCOMP Formula Bar */
+  .osascomp-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.85rem 0;
+  }
+
+  .osas-pill {
+    padding: 0.4rem 0.7rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    border: 1px solid var(--accent-primary);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .osas-pill strong {
+    color: var(--accent-secondary);
+    font-family: var(--font-en);
+    font-size: 0.98rem;
+  }
+
+  /* ==========================================================================
+     8. INTERACTIVE 20 PASSAGES ARENA & SELF-TEST SCOREBOARD
+     ========================================================================== */
+  .passage-toolbar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .passage-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+  }
+
+  .p-pill {
+    min-width: 38px;
+    height: 36px;
+    padding: 0 0.6rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+
+  .p-pill:hover, .p-pill.active {
+    background: var(--accent-primary);
+    color: #051018;
+    border-color: var(--accent-primary);
+    transform: translateY(-2px);
+  }
+
+  [data-theme="white"] .p-pill:hover,
+  [data-theme="white"] .p-pill.active {
+    color: #ffffff;
+  }
+
+  .passage-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem;
+    margin-bottom: 1.8rem;
+    box-shadow: var(--card-glow);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .passage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .passage-title-group h3 {
+    font-size: 1.28rem;
+    color: var(--accent-primary);
+    font-weight: 700;
+  }
+
+  .passage-title-group p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .passage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .passage-body {
+    font-family: var(--font-en);
+    font-size: 1.18rem;
+    line-height: 2.2;
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    padding: 1.35rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 1.25rem;
+  }
+
+  .gap-token {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    background: var(--gap-bg);
+    border: 1.5px solid var(--gap-border);
+    border-radius: 8px;
+    padding: 0.08rem 0.52rem;
+    margin: 0.12rem 0.15rem;
+    cursor: pointer;
+    font-size: 0.96rem;
+    vertical-align: baseline;
+    transition: var(--transition-smooth);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+
+  .gap-token:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 245, 212, 0.24);
+  }
+
+  .gap-letter {
+    font-family: var(--font-en);
+    font-weight: 700;
+    color: var(--accent-primary);
+  }
+
+  .gap-directive {
+    font-family: var(--font-en);
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  .gap-stage-badge {
+    font-family: var(--font-bn);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.08rem 0.42rem;
+    border-radius: 999px;
+    background: var(--bg-card);
+    color: var(--accent-gold);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .gap-token.stage-2, .gap-token.stage-3 {
+    background: var(--ans-bg);
+    border-color: var(--ans-text);
+  }
+
+  .gap-token.stage-2 .gap-answer-inline,
+  .gap-token.stage-3 .gap-answer-inline {
+    color: var(--ans-text);
+    font-weight: 700;
+    font-family: var(--font-en);
+    font-size: 1.04rem;
+  }
+
+  /* Self-Test Input inside Gap */
+  .self-test-input {
+    width: 135px;
+    padding: 0.16rem 0.45rem;
+    border-radius: 6px;
+    border: 1.5px solid var(--accent-primary);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-family: var(--font-en);
+    font-size: 0.94rem;
+    outline: none;
+  }
+
+  .self-test-input.correct-ans {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.18);
+  }
+
+  .self-test-input.wrong-ans {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.16);
+  }
+
+  .gap-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .gap-detail-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+
+  .gap-detail-card:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-2px);
+  }
+
+  .gap-detail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+  }
+
+  .detail-step-pill {
+    font-size: 0.76rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-weight: 700;
+    background: var(--gap-bg);
+    color: var(--accent-primary);
+  }
+
+  .reveal-block {
+    margin-top: 0.45rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    animation: fadeSlideDown 0.22s ease forwards;
+  }
+
+  .reveal-hint {
+    background: var(--hint-bg);
+    color: var(--hint-text);
+    border-left: 3px solid var(--hint-text);
+  }
+
+  .reveal-ans {
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    border-left: 3px solid var(--ans-text);
+    font-weight: 700;
+  }
+
+  .reveal-exp {
+    background: var(--exp-bg);
+    color: var(--exp-text);
+    border-left: 3px solid var(--accent-tertiary);
+  }
+
+  .passage-translation-box {
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px dashed var(--accent-secondary);
+    display: none;
+  }
+
+  .passage-translation-box.visible {
+    display: block;
+    animation: fadeSlideDown 0.25s ease forwards;
+  }
+
+  /* ==========================================================================
+     9. BOARD-STANDARD 20 MCQ QUIZ ARENA
+     ========================================================================== */
+  .mcq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 1.15rem;
+  }
+
+  .mcq-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--card-glow);
+  }
+
+  .mcq-q {
+    font-family: var(--font-en);
+    font-size: 1.06rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .mcq-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+  }
+
+  .mcq-opt-btn {
+    text-align: left;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-family: var(--font-en);
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+
+  .mcq-opt-btn:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-2px);
+  }
+
+  .mcq-opt-btn.opt-correct {
+    background: var(--ans-bg);
+    border-color: var(--ans-text);
+    color: var(--ans-text);
+    font-weight: 700;
+  }
+
+  .mcq-opt-btn.opt-wrong {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: #ef4444;
+    color: #fca5a5;
+  }
+
+  [data-theme="white"] .mcq-opt-btn.opt-wrong {
+    color: #b91c1c;
+  }
+
+  .mcq-exp {
+    margin-top: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background: var(--exp-bg);
+    color: var(--exp-text);
+    font-size: 0.9rem;
+    display: none;
+  }
+
+  .mcq-exp.visible {
+    display: block;
+    animation: fadeSlideDown 0.22s ease forwards;
+  }
+
+  /* Speak Icon Button */
+  .speak-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+    color: var(--accent-primary);
+    font-size: 0.82rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: var(--transition-smooth);
+  }
+
+  .speak-btn:hover {
+    background: var(--accent-primary);
+    color: #051018;
+  }
+
+  /* Toast Notification */
+  .toast-msg {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1.5px solid var(--accent-primary);
+    padding: 0.75rem 1.15rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-3d);
+    z-index: 2000;
+    font-size: 0.92rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: all 0.28s ease;
+  }
+
+  .toast-msg.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ==========================================================================
+     10. PRINT / PDF EXPORT STYLESHEET
+     ========================================================================== */
+  @media print {
+    .top-header, .nav-drawer, .drawer-backdrop, #laserCanvas,
+    .passage-toolbar, .passage-actions, .speak-btn, .click-cue, .toast-msg,
+    .orbit-3d-card {
+      display: none !important;
+    }
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 11pt;
+    }
+    .main-container {
+      padding: 0 !important;
+      max-width: 100% !important;
+    }
+    .hero-card, .rule-card, .passage-card, .gap-detail-card, .passage-body, .mcq-card {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: none !important;
+      break-inside: avoid;
+    }
+    .example-reveal-panel, .passage-translation-box, .mcq-exp {
+      display: block !important;
+      color: #1e293b !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .brand-sub { display: none; }
+    .btn-3d { padding: 0.42rem 0.65rem; font-size: 0.82rem; }
+    .passage-body { font-size: 1.06rem; line-height: 2.05; padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Laser Light Cursor/Touch Trail Canvas -->
+<canvas id="laserCanvas"></canvas>
+
+<!-- Auto-Hiding Top Ribbon -->
+<header class="top-header" id="topHeader">
+  <div class="header-inner">
+    <div class="brand-area">
+      <div class="brand-badge">M</div>
+      <div>
+        <div class="brand-title">Modifier Masterclass Pro</div>
+        <span class="brand-sub">3D Grammar Studio, Error Clinic ও ২০টি পূর্ণাঙ্গ প্যাসেজ</span>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <!-- 3-Theme Switcher -->
+      <button class="btn-3d active-pill" data-set-theme="rgb" onclick="setTheme('rgb')" title="Real RGB Neon Theme">RGB</button>
+      <button class="btn-3d" data-set-theme="white" onclick="setTheme('white')" title="Crisp White Theme">White</button>
+      <button class="btn-3d" data-set-theme="dark" onclick="setTheme('dark')" title="Midnight Dark Theme">Dark</button>
+
+      <!-- Laser Trail Toggle -->
+      <button class="btn-3d active-pill" id="laserToggleBtn" onclick="toggleLaser()" title="লেজার লাইট ট্রেইল চালু/বন্ধ করুন">✨ Laser</button>
+
+      <!-- Print / PDF Export -->
+      <button class="btn-3d" onclick="printFullGuide()" title="সম্পূর্ণ নোট ও উত্তর প্রিন্ট/PDF করুন">🖨️ Print</button>
+
+      <!-- 3-Line Hamburger Drawer Button -->
+      <button class="btn-3d hamburger-btn" onclick="toggleDrawer(true)" aria-label="মেনু খুলুন">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Drawer Backdrop & Side Navigation -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+<aside class="nav-drawer" id="navDrawer">
+  <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:0.8rem;">
+    <strong style="font-size:1.1rem; color:var(--accent-primary);">সূচিপত্র (Navigation)</strong>
+    <button class="btn-3d" onclick="toggleDrawer(false)">✕ বন্ধ</button>
+  </div>
+  <a href="#sec-3d-lab" class="drawer-link" onclick="toggleDrawer(false)">🌐 3D Syntax Orbit ও Sentence Dissector</a>
+  <a href="#sec-overview" class="drawer-link" onclick="toggleDrawer(false)">📌 ধাপ ১: পরিচিতি ও ৪টি অবস্থানগত শ্রেণি</a>
+  <a href="#sec-pre" class="drawer-link" onclick="toggleDrawer(false)">◀️ ধাপ ২: Pre-modifier ও OSASCOMP সূত্র</a>
+  <a href="#sec-post" class="drawer-link" onclick="toggleDrawer(false)">▶️ ধাপ ৩: Post-modifier ও Relative Clause</a>
+  <a href="#sec-nuances" class="drawer-link" onclick="toggleDrawer(false)">🩺 ধাপ ৪: Error Clinic ও সূক্ষ্ম ব্যাকরণ</a>
+  <a href="#sec-passages" class="drawer-link" onclick="toggleDrawer(false)">📝 ধাপ ৫: ২০টি অনুশীলন প্যাসেজ (২০০ গ্যাপ)</a>
+  <a href="#sec-mcq" class="drawer-link" onclick="toggleDrawer(false)">🏆 ধাপ ৬: ২০টি বোর্ড-মানের MCQ কুইজ</a>
+  <div style="margin-top:auto; padding-top:1rem; border-top:1px solid var(--border-subtle); font-size:0.86rem; color:var(--text-muted);">
+    💡 <strong>স্মার্ট টিপস:</strong> যেকোনো শূন্যস্থানে <strong>১ম ক্লিকে</strong> বাংলা সংকেত (Clue), <strong>২য় ক্লিকে</strong> উত্তর এবং <strong>৩য় ক্লিকে</strong> বিস্তারিত বাংলা ব্যাখ্যা দেখতে পাবেন।
+  </div>
+</aside>
+
+<!-- Main Content Container -->
+<main class="main-container">
+
+  <!-- HERO & INTERACTIVE 3D SYNTAX ORBIT VISUALIZER -->
+  <section class="hero-grid" id="sec-3d-lab">
+    <div class="hero-card rgb-rim">
+      <div class="hero-tag">🚀 সম্পূর্ণ অফলাইন-সক্ষম 3D ব্যাকরণ ও অনুশীলন স্টুডিও</div>
+      <h1 class="hero-title">Modifier Masterclass Pro: পরিপূর্ণ ব্যাকরণ, 3D ভিজ্যুয়ালাইজার ও ২০টি প্যাসেজ</h1>
+      <p class="hero-desc">
+        <strong>Modifier</strong> হলো এমন একটি শব্দ, শব্দগুচ্ছ (<span class="en-text">Phrase</span>) বা উপবাক্য (<span class="en-text">Clause</span>), যা কোনো <span class="en-text">Headword</span> (বিশেষত Noun, Pronoun, Verb, Adjective বা Adverb) অথবা সমগ্র বাক্যের আগে, মাঝে বা পরে বসে তার অর্থকে সুনির্দিষ্ট, সীমাবদ্ধ বা সমৃদ্ধ করে।
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+        <a href="#sec-passages" class="btn-3d active-pill">📝 ২০টি প্যাসেজ অনুশীলন</a>
+        <a href="#sec-dissector" class="btn-3d">🔬 Sentence Dissector Lab</a>
+        <button class="btn-3d" onclick="revealAllRuleExamples()">👁️ সব উদাহরণের ব্যাখ্যা দেখুন</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-num">3D Orbit</span>
+          <span class="stat-label">ঘুরিয়ে দেখুন Pre, Headword ও Post সম্পর্ক</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">১৮+ নিয়ম</span>
+          <span class="stat-label">OSASCOMP, Clause, Degree ও Error Clinic</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">২০০ গ্যাপ</span>
+          <span class="stat-label">২০টি পূর্ণাঙ্গ প্যাসেজ + Self-Test স্কোর</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">২০ MCQ</span>
+          <span class="stat-label">বোর্ড ও ভর্তি পরীক্ষার দ্রুত কুইজ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive 3D Syntax Orbit Canvas -->
+    <div class="orbit-3d-card rgb-rim">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+        <strong style="color:var(--accent-primary); font-size:1.05rem;">🌐 Interactive 3D Syntax Orbit</strong>
+        <button class="btn-3d" style="padding:0.25rem 0.6rem; font-size:0.78rem;" onclick="reset3DOrbit()">↺ রিসেট 3D</button>
+      </div>
+      <div class="canvas-3d-wrap" id="canvas3DWrap">
+        <canvas id="syntax3DCanvas"></canvas>
+        <div class="orbit-hud">
+          <span class="hud-pill">🖱️ ড্র্যাগ করে ঘোরান</span>
+          <span class="hud-pill">👆 নোডে ক্লিক করুন</span>
+        </div>
+      </div>
+      <div class="orbit-info-panel" id="orbitInfoPanel">
+        <strong style="color:var(--accent-primary);">কেন্দ্রীয় Headword (Noun/Verb):</strong> বাক্যের মূল শব্দ যাকে কেন্দ্র করে Pre-modifier (বামে) এবং Post-modifier (ডানে) আবর্তিত হয়। যেকোনো 3D গোলকে ক্লিক করে উদাহরণ দেখুন!
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SENTENCE DISSECTOR LAB (FOR CLASSROOM TEACHING) -->
+  <section class="section-block" id="sec-dissector">
+    <div class="section-header">
+      <h2 class="section-title"><span class="step-badge">ক্লাসরুম ল্যাব</span> Interactive Sentence Modifier Dissector</h2>
+    </div>
+    <div class="lab-box rgb-rim">
+      <p style="color:var(--text-secondary); margin-bottom:0.8rem;">
+        শিক্ষক ও শিক্ষার্থীদের শ্রেণিকক্ষে অনুশীলনের জন্য: নিচের যেকোনো উদাহরণ বাক্য নির্বাচন করুন এবং প্রতিটি শব্দ বা শব্দগুচ্ছে ক্লিক করে দেখুন কোনটি <strong>Pre-modifier</strong>, কোনটি <strong>Headword</strong> এবং কোনটি <strong>Post-modifier</strong>!
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem;" id="dissectorPresets"></div>
+      <div class="dissect-stage" id="dissectStage"></div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+        <div id="dissectExplanation" style="color:var(--text-secondary); font-size:0.95rem;">
+          👆 ওপরের যেকোনো শব্দ-কার্ডে ক্লিক করে তার ব্যাকরণগত ভূমিকা জানুন।
+        </div>
+        <button class="btn-3d active-pill" onclick="revealAllDissectorChips()">✨ সব ভূমিকা একসাথে দেখান</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STEP 1: OVERVIEW & POSITIONAL CLASSIFICATION
+       ======================================================================== -->
+  <section class="section-block" id="sec-overview">
+    <div class="section-header">
+      <h2 class="section-title"><span class="step-badge">ধাপ ১</span> অবস্থানের ভিত্তিতে Modifier-এর ৪টি মূল শ্রেণি</h2>
+    </div>
+
+    <div class="cards-grid">
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">১. Pre-modifier (পূর্বে অবস্থানকারী)</div>
+          <p class="rule-desc">যে Modifier কোনো Headword-এর (প্রধানত Noun, Adjective বা Adverb) <strong>আগে</strong> বসে তার অর্থকে নির্দিষ্ট বা সমৃদ্ধ করে।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>An <span class="mod-highlight">exceptionally talented</span> researcher presented the paper.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('An exceptionally talented researcher presented the paper.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখতে ক্লিক করুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> একজন অসাধারণ মেধাবী গবেষক গবেষণাপত্রটি উপস্থাপন করেছিলেন।<br>
+            <strong>ব্যাখ্যা:</strong> <span class="en-text">talented</span> (Adjective) শব্দটি <span class="en-text">researcher</span>-কে pre-modify করেছে, আর <span class="en-text">exceptionally</span> (Intensifier) শব্দটি <span class="en-text">talented</span>-এর মাত্রা বাড়িয়েছে।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">২. Post-modifier (পরে অবস্থানকারী)</div>
+          <p class="rule-desc">যে Modifier কোনো Headword-এর (প্রধানত Noun, Pronoun বা Verb) <strong>পরে</strong> বসে অতিরিক্ত তথ্য, পরিচয় বা সীমারেখা যোগ করে।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>The researcher <span class="mod-highlight">presenting the paper</span> is my mentor.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('The researcher presenting the paper is my mentor.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখতে ক্লিক করুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> যে গবেষক গবেষণাপত্রটি উপস্থাপন করছেন তিনি আমার পরামর্শদাতা।<br>
+            <strong>ব্যাখ্যা:</strong> <span class="en-text">presenting the paper</span> (Present Participle Phrase) অংশটি <span class="en-text">researcher</span>-এর পরে বসে তাকে নির্দিষ্ট করেছে।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৩. Mid-position Modifier (মধ্যবর্তী অবস্থান)</div>
+          <p class="rule-desc">অনেক Adverb (<span class="en-text">always, often, usually, never, already, consistently</span>) Auxiliary Verb-এর পরে এবং Main Verb-এর আগে বসে। (তবে <span class="en-text">be</span> verb মূল verb হলে তার পরে বসে)।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>She has <span class="mod-highlight">consistently</span> demonstrated leadership, and she is <span class="mod-highlight">always</span> punctual.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('She has consistently demonstrated leadership, and she is always punctual.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখতে ক্লিক করুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> তিনি ধারাবাহিকভাবে নেতৃত্বের প্রমাণ দিয়েছেন এবং তিনি সর্বদা সময়ানুবর্তী।<br>
+            <strong>ব্যাখ্যা:</strong> <span class="en-text">consistently</span> বসেছে Auxiliary <span class="en-text">has</span> ও Main verb <span class="en-text">demonstrated</span>-এর মাঝে; আর <span class="en-text">always</span> বসেছে <span class="en-text">is</span>-এর পরে।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৪. Sentence Modifier / Disjunct</div>
+          <p class="rule-desc">পুরো বাক্যের শুরুতে বা শেষে বসে কোনো একটি নির্দিষ্ট শব্দের বদলে সমগ্র বাক্যের ওপর বক্তার মনোভাব, নিশ্চয়তা বা মূল্যায়ন প্রকাশ করে।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span><span class="mod-highlight">Undoubtedly</span>, discipline shapes human character.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('Undoubtedly, discipline shapes human character.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখতে ক্লিক করুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> নিঃসন্দেহে, শৃঙ্খলা মানুষের চরিত্র গঠন করে।<br>
+            <strong>ব্যাখ্যা:</strong> <span class="en-text">Undoubtedly</span> পুরো বাক্যটির সত্যতা বা নিশ্চয়তার ওপর বক্তার দৃঢ় মত প্রকাশ করছে।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STEP 2: PRE-MODIFIERS (COMPLETE CLASSIFICATION & OSASCOMP)
+       ======================================================================== -->
+  <section class="section-block" id="sec-pre">
+    <div class="section-header">
+      <h2 class="section-title"><span class="step-badge">ধাপ ২</span> Pre-modifier-এর পূর্ণাঙ্গ তালিকা, Determiner ও OSASCOMP সূত্র</h2>
+    </div>
+
+    <h3 style="margin-bottom:0.7rem; color:var(--accent-primary);">১. Determiners বনাম Quantifiers (নির্দেশক ও পরিমাণবাচক শব্দসমূহ)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Determiner-এর ধরন</th>
+            <th>ব্যবহৃত শব্দসমূহ</th>
+            <th>উদাহরণ (English)</th>
+            <th>বাংলা অর্থ ও ব্যাকরণগত নোট</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Articles</strong></td>
+            <td class="en-text">a, an, the</td>
+            <td class="en-text"><strong>An</strong> honest answer; <strong>The</strong> Padma</td>
+            <td>অনির্দিষ্ট (<span class="en-text">a/an</span>) বা নির্দিষ্ট (<span class="en-text">the</span>) করে। স্বরধ্বনি (Vowel sound) অনুযায়ী <span class="en-text">an honest / a university</span> হয়।</td>
+          </tr>
+          <tr>
+            <td><strong>Demonstratives</strong></td>
+            <td class="en-text">this, that, these, those</td>
+            <td class="en-text"><strong>This</strong> theory; <strong>Those</strong> memories</td>
+            <td><span class="en-text">This/That</span> Singular Noun-এর আগে এবং <span class="en-text">These/Those</span> Plural Noun-এর আগে বসে।</td>
+          </tr>
+          <tr>
+            <td><strong>Possessives</strong></td>
+            <td class="en-text">my, our, your, his, her, its, their, Noun's</td>
+            <td class="en-text"><strong>Our</strong> heritage; <strong>Nazrul's</strong> poems</td>
+            <td>মালিকানা বা সম্পর্ক নির্দেশ করে। বস্তুবাচক একবচনে <span class="en-text">its</span> (অ্যাপোস্ট্রফি ছাড়া) বসে।</td>
+          </tr>
+          <tr>
+            <td><strong>Quantifiers</strong></td>
+            <td class="en-text">some, many, much, few, a few, little, a little, several, all, both, each, every, enough, no</td>
+            <td class="en-text"><strong>Several</strong> attempts; <strong>Enough</strong> time</td>
+            <td>সংখ্যা (Countable: <span class="en-text">many, few, several</span>) বা পরিমাণ (Uncountable: <span class="en-text">much, little</span>) নির্দেশ করে।</td>
+          </tr>
+          <tr>
+            <td><strong>Numerals</strong></td>
+            <td class="en-text">Cardinal (one, two), Ordinal (first, second, last)</td>
+            <td class="en-text"><strong>Three</strong> pillars; <strong>First</strong> priority</td>
+            <td>নির্দিষ্ট সংখ্যা (Cardinal) বা ক্রম (Ordinal) বোঝায়। সাধারণত Ordinal আগে ও Cardinal পরে বসে (<span class="en-text">the first two chapters</span>)।</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cards-grid">
+      <!-- OSASCOMP Rule -->
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">২. Cumulative Adjectives ও OSASCOMP সূত্র</div>
+          <p class="rule-desc">একই Noun-এর আগে একাধিক Adjective পরপর বসলে একটি নির্দিষ্ট আন্তর্জাতিক ক্রম অনুসরণ করতে হয়:</p>
+          <div class="osascomp-bar">
+            <span class="osas-pill"><strong>O</strong>pinion</span>
+            <span class="osas-pill"><strong>S</strong>ize</span>
+            <span class="osas-pill"><strong>A</strong>ge</span>
+            <span class="osas-pill"><strong>S</strong>hape</span>
+            <span class="osas-pill"><strong>C</strong>olor</span>
+            <span class="osas-pill"><strong>O</strong>rigin</span>
+            <span class="osas-pill"><strong>M</strong>aterial</span>
+            <span class="osas-pill"><strong>P</strong>urpose</span>
+          </div>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>A <span class="mod-highlight">beautiful small old round brown Japanese wooden writing</span> desk.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('A beautiful small old round brown Japanese wooden writing desk.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 প্রতিটি শব্দের ক্রম ও বাংলা অর্থ দেখুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> একটি সুন্দর ছোট পুরনো গোলাকার বাদামী জাপানি কাঠের লেখার টেবিল।<br>
+            <strong>ক্রম বিশ্লেষণ:</strong> beautiful (Opinion) → small (Size) → old (Age) → round (Shape) → brown (Color) → Japanese (Origin) → wooden (Material) → writing (Purpose) + desk (Noun)।
+          </div>
+        </div>
+      </div>
+
+      <!-- Noun Adjective -->
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৩. Noun Adjective / Noun Adjunct</div>
+          <p class="rule-desc">যখন একটি Noun অন্য একটি Noun-এর ঠিক আগে বসে Adjective-এর কাজ করে। মনে রাখতে হবে, Noun Adjective সর্বদা <strong>Singular</strong> রূপে থাকে।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>He is a dedicated <span class="mod-highlight">village</span> doctor who enjoys a <span class="mod-highlight">morning</span> walk.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('He is a dedicated village doctor who enjoys a morning walk.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখতে ক্লিক করুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> তিনি একজন নিবেদিতপ্রাণ গ্রাম্য ডাক্তার যিনি প্রাতঃভ্রমণ উপভোগ করেন।<br>
+            <strong>ব্যাখ্যা:</strong> এখানে <span class="en-text">village</span> এবং <span class="en-text">morning</span> মূলত Noun হলেও যথাক্রমে <span class="en-text">doctor</span> ও <span class="en-text">walk</span>-এর আগে বসে Adjective-এর কাজ করছে।
+          </div>
+        </div>
+      </div>
+
+      <!-- Pre-modifying Participles -->
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৪. Present ও Past Participle (Pre-modifier)</div>
+          <p class="rule-desc"><strong>Present Participle (<span class="en-text">V1+ing</span>):</strong> চলমান বা সক্রিয় অবস্থা বোঝায়।<br><strong>Past Participle (<span class="en-text">V3</span>):</strong> সম্পন্ন হওয়া বা কর্মবাচ্য (Passive) অবস্থা বোঝায়।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>A <span class="mod-highlight">developing</span> country needs <span class="mod-highlight">educated</span> citizens and <span class="mod-highlight">unpolluted</span> water.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('A developing country needs educated citizens and unpolluted water.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখতে ক্লিক করুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> একটি উন্নয়নশীল দেশের শিক্ষিত নাগরিক এবং দূষণমুক্ত পানির প্রয়োজন।<br>
+            <strong>ব্যাখ্যা:</strong> <span class="en-text">developing</span> (চলমান উন্নয়ন = Present Participle); <span class="en-text">educated</span> ও <span class="en-text">unpolluted</span> (সম্পন্ন অবস্থা = Past Participle)।
+          </div>
+        </div>
+      </div>
+
+      <!-- Intensifiers & Downtoners -->
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৫. Intensifiers ও Downtoners</div>
+          <p class="rule-desc"><strong>Intensifiers (<span class="en-text">very, extremely, highly, deeply, remarkably</span>):</strong> Adjective বা Adverb-এর মাত্রা বাড়ায়।<br><strong>Downtoners (<span class="en-text">fairly, rather, quite, slightly</span>):</strong> মাত্রা কিছুটা কমায় বা সহনীয় করে।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>This policy is <span class="mod-highlight">extremely</span> vital, though <span class="mod-highlight">slightly</span> complex.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('This policy is extremely vital, though slightly complex.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখতে ক্লিক করুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> এই নীতিটি অত্যন্ত গুরুত্বপূর্ণ, যদিও সামান্য জটিল।<br>
+            <strong>ব্যাখ্যা:</strong> <span class="en-text">extremely</span> শব্দটি <span class="en-text">vital</span>-এর তীব্রতা বাড়িয়েছে এবং <span class="en-text">slightly</span> শব্দটি <span class="en-text">complex</span>-এর মাত্রা কমিয়েছে।
+          </div>
+        </div>
+      </div>
+
+      <!-- Compound Pre-modifiers -->
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৬. Compound Modifiers (Hyphenated Adjectives)</div>
+          <p class="rule-desc">দুই বা ততোধিক শব্দ হাইফেন (<span class="en-text">-</span>) দ্বারা যুক্ত হয়ে Noun-এর আগে বসলে একক Adjective-এর কাজ করে। এক্ষেত্রে পরিমাপবাচক শব্দ সর্বদা Singular হয়।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>A <span class="mod-highlight">well-known</span> economist proposed a <span class="mod-highlight">five-year</span> plan for a <span class="mod-highlight">self-reliant</span> nation.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('A well-known economist proposed a five-year plan for a self-reliant nation.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখতে ক্লিক করুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> একজন সুপরিচিত অর্থনীতিবিদ একটি স্বনির্ভর জাতির জন্য পাঁচ বছর মেয়াদী পরিকল্পনার প্রস্তাব করেছিলেন।<br>
+            <strong>ব্যাখ্যা:</strong> হাইফেনযুক্ত Compound Modifier-এ <span class="en-text">five-year</span> হয়, <span class="en-text">five-years</span> নয়।
+          </div>
+        </div>
+      </div>
+
+      <!-- Degree Modifiers -->
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৭. Degree Modifiers (<span class="en-text">much, far, slightly, a bit + Comparative</span>)</div>
+          <p class="rule-desc">Comparative Adjective বা Adverb-এর আগে <span class="en-text">very</span> বসে না; বরং তার মাত্রা বাড়াতে <span class="en-text">much, far, considerably</span> এবং কমাতে <span class="en-text">slightly, a little</span> বসে।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>Modern solar panels are <span class="mod-highlight">far</span> more efficient than older models.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('Modern solar panels are far more efficient than older models.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখতে ক্লিক করুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> আধুনিক সৌর প্যানেলগুলো পুরনো মডেলের তুলনায় অনেক বেশি কার্যকর।<br>
+            <strong>ব্যাখ্যা:</strong> Comparative (<span class="en-text">more efficient</span>)-এর আগে <span class="en-text">very</span> না বসে <span class="en-text">far</span> বা <span class="en-text">much</span> বসে।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STEP 3: POST-MODIFIERS (COMPLETE CLASSIFICATION)
+       ======================================================================== -->
+  <section class="section-block" id="sec-post">
+    <div class="section-header">
+      <h2 class="section-title"><span class="step-badge">ধাপ ৩</span> Post-modifier-এর পূর্ণাঙ্গ তালিকা ও সূক্ষ্ম ব্যবহার</h2>
+    </div>
+
+    <div class="cards-grid">
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">১. Adverb ও Adverbial Phrase</div>
+          <p class="rule-desc">Verb বা Adjective-এর পরে বসে কাজটি কীভাবে (<span class="en-text">Manner</span>), কোথায় (<span class="en-text">Place</span>), বা কখন (<span class="en-text">Time</span>) ঘটছে তা জানায়।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>The train arrived <span class="mod-highlight">punctually</span>, and they worked <span class="mod-highlight">day and night</span>.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('The train arrived punctually, and they worked day and night.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> ট্রেনটি সময়মতো পৌঁছেছিল এবং তারা দিনরাত কাজ করেছিল।<br>
+            <strong>ব্যাখ্যা:</strong> <span class="en-text">punctually</span> (Adverb) এবং <span class="en-text">day and night</span> (Adverbial Phrase) যথাক্রমে <span class="en-text">arrived</span> ও <span class="en-text">worked</span> verb-কে post-modify করেছে।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">২. Prepositional Phrase</div>
+          <p class="rule-desc"><span class="en-text">Preposition + Noun/Noun Phrase</span> দ্বারা গঠিত হয়ে আগের Noun বা Verb সম্পর্কে অবস্থান, মালিকানা বা বৈশিষ্ট্য জানায়।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>The books <span class="mod-highlight">on the top shelf</span> belong to a leader <span class="mod-highlight">of great integrity</span>.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('The books on the top shelf belong to a leader of great integrity.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> ওপরের তাকের বইগুলো একজন মহান সততাসম্পন্ন নেতার।<br>
+            <strong>ব্যাখ্যা:</strong> <span class="en-text">on the top shelf</span> অংশটি <span class="en-text">books</span>-কে এবং <span class="en-text">of great integrity</span> অংশটি <span class="en-text">leader</span>-কে post-modify করেছে।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৩. Present Participle Phrase (<span class="en-text">V1+ing + ext.</span>)</div>
+          <p class="rule-desc">কোনো Noun বা Pronoun-এর পরে বসে তার চলমান বা সক্রিয় (Active) কাজকে বর্ণনা করে।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>The boy <span class="mod-highlight">standing under the banyan tree</span> is waiting for his father.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('The boy standing under the banyan tree is waiting for his father.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> বটগাছের নিচে দাঁড়িয়ে থাকা ছেলেটি তার বাবার জন্য অপেক্ষা করছে।<br>
+            <strong>ব্যাখ্যা:</strong> <span class="en-text">standing under the banyan tree</span> একটি Present Participle Phrase যা <span class="en-text">The boy</span>-কে চিহ্নিত করেছে।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৪. Past Participle Phrase (<span class="en-text">V3 + ext.</span>)</div>
+          <p class="rule-desc">কোনো Noun-এর পরে বসে তার ওপর সম্পন্ন হওয়া বা Passive কাজকে বোঝায়।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>The bridge <span class="mod-highlight">built over the Padma</span> has transformed communication.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('The bridge built over the Padma has transformed communication.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> পদ্মার ওপর নির্মিত সেতুটি যোগাযোগ ব্যবস্থায় আমূল পরিবর্তন এনেছে।<br>
+            <strong>ব্যাখ্যা:</strong> সেতুটি নিজে নির্মিত হয়নি, অন্যের দ্বারা নির্মিত হয়েছে (Passive), তাই <span class="en-text">built over the Padma</span> (Past Participle Phrase) বসেছে।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৫. Infinitive / Infinitive Phrase (<span class="en-text">to + V1...</span>)</div>
+          <p class="rule-desc">Verb বা Noun-এর পরে বসে কাজের উদ্দেশ্য (<span class="en-text">Purpose</span>) বা ভবিষ্যৎ করণীয় প্রকাশ করে।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>He took a bold step <span class="mod-highlight">to eradicate corruption</span> from the office.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('He took a bold step to eradicate corruption from the office.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> তিনি অফিস থেকে দুর্নীতি নির্মূল করার জন্য একটি সাহসী পদক্ষেপ নিয়েছিলেন।<br>
+            <strong>ব্যাখ্যা:</strong> পদক্ষেপ নেওয়ার উদ্দেশ্য কী? উত্তর: <span class="en-text">to eradicate corruption</span> (Infinitive Phrase)।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৬. Appositive / Appositive Phrase</div>
+          <p class="rule-desc">কোনো Noun-এর ঠিক পরে (সাধারণত দুই কমার মাঝে) বসে ওই Noun-এর সমার্থক পরিচয়, পদবি বা উপাধি স্পষ্ট করে।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>Kazi Nazrul Islam, <span class="mod-highlight">the rebel poet of Bengal</span>, fought against oppression.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('Kazi Nazrul Islam, the rebel poet of Bengal, fought against oppression.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> বাংলার বিদ্রোহী কবি কাজী নজরুল ইসলাম শোষণের বিরুদ্ধে লড়াই করেছিলেন।<br>
+            <strong>ব্যাখ্যা:</strong> <span class="en-text">the rebel poet of Bengal</span> অংশটি কাজী নজরুল ইসলামের অতিরিক্ত পরিচয় দিচ্ছে; এটি একটি Appositive Phrase।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৭. Restrictive বনাম Non-restrictive Relative Clause</div>
+          <p class="rule-desc"><strong>Restrictive (কমা ছাড়া):</strong> অপরিহার্য পরিচয় দেয় (<span class="en-text">who/which/that</span>)।<br><strong>Non-restrictive (কমা সহ):</strong> অতিরিক্ত তথ্য দেয় (এখানে <span class="en-text">that</span> বসে না, <span class="en-text">who/which</span> বসে)।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>Students <span class="mod-highlight">who study regularly</span> succeed. / Dhaka, <span class="mod-highlight">which is our capital</span>, is vibrant.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('Students who study regularly succeed. Dhaka, which is our capital, is vibrant.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 কমার নিয়ম ও বাংলা অর্থ দেখুন</span>
+          <div class="example-reveal-panel">
+            <strong>ব্যাখ্যা:</strong> প্রথম বাক্যে <span class="en-text">who study regularly</span> ছাড়া কোন শিক্ষার্থীদের কথা বলা হচ্ছে তা অস্পষ্ট (Restrictive—তাই কমা নেই)। দ্বিতীয় বাক্যে <span class="en-text">Dhaka</span> ইতিমধ্যেই নির্দিষ্ট, তাই <span class="en-text">, which is our capital,</span> অংশটি অতিরিক্ত তথ্য হিসেবে দুই কমার মাঝে বসেছে।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৮. Post-positive Adjectives</div>
+          <p class="rule-desc"><span class="en-text">something, anything, nothing, everyone</span> বা কিছু আনুষ্ঠানিক পদবির পরে Adjective বসে।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>There is nothing <span class="mod-highlight">new</span> under the sun; the President <span class="mod-highlight">elect</span> took the oath.</span>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakText('There is nothing new under the sun; the President elect took the oath.')">🔊</button>
+          </div>
+          <span class="click-cue">👆 বাংলা অর্থ ও ব্যাখ্যা দেখুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> সূর্যের নিচে নতুন কিছুই নেই; নবনির্বাচিত রাষ্ট্রপতি শপথ গ্রহণ করেছেন।<br>
+            <strong>ব্যাখ্যা:</strong> Indefinite pronoun (<span class="en-text">nothing</span>)-এর পরে <span class="en-text">new</span> বসেছে এবং <span class="en-text">President</span>-এর পরে <span class="en-text">elect</span> বসেছে।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STEP 4: ERROR CLINIC & SUBTLE NUANCES
+       ======================================================================== -->
+  <section class="section-block" id="sec-nuances">
+    <div class="section-header">
+      <h2 class="section-title"><span class="step-badge">ধাপ ৪</span> Error Clinic: সূক্ষ্ম পার্থক্য ও সাধারণ ত্রুটি সংশোধন</h2>
+    </div>
+
+    <div class="cards-grid">
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">১. Dangling Modifier (অসংলগ্ন Modifier)</div>
+          <p class="rule-desc">বাক্যের শুরুতে থাকা Participial বা Infinitive phrase-এর কাজটি যদি Main Clause-এর Subject না করে, তবে বাক্যটি ব্যাকরণগতভাবে অশুদ্ধ হয়।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>❌ Walking along the shore, the sunset looked breathtaking.<br>✅ Walking along the shore, <span class="mod-highlight">we</span> found the sunset breathtaking.</span>
+          </div>
+          <span class="click-cue">👆 কেন প্রথমটি ভুল? ব্যাখ্যা দেখুন</span>
+          <div class="example-reveal-panel">
+            <strong>ব্যাখ্যা:</strong> প্রথম বাক্যে <span class="en-text">sunset</span>-কে Subject করায় অর্থ দাঁড়ায় "সূর্যাস্ত সমুদ্রতীরে হাঁটছিল"—যা অসম্ভব। দ্বিতীয় বাক্যে প্রকৃত কর্তা <span class="en-text">we</span> বসানোয় বাক্যটি শুদ্ধ হয়েছে।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">২. Misplaced Modifier (ভুল স্থানে বসানো Modifier)</div>
+          <p class="rule-desc">Modifier কাঙ্ক্ষিত শব্দের পাশে না বসে অন্য শব্দের পাশে বসলে বাক্যের অর্থ বদলে যায়।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>⚠️ She <span class="mod-highlight">only</span> eats vegetables on Fridays.<br>✅ She eats <span class="mod-highlight">only</span> vegetables on Fridays.</span>
+          </div>
+          <span class="click-cue">👆 অর্থের সূক্ষ্ম পার্থক্য দেখুন</span>
+          <div class="example-reveal-panel">
+            <strong>ব্যাখ্যা:</strong> <span class="en-text">only</span> শব্দটি <span class="en-text">eats</span>-এর আগে বসলে বোঝায় সে শুক্রবারে শাকসবজি "শুধুমাত্র খায়" (রান্না বা বিক্রি করে না)। কিন্তু <span class="en-text">vegetables</span>-এর আগে বসলে বোঝায় সে শুক্রবারে "শুধুমাত্র শাকসবজিই খায়"।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৩. Squinting Modifier (দ্ব্যর্থক মাঝামাঝি অবস্থান)</div>
+          <p class="rule-desc">Modifier যখন দুটি অংশের ঠিক মাঝে বসে, তখন এটি আগের অংশ নাকি পরের অংশকে modify করছে তা অস্পষ্ট হয়ে পড়ে।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>⚠️ The speaker who paused <span class="mod-highlight">briefly</span> explained the core idea.<br>✅ The speaker, <span class="mod-highlight">pausing briefly</span>, explained the core idea.</span>
+          </div>
+          <span class="click-cue">👆 অস্পষ্টতা দূর করার উপায় দেখুন</span>
+          <div class="example-reveal-panel">
+            <strong>ব্যাখ্যা:</strong> প্রথম বাক্যে বোঝা যায় না বক্তা "সংক্ষেপে থেমেছিলেন" নাকি "সংক্ষেপে ব্যাখ্যা করেছিলেন"। দ্বিতীয় বাক্যে কমা ব্যবহার করে অর্থ সুস্পষ্ট করা হয়েছে।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৪. Participle বনাম Gerund (<span class="en-text">V1+ing</span>-এর পার্থক্য)</div>
+          <p class="rule-desc">উভয়ই <span class="en-text">Verb + ing</span> হলেও <strong>Participle</strong> হলো Modifier (Adjective-এর কাজ করে), আর <strong>Gerund</strong> হলো Noun।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>A <span class="mod-highlight">swimming</span> duck (Participle) vs. A <span class="mod-highlight">swimming</span> pool (Gerund)</span>
+          </div>
+          <span class="click-cue">👆 পার্থক্যটি বিস্তারিত জানুন</span>
+          <div class="example-reveal-panel">
+            <strong>ব্যাখ্যা:</strong> <span class="en-text">A swimming duck</span> = যে হাঁসটি সাঁতার কাটছে (চলমান অবস্থা = Present Participle Modifier)।<br>
+            <span class="en-text">A swimming pool</span> = সাঁতার কাটার জন্য নির্ধারিত পুকুর (উদ্দেশ্য = Gerund Noun Adjunct)।
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div>
+          <div class="rule-card-title">৫. Few / A Few / The Few এবং Little / A Little / The Little</div>
+          <p class="rule-desc"><strong>Countable Noun:</strong> <span class="en-text">few</span> (নেই বললেই চলে / নেতিবাচক), <span class="en-text">a few</span> (অল্প কিছু / ইতিবাচক), <span class="en-text">the few</span> (যে অল্প কয়টি আছে তার সব)।<br><strong>Uncountable Noun:</strong> <span class="en-text">little</span> (প্রায় নেই), <span class="en-text">a little</span> (সামান্য), <span class="en-text">the little</span> (যে সামান্য আছে তার সব)।</p>
+        </div>
+        <div class="example-box" onclick="toggleExample(this)">
+          <div class="example-en">
+            <span>He has <span class="mod-highlight">few</span> friends (lonely), but <span class="mod-highlight">a few</span> loyal ones keep him happy.</span>
+          </div>
+          <span class="click-cue">👆 ইতিবাচক ও নেতিবাচক অর্থ দেখুন</span>
+          <div class="example-reveal-panel">
+            <strong>বাংলা অর্থ:</strong> তার বন্ধু নেই বললেই চলে (একাকী), তবে অল্প কয়েকজন বিশ্বস্ত বন্ধু তাকে সুখী রাখে।<br>
+            <strong>ব্যাখ্যা:</strong> শুধু <span class="en-text">few</span> বা <span class="en-text">little</span> নেতিবাচক অর্থ দেয়, কিন্তু <span class="en-text">a few</span> বা <span class="en-text">a little</span> ইতিবাচক অর্থ দেয়।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STEP 5: 20 COMPLETE INTERACTIVE PRACTICE PASSAGES
+       ======================================================================== -->
+  <section class="section-block" id="sec-passages">
+    <div class="section-header">
+      <h2 class="section-title"><span class="step-badge">ধাপ ৫</span> ২০টি পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ অনুশীলন প্যাসেজ (২০০টি শূন্যস্থান)</h2>
+    </div>
+
+    <div class="passage-toolbar rgb-rim">
+      <div>
+        <div style="font-weight:700; margin-bottom:0.45rem; color:var(--accent-primary);">
+          📌 প্যাসেজ নির্বাচন করুন (১ – ২০) অথবা সরাসরি শূন্যস্থানে ক্লিক করুন:
+        </div>
+        <div class="passage-pills" id="passageJumpPills"></div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+        <button class="btn-3d" id="selfTestToggleBtn" onclick="toggleSelfTestMode()">✍️ Self-Test (নিজে লিখুন: OFF)</button>
+        <button class="btn-3d" id="checkSelfTestBtn" style="display:none;" onclick="checkAllSelfTests()">✔️ উত্তর যাচাই করুন</button>
+        <button class="btn-3d" onclick="expandAllPassages(true)">👁️ সব ২০টি প্যাসেজের উত্তর খুলুন</button>
+        <button class="btn-3d" onclick="expandAllPassages(false)">🔄 সব রিসেট করুন</button>
+      </div>
+    </div>
+
+    <div id="passagesContainer"></div>
+  </section>
+
+  <!-- ========================================================================
+       STEP 6: BOARD-STANDARD 20 MCQ QUIZ ARENA
+       ======================================================================== -->
+  <section class="section-block" id="sec-mcq">
+    <div class="section-header">
+      <h2 class="section-title"><span class="step-badge">ধাপ ৬</span> ২০টি বোর্ড ও ভর্তি পরীক্ষার দ্রুত MCQ কুইজ</h2>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <span class="hud-pill" id="mcqScoreBadge">স্কোর: ০ / ২০</span>
+        <button class="btn-3d" onclick="resetMCQ()">🔄 কুইজ রিসেট</button>
+      </div>
+    </div>
+    <div class="mcq-grid" id="mcqContainer"></div>
+  </section>
+
+</main>
+
+<!-- Toast Notification -->
+<div class="toast-msg" id="toastMsg"></div>
+
+<script>
+  /* ==========================================================================
+     1. INTERACTIVE 3D SYNTAX ORBIT VISUALIZER (OFFLINE HTML5 3D PROJECTION)
+     ========================================================================== */
+  const syntaxNodes = [
+    {
+      id: "head",
+      label: "HEADWORD",
+      sub: "(Noun / Verb)",
+      color: "#fee440",
+      radius: 26,
+      x: 0, y: 0, z: 0,
+      orbitR: 0, speed: 0, angle: 0,
+      title: "কেন্দ্রীয় Headword (Target Word)",
+      desc: "উদাহরণ: 'researcher' বা 'presented'। বাক্যের এই মূল শব্দটিকে কেন্দ্র করেই তার আগে Pre-modifier এবং পরে Post-modifier বসে অর্থকে পূর্ণতা দেয়।"
+    },
+    {
+      id: "pre",
+      label: "PRE-MODIFIER",
+      sub: "(Determiner / Adj)",
+      color: "#00f5d4",
+      radius: 19,
+      orbitR: 112, speed: 0.011, angle: 0,
+      title: "Pre-modifier (Headword-এর পূর্বে)",
+      desc: "উদাহরণ: 'An exceptionally talented' + researcher। এটি Headword-এর ঠিক আগে বসে তার সংখ্যা, গুণ, পরিমাণ বা মাত্রা নির্ধারণ করে।"
+    },
+    {
+      id: "post",
+      label: "POST-MODIFIER",
+      sub: "(Phrase / Clause)",
+      color: "#ff2a85",
+      radius: 19,
+      orbitR: 112, speed: 0.011, angle: Math.PI,
+      title: "Post-modifier (Headword-এর পরে)",
+      desc: "উদাহরণ: researcher + 'presenting the paper at the seminar'। এটি Headword-এর পরে বসে অতিরিক্ত পরিচয়, অবস্থান বা উদ্দেশ্য যুক্ত করে।"
+    },
+    {
+      id: "sent",
+      label: "DISJUNCT",
+      sub: "(Sentence Modifier)",
+      color: "#9b5de5",
+      radius: 16,
+      orbitR: 148, speed: -0.007, angle: Math.PI / 2,
+      title: "Sentence Modifier / Disjunct",
+      desc: "উদাহরণ: 'Undoubtedly,' অথবা 'Fortunately,'। এটি কোনো একটি শব্দের বদলে সমগ্র বাক্যের ওপর বক্তার মনোভাব প্রকাশ করে।"
+    }
+  ];
+
+  let rotX = 0.35;
+  let rotY = 0.25;
+  let isDragging3D = false;
+  let prevMouse3D = { x: 0, y: 0 };
+  let selectedNodeId = "head";
+
+  function reset3DOrbit() {
+    rotX = 0.35;
+    rotY = 0.25;
+    selectOrbitNode(syntaxNodes[0]);
+    showToast("3D Syntax Orbit ভিউ রিসেট করা হয়েছে।");
+  }
+
+  function selectOrbitNode(node) {
+    selectedNodeId = node.id;
+    const panel = document.getElementById("orbitInfoPanel");
+    if (panel) {
+      panel.style.borderLeftColor = node.color;
+      panel.innerHTML = `<strong style="color:${node.color};">${node.title}:</strong> ${node.desc}`;
+    }
+  }
+
+  function init3DSyntaxOrbit() {
+    const canvas = document.getElementById("syntax3DCanvas");
+    const wrap = document.getElementById("canvas3DWrap");
+    if (!canvas || !wrap) return;
+    const ctx3d = canvas.getContext("2d");
+
+    function resize3D() {
+      const rect = wrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx3d.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize3D();
+    window.addEventListener("resize", resize3D);
+
+    // Mouse & Touch Rotation
+    wrap.addEventListener("mousedown", e => {
+      isDragging3D = true;
+      prevMouse3D = { x: e.clientX, y: e.clientY };
+    });
+    window.addEventListener("mouseup", () => { isDragging3D = false; });
+    window.addEventListener("mousemove", e => {
+      if (!isDragging3D) return;
+      rotY += (e.clientX - prevMouse3D.x) * 0.008;
+      rotX += (e.clientY - prevMouse3D.y) * 0.008;
+      prevMouse3D = { x: e.clientX, y: e.clientY };
+    });
+
+    wrap.addEventListener("touchstart", e => {
+      if (e.touches.length === 1) {
+        isDragging3D = true;
+        prevMouse3D = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+    }, { passive: true });
+    wrap.addEventListener("touchend", () => { isDragging3D = false; });
+    wrap.addEventListener("touchmove", e => {
+      if (!isDragging3D || e.touches.length !== 1) return;
+      rotY += (e.touches[0].clientX - prevMouse3D.x) * 0.009;
+      rotX += (e.touches[0].clientY - prevMouse3D.y) * 0.009;
+      prevMouse3D = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+
+    // Click detection on projected 3D nodes
+    canvas.addEventListener("click", e => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      for (let i = syntaxNodes.length - 1; i >= 0; i--) {
+        const n = syntaxNodes[i];
+        if (n.projX !== undefined) {
+          const dist = Math.hypot(mx - n.projX, my - n.projY);
+          if (dist <= (n.projR || 24) + 10) {
+            selectOrbitNode(n);
+            break;
+          }
+        }
+      }
+    });
+
+    function project3D(x, y, z, w, h) {
+      // Rotate around X
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const y1 = y * cosX - z * sinX;
+      const z1 = y * sinX + z * cosX;
+      // Rotate around Y
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const x2 = x * cosY + z1 * sinY;
+      const z2 = -x * sinY + z1 * cosY;
+
+      const fov = 380;
+      const scale = fov / (fov + z2 + 180);
+      return {
+        sx: w / 2 + x2 * scale,
+        sy: h / 2 + y1 * scale,
+        scale,
+        z: z2
+      };
+    }
+
+    function renderLoop3D() {
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      ctx3d.clearRect(0, 0, w, h);
+
+      const isLight = document.documentElement.getAttribute("data-theme") === "white";
+
+      // Update orbital positions
+      syntaxNodes.forEach(n => {
+        if (n.orbitR > 0) {
+          n.angle += n.speed;
+          n.x = Math.cos(n.angle) * n.orbitR;
+          n.z = Math.sin(n.angle) * n.orbitR;
+          n.y = n.id === "sent" ? Math.sin(n.angle * 1.5) * 32 : 0;
+        }
+      });
+
+      // Draw 3D Orbital Rings
+      [112, 148].forEach((r, idx) => {
+        ctx3d.beginPath();
+        for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.15) {
+          const p = project3D(Math.cos(a) * r, 0, Math.sin(a) * r, w, h);
+          if (a === 0) ctx3d.moveTo(p.sx, p.sy);
+          else ctx3d.lineTo(p.sx, p.sy);
+        }
+        ctx3d.strokeStyle = isLight
+          ? (idx === 0 ? "rgba(29, 78, 216, 0.22)" : "rgba(126, 34, 206, 0.18)")
+          : (idx === 0 ? "rgba(0, 245, 212, 0.25)" : "rgba(155, 93, 229, 0.22)");
+        ctx3d.lineWidth = 1.4;
+        ctx3d.stroke();
+      });
+
+      // Project & depth-sort nodes
+      const projected = syntaxNodes.map(n => {
+        const p = project3D(n.x, n.y, n.z, w, h);
+        n.projX = p.sx;
+        n.projY = p.sy;
+        n.projR = n.radius * p.scale;
+        return { node: n, ...p };
+      }).sort((a, b) => b.z - a.z);
+
+      const centerProj = project3D(0, 0, 0, w, h);
+
+      // Draw connecting beams from Headword to orbiting modifiers
+      projected.forEach(item => {
+        if (item.node.id !== "head") {
+          ctx3d.beginPath();
+          ctx3d.moveTo(centerProj.sx, centerProj.sy);
+          ctx3d.lineTo(item.sx, item.sy);
+          ctx3d.strokeStyle = item.node.color + "66";
+          ctx3d.lineWidth = 2;
+          ctx3d.stroke();
+        }
+      });
+
+      // Draw 3D Spheres & Labels
+      projected.forEach(item => {
+        const { node, sx, sy, scale } = item;
+        const r = Math.max(10, node.radius * scale);
+        const isSelected = node.id === selectedNodeId;
+
+        const grad = ctx3d.createRadialGradient(sx - r * 0.3, sy - r * 0.3, r * 0.15, sx, sy, r);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.45, node.color);
+        grad.addColorStop(1, "#090d1a");
+
+        ctx3d.beginPath();
+        ctx3d.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx3d.fillStyle = grad;
+        ctx3d.shadowBlur = isSelected ? 22 : 12;
+        ctx3d.shadowColor = node.color;
+        ctx3d.fill();
+        ctx3d.shadowBlur = 0;
+
+        if (isSelected) {
+          ctx3d.beginPath();
+          ctx3d.arc(sx, sy, r + 5, 0, Math.PI * 2);
+          ctx3d.strokeStyle = node.color;
+          ctx3d.lineWidth = 2;
+          ctx3d.stroke();
+        }
+
+        // Crisp Label
+        ctx3d.font = `bold ${Math.round(11 * scale + 2)}px "Times New Roman", serif`;
+        ctx3d.fillStyle = isLight ? "#0f172a" : "#f8fafc";
+        ctx3d.textAlign = "center";
+        ctx3d.fillText(node.label, sx, sy + r + 14);
+      });
+
+      requestAnimationFrame(renderLoop3D);
+    }
+
+    renderLoop3D();
+  }
+
+  /* ==========================================================================
+     2. INTERACTIVE SENTENCE MODIFIER DISSECTOR LAB
+     ========================================================================== */
+  const DISSECTOR_SENTENCES = [
+    {
+      label: "বাক্য ১ (Academic)",
+      tokens: [
+        { text: "Undoubtedly,", role: "sent", tag: "Sentence Modifier", exp: "সমগ্র বাক্যের সত্যতা ও নিশ্চয়তা প্রকাশ করছে (Disjunct)।" },
+        { text: "our", role: "pre", tag: "Pre-modifier (Possessive)", exp: "'scientists' noun-এর আগে বসে মালিকানা/সম্পর্ক নির্দেশ করছে।" },
+        { text: "highly", role: "pre", tag: "Pre-modifier (Intensifier)", exp: "'dedicated' adjective-এর তীব্রতা বৃদ্ধি করছে।" },
+        { text: "dedicated", role: "pre", tag: "Pre-modifier (Past Participle)", exp: "'scientists' noun-এর গুণ প্রকাশ করছে।" },
+        { text: "scientists", role: "head", tag: "HEADWORD (Noun)", exp: "Subject অংশের মূল Noun যাকে ঘিরে Pre ও Post modifier বসেছে।" },
+        { text: "working in remote labs", role: "post", tag: "Post-modifier (Participle Phrase)", exp: "'scientists'-এর পরে বসে তাদের চলমান কর্মক্ষেত্র বর্ণনা করছে।" },
+        { text: "achieved", role: "head", tag: "HEADWORD (Verb)", exp: "বাক্যের মূল Finite Verb।" },
+        { text: "remarkable", role: "pre", tag: "Pre-modifier (Adjective)", exp: "'success' noun-এর আগে বসে তার মান প্রকাশ করছে।" },
+        { text: "success", role: "head", tag: "HEADWORD (Object Noun)", exp: "Object অংশের মূল Noun।" },
+        { text: "to save lives.", role: "post", tag: "Post-modifier (Infinitive Phrase)", exp: "সাফল্যের উদ্দেশ্য (Purpose) প্রকাশ করছে।" }
+      ]
+    },
+    {
+      label: "বাক্য ২ (OSASCOMP)",
+      tokens: [
+        { text: "A", role: "pre", tag: "Pre-modifier (Article)", exp: "অনির্দিষ্ট একবচন নির্দেশক Determiner।" },
+        { text: "beautiful", role: "pre", tag: "Pre-modifier (Opinion)", exp: "OSASCOMP সূত্রের প্রথম ধাপ: Opinion (মতামত)।" },
+        { text: "old", role: "pre", tag: "Pre-modifier (Age)", exp: "OSASCOMP সূত্রের Age (বয়স) নির্দেশক Adjective।" },
+        { text: "wooden", role: "pre", tag: "Pre-modifier (Material)", exp: "OSASCOMP সূত্রের Material (উপাদান) নির্দেশক Adjective।" },
+        { text: "bridge", role: "head", tag: "HEADWORD (Noun)", exp: "বাক্যের মূল Subject Headword।" },
+        { text: "built across the river", role: "post", tag: "Post-modifier (Past Participle Phrase)", exp: "সেতুটি কোথায় নির্মিত তা Passive অর্থে বর্ণনা করছে।" },
+        { text: "attracts", role: "head", tag: "HEADWORD (Verb)", exp: "বাক্যের মূল Verb।" },
+        { text: "many", role: "pre", tag: "Pre-modifier (Quantifier)", exp: "'tourists' plural noun-এর সংখ্যা নির্দেশ করছে।" },
+        { text: "tourists", role: "head", tag: "HEADWORD (Noun)", exp: "Object অংশের মূল Noun।" },
+        { text: "every winter.", role: "post", tag: "Post-modifier (Adverbial Phrase)", exp: "আকর্ষণের সময় (Time) নির্দেশ করছে।" }
+      ]
+    },
+    {
+      label: "বাক্য ৩ (Appositive)",
+      tokens: [
+        { text: "Kazi Nazrul Islam,", role: "head", tag: "HEADWORD (Proper Noun)", exp: "বাক্যের মূল ব্যক্তিবাচক Subject।" },
+        { text: "our national poet,", role: "post", tag: "Post-modifier (Appositive)", exp: "দুই কমার মাঝে বসে কাজী নজরুল ইসলামের সমার্থক পরিচয় দিচ্ছে।" },
+        { text: "wrote", role: "head", tag: "HEADWORD (Verb)", exp: "বাক্যের মূল Past Verb।" },
+        { text: "fearlessly", role: "post", tag: "Post-modifier (Adverb)", exp: "'wrote' verb-এর পরে বসে লেখার ধরন (Manner) প্রকাশ করছে।" },
+        { text: "against colonial oppression.", role: "post", tag: "Post-modifier (Prepositional Phrase)", exp: "কার বিরুদ্ধে লিখেছিলেন তা Preposition 'against' দ্বারা যুক্ত করেছে।" }
+      ]
+    }
+  ];
+
+  let activeDissectIdx = 0;
+
+  function renderDissector(idx) {
+    activeDissectIdx = idx;
+    const presetWrap = document.getElementById("dissectorPresets");
+    const stage = document.getElementById("dissectStage");
+    const expBox = document.getElementById("dissectExplanation");
+    if (!presetWrap || !stage) return;
+
+    presetWrap.innerHTML = DISSECTOR_SENTENCES.map((s, i) =>
+      `<button class="btn-3d ${i === idx ? 'active-pill' : ''}" onclick="renderDissector(${i})">${s.label}</button>`
+    ).join("");
+
+    const sentence = DISSECTOR_SENTENCES[idx];
+    stage.innerHTML = sentence.tokens.map((t, tIdx) =>
+      `<div class="word-chip" id="dchip_${tIdx}" onclick="inspectDissectChip(${tIdx})">
+        <span class="chip-en">${t.text}</span>
+        <span class="chip-tag" id="dtag_${tIdx}">👆 ক্লিক করুন</span>
+      </div>`
+    ).join("");
+
+    expBox.innerHTML = "👆 ওপরের যেকোনো শব্দ-কার্ডে ক্লিক করে তার ব্যাকরণগত ভূমিকা জানুন।";
+  }
+
+  function inspectDissectChip(tIdx) {
+    const token = DISSECTOR_SENTENCES[activeDissectIdx].tokens[tIdx];
+    const chip = document.getElementById(`dchip_${tIdx}`);
+    const tag = document.getElementById(`dtag_${tIdx}`);
+    const expBox = document.getElementById("dissectExplanation");
+
+    chip.classList.add(`role-${token.role}`);
+    tag.textContent = token.tag;
+    expBox.innerHTML = `<strong style="color:var(--accent-primary);">"${token.text}" → ${token.tag}:</strong> ${token.exp}`;
+  }
+
+  function revealAllDissectorChips() {
+    DISSECTOR_SENTENCES[activeDissectIdx].tokens.forEach((_, idx) => inspectDissectChip(idx));
+    showToast("বাক্যের প্রতিটি অংশের Pre, Headword ও Post পরিচয় দেখানো হয়েছে।");
+  }
+
+  /* ==========================================================================
+     3. COMPLETE DATASET OF ALL 20 PASSAGES (10 GAPS EACH = 200 GAPS)
+     ========================================================================== */
+  const PASSAGES_DATA = [
+    {
+      num: 1,
+      title: "পরিবেশ ও বৃক্ষরোপণ (Environment & Tree Plantation)",
+      bnTranslation: "গাছ মানুষের প্রকৃত বন্ধু। এগুলো আমাদের অত্যাবশ্যকীয় অক্সিজেন সরবরাহ করে যা ছাড়া আমরা এক মুহূর্তও বেঁচে থাকতে পারি না। এছাড়াও, এগুলো আমাদের ছায়া, ফল, কাঠ এবং ওষুধ দেয়। অনেক মানুষ তাদের তাৎক্ষণিক চাহিদা মেটাতে নির্বিচারে গাছ কেটে ফেলে। ফলে আমাদের পরিবেশ তার বাস্তুসংস্থানিক ভারসাম্য হারাচ্ছে। বন উজাড়—যা একটি বড় পরিবেশগত হুমকি—আশঙ্কাজনক হারে বাড়ছে। আমরা যদি এই ধ্বংসাত্মক কাজ বন্ধ না করি, তবে পৃথিবী মরুভূমিতে পরিণত হবে। তাই আমাদের চারপাশে আরও বেশি গাছ লাগাতে হবে। সারাদেশে গৃহীত একটি বৃক্ষরোপণ কর্মসূচি আমাদের গ্রহকে বাঁচাতে পারে। আমাদের সবুজ আচ্ছাদন বাড়াতে প্রত্যেকের এগিয়ে আসা উচিত।",
+      segments: [
+        "Trees are ",
+        { id: "a", dir: "pre-modify the noun", hint: "friends (Noun)-এর আগে এমন একটি Adjective বসান যা গাছের উপকারী বন্ধুত্ব বোঝায়।", ans: "true / great / best", exp: "এখানে 'true' বা 'best' Adjective হিসেবে 'friends' noun-কে pre-modify করে গাছ যে মানুষের প্রকৃত বন্ধু তা প্রকাশ করছে।" },
+        " friends of human beings. They provide us with ",
+        { id: "b", dir: "pre-modify the noun", hint: "oxygen (Noun)-এর আগে তার অপরিহার্যতা বোঝাতে একটি Adjective বসান।", ans: "essential / vital / pure", exp: "অক্সিজেন জীবনের জন্য অপরিহার্য—তাই 'essential' বা 'vital' Adjective-টি 'oxygen'-কে pre-modify করেছে।" },
+        " oxygen without which we cannot survive ",
+        { id: "c", dir: "post-modify the verb with an adverbial phrase", hint: "survive (Verb)-এর পরে কতক্ষণ বা কোথায় বেঁচে থাকা অসম্ভব তা বোঝাতে একটি Adverbial Phrase বসান।", ans: "for a single moment / on earth", exp: "'for a single moment' (এক মুহূর্তের জন্যও) Adverbial Phrase হিসেবে 'survive' verb-এর সময়গত সীমা নির্দেশ করছে।" },
+        ". Besides, they give us shade, fruits, timber, and medicine. Many people cut down trees ",
+        { id: "d", dir: "post-modify the verb with an adverb", hint: "মানুষ কীভাবে গাছ কাটে তা বোঝাতে '-ly' যুক্ত একটি Adverb বসান।", ans: "indiscriminately / recklessly", exp: "'indiscriminately' (নির্বিচারে) Adverb-টি 'cut down' verb-কে post-modify করে কাজের ধরন বোঝাচ্ছে।" },
+        " to meet their immediate needs. As a result, ",
+        { id: "e", dir: "use a possessive to pre-modify the noun", hint: "environment-এর আগে আমাদের মালিকানা বোঝাতে Possessive (our) বসান।", ans: "our", exp: "'our' Possessive pronoun-টি 'environment' noun-এর আগে বসে আমাদের নিজেদের পরিবেশ নির্দেশ করছে।" },
+        " environment is losing its ecological balance. Deforestation, ",
+        { id: "f", dir: "post-modify the noun with an appositive", hint: "Deforestation-এর সমার্থক পরিচয় দিতে দুই কমার মাঝে একটি Noun Phrase (Appositive) বসান।", ans: "a major environmental threat", exp: "'a major environmental threat' একটি Appositive যা 'Deforestation' সম্পর্কে অতিরিক্ত পরিচয় দিচ্ছে।" },
+        ", is increasing at an alarming rate. If we do not stop ",
+        { id: "g", dir: "use a demonstrative to pre-modify the noun", hint: "destructive practice (Singular)-কে নির্দিষ্ট করে দেখাতে Demonstrative বসান।", ans: "this", exp: "'practice' Singular noun হওয়ায় এবং ঠিক আগের বাক্যে উল্লেখ থাকায় 'this' Demonstrative বসেছে।" },
+        " destructive practice, the earth will turn into a desert. So, we must plant ",
+        { id: "h", dir: "use a quantifier to pre-modify the noun", hint: "trees (Plural Countable)-এর সংখ্যা বা পরিমাণ বোঝাতে Quantifier বসান।", ans: "more / many", exp: "'more' বা 'many' Quantifier হিসেবে 'trees' plural noun-এর সংখ্যা নির্দেশ করছে।" },
+        " trees around us. A tree plantation program ",
+        { id: "i", dir: "post-modify the noun with a past participle phrase", hint: "program-এর পরে 'V3 + extension' যুক্ত করে কর্মসূচিটি কীভাবে গৃহীত হয়েছে তা বোঝান।", ans: "taken across the country / launched recently", exp: "কর্মসূচিটি গৃহীত হয়েছে (Passive), তাই 'taken across the country' Past Participle Phrase বসেছে।" },
+        " can save our planet. Everyone should come forward ",
+        { id: "j", dir: "post-modify the verb with an infinitive phrase", hint: "এগিয়ে আসার উদ্দেশ্য বোঝাতে 'to + V1' বসান।", ans: "to increase / to expand", exp: "'to increase' Infinitive-টি 'come forward' verb-এর উদ্দেশ্য প্রকাশ করছে।" },
+        " our green coverage."
+      ]
+    },
+    {
+      num: 2,
+      title: "সময়ের মূল্য (Value of Time)",
+      bnTranslation: "মানবজীবনে সময় অত্যন্ত মূল্যবান। একবার হারিয়ে গেলে তা কোনোভাবেই আর ফিরে পাওয়া যায় না। যারা সময়ের সর্বোত্তম ব্যবহার করে তারা জীবনে সফল হয়। অন্যদিকে, অলস মানুষেরা দীর্ঘমেয়াদে কষ্ট ভোগ করে। আমাদের জীবনের প্রতিটি মুহূর্ত সঠিকভাবে কাজে লাগানো উচিত। জাতির ভবিষ্যৎ নেতা শিক্ষার্থীরা তাদের দৈনন্দিন কাজে অবশ্যই সময়ানুবর্তী হতে হবে। তাদের একটি দৈনিক রুটিন তৈরি করা উচিত এবং তা কঠোরভাবে অনুসরণ করা উচিত। অযথা কাজে সময় নষ্ট করা অনুশোচনা ছাড়া কিছুই বয়ে আনে না। অতএব, একটি উজ্জ্বল ভবিষ্যৎ গড়তে আমাদের প্রতিটি সেকেন্ডকে মূল্য দেওয়া উচিত।",
+      segments: [
+        "Time is ",
+        { id: "a", dir: "use an intensifier to pre-modify the adjective", hint: "valuable (Adjective)-এর তীব্রতা বাড়াতে একটি Intensifier বসান।", ans: "very / extremely", exp: "'very' বা 'extremely' Intensifier হিসেবে 'valuable' adjective-এর মাত্রা বৃদ্ধি করেছে।" },
+        " valuable in human life. Once lost, it can never be regained ",
+        { id: "b", dir: "post-modify the verb with a prepositional phrase", hint: "regained (Verb)-এর পরে 'Preposition + Noun' বসিয়ে কীভাবে ফিরে পাওয়া অসম্ভব তা বোঝান।", ans: "in any way / at any cost", exp: "'in any way' (কোনোভাবেই) একটি Prepositional Phrase যা 'regained' verb-কে post-modify করেছে।" },
+        ". Those ",
+        { id: "c", dir: "post-modify the pronoun with a relative pronoun", hint: "Those (ব্যক্তিবাচক Pronoun)-এর পরে Relative Pronoun বসান।", ans: "who", exp: "ব্যক্তিবাচক 'Those'-এর পর Relative Pronoun 'who' বসে বাক্যাংশটিকে যুক্ত করেছে।" },
+        " make the best use of time succeed in life. On the other hand, ",
+        { id: "d", dir: "pre-modify the noun with a present participle / adjective", hint: "people-এর আগে অলস বা সময় অপচয়কারী অর্থে শব্দ বসান।", ans: "idle / time-wasting", exp: "'time-wasting' (Present Participle) বা 'idle' শব্দটি 'people' noun-কে pre-modify করেছে।" },
+        " people suffer in the long run. Every moment of ",
+        { id: "e", dir: "use a possessive to pre-modify the noun", hint: "life-এর আগে Possessive বসান।", ans: "our", exp: "'our' Possessive-টি 'life' noun-কে pre-modify করেছে।" },
+        " life should be utilized properly. Students, ",
+        { id: "f", dir: "post-modify the noun with an appositive", hint: "Students-দের পরিচয় হিসেবে একটি Appositive বসান।", ans: "the future leaders of the nation", exp: "'the future leaders of the nation' একটি Appositive যা 'Students'-এর অতিরিক্ত পরিচয় দিচ্ছে।" },
+        ", must be punctual in their daily activities. They should prepare a ",
+        { id: "g", dir: "pre-modify the noun with a noun adjective", hint: "routine-এর আগে একটি Noun বসিয়ে Noun Adjective তৈরি করুন।", ans: "study / class", exp: "'study' বা 'class' মূলত Noun, যা 'routine'-এর আগে বসে Noun Adjective হয়েছে।" },
+        " routine and follow it strictly. Wasting time ",
+        { id: "h", dir: "post-modify the verb with a present participle phrase", hint: "সময়ের অপচয় কীভাবে হয় তা বোঝাতে 'V1+ing + extension' বসান।", ans: "gossiping idly / in doing nothing", exp: "'gossiping idly' Present Participle Phrase-টি কীভাবে সময় নষ্ট হয় তা বর্ণনা করছে।" },
+        " brings nothing but regret. Therefore, we should value ",
+        { id: "i", dir: "use a quantifier to pre-modify the noun", hint: "single second-এর আগে প্রতিটি অর্থে Quantifier বসান।", ans: "every", exp: "'every' Quantifier হিসেবে প্রতিটি সেকেন্ডের গুরুত্ব বোঝাচ্ছে।" },
+        " single second ",
+        { id: "j", dir: "post-modify the verb with an infinitive phrase", hint: "সময়ের মূল্য দেওয়ার উদ্দেশ্য বোঝাতে 'to + V1' বসান।", ans: "to build / to ensure", exp: "'to build' Infinitive-টি 'value' করার উদ্দেশ্য স্পষ্ট করছে।" },
+        " a bright future."
+      ]
+    },
+    {
+      num: 3,
+      title: "বই পড়ার অভ্যাস (Habit of Reading Books)",
+      bnTranslation: "বই পড়া একটি চমৎকার অভ্যাস। একাকীত্বের সময়ে একটি ভালো বই বিশ্বস্ত সঙ্গীর মতো কাজ করে। মহান লেখকদের লেখা বইগুলোতে যুগের পর যুগের প্রজ্ঞা নিহিত থাকে। আমরা যখন বই পড়ি, তখন জ্ঞান ও কল্পনার এক বিশাল জগতে প্রবেশ করি। তবে তরুণ প্রজন্মের মধ্যে এই মহৎ অভ্যাসটি কমে যাচ্ছে। অনেক তরুণ স্মার্টফোনে স্ক্রল করে অসংখ্য ঘণ্টা ব্যয় করে। তারা খুব কমই কোনো পাবলিক লাইব্রেরিতে যায়। পিতামাতা ও শিক্ষকদের উচিত তাদের নিয়মিত বই পড়তে উৎসাহিত করা। ব্যাপক পঠনপাঠনের অধিকারী একজন ব্যক্তি সহজেই অজ্ঞতা জয় করতে পারেন। প্রকৃতপক্ষে, বই আমাদের মনকে আলোকিত করে।",
+      segments: [
+        "Reading books is a ",
+        { id: "a", dir: "pre-modify the noun", hint: "habit-এর আগে ইতিবাচক গুণবাচক Adjective বসান।", ans: "good / wonderful / noble", exp: "'good' বা 'wonderful' Adjective-টি 'habit' noun-কে pre-modify করেছে।" },
+        " habit. A good book acts as a ",
+        { id: "b", dir: "pre-modify the noun", hint: "companion-এর আগে কেমন সঙ্গী তা বোঝাতে Adjective বসান।", ans: "faithful / true / silent", exp: "'faithful' (বিশ্বস্ত) Adjective-টি 'companion'-কে বিশেষায়িত করেছে।" },
+        " companion in times of loneliness. Books ",
+        { id: "c", dir: "post-modify the noun with a past participle phrase", hint: "Books-এর পরে 'written by...' যুক্ত করে Past Participle Phrase তৈরি করুন।", ans: "written by great authors", exp: "বইগুলো মহান লেখকদের দ্বারা লিখিত (Passive), তাই 'written by great authors' বসেছে।" },
+        " contain the wisdom of ages. When we read a book, we enter into a ",
+        { id: "d", dir: "pre-modify the noun", hint: "world-এর আগে বিশাল বা নতুন অর্থে Adjective বসান।", ans: "vast / new", exp: "'vast' Adjective-টি 'world'-এর ব্যাপ্তি বোঝাচ্ছে।" },
+        " world of knowledge and imagination. However, ",
+        { id: "e", dir: "use a demonstrative to pre-modify the noun", hint: "noble habit (Singular)-কে নির্দেশ করতে Demonstrative বসান।", ans: "this", exp: "'noble habit' Singular noun phrase হওয়ায় 'this' বসেছে।" },
+        " noble habit is declining among the young generation. Many young people spend ",
+        { id: "f", dir: "use a quantifier to pre-modify the noun", hint: "hours (Plural)-এর আগে অনেক অর্থে Quantifier বসান।", ans: "many / countless", exp: "'many' বা 'countless' Quantifier হিসেবে 'hours'-এর সংখ্যা বোঝাচ্ছে।" },
+        " hours scrolling on smartphones. They rarely visit a ",
+        { id: "g", dir: "pre-modify the noun with a noun adjective", hint: "library-এর আগে একটি Noun বসান (যেমন school/village/community)।", ans: "school / village / community", exp: "'school' বা 'village' Noun হয়েও 'library'-এর আগে বসে Noun Adjective হয়েছে।" },
+        " library. Parents and teachers should encourage them ",
+        { id: "h", dir: "post-modify the verb with an infinitive phrase", hint: "encourage করার উদ্দেশ্য বোঝাতে 'to + V1 + extension' বসান।", ans: "to read books regularly", exp: "'to read books regularly' Infinitive Phrase হিসেবে কী করতে উৎসাহিত করা উচিত তা বোঝাচ্ছে।" },
+        ". A person ",
+        { id: "i", dir: "post-modify the noun with a prepositional phrase", hint: "person-এর পরে 'of/with + Noun Phrase' বসান।", ans: "of wide reading / with vast knowledge", exp: "'of wide reading' Prepositional Phrase-টি 'A person'-কে post-modify করেছে।" },
+        " can easily overcome ignorance. Indeed, books enlighten ",
+        { id: "j", dir: "use a possessive to pre-modify the noun", hint: "minds-এর আগে Possessive বসান।", ans: "our", exp: "'our' Possessive-টি 'minds' noun-কে pre-modify করেছে।" },
+        " minds."
+      ]
+    },
+    {
+      num: 4,
+      title: "বাংলা নববর্ষ (Pahela Baishakh)",
+      bnTranslation: "পহেলা বৈশাখ বাংলা বর্ষপঞ্জির প্রথম দিন। এটি সারাদেশে উৎসবমুখরভাবে উদযাপিত হয়। নতুন বছরকে বরণ করতে মানুষ সকালে তাড়াতাড়ি ঘুম থেকে ওঠে। নারীরা ঐতিহ্যবাহী শাড়ি পরেন এবং পুরুষেরা ঐতিহ্যবাহী পাঞ্জাবি পরেন। সাংস্কৃতিক সংগঠনগুলো রমনা বটমূলে বিভিন্ন অনুষ্ঠানের আয়োজন করে। ইউনেস্কোর সাংস্কৃতিক ঐতিহ্য মঙ্গল শোভাযাত্রা উদযাপনে বিশেষ রঙ যোগ করে। ব্যবসায়ীরা হালখাতা নামে পরিচিত তাদের নতুন হিসাবের খাতা খোলেন। সুসম্পর্ক বজায় রাখতে তারা ক্রেতাদের মিষ্টি খাওয়ান। ঐতিহ্যগতভাবে প্রস্তুতকৃত পান্তা-ইলিশের মতো খাবার সবাই উপভোগ করে। এই উৎসব মানুষের মধ্যে সামাজিক সম্প্রীতি সুদৃঢ় করে।",
+      segments: [
+        "Pahela Baishakh is the ",
+        { id: "a", dir: "use an ordinal numeral to pre-modify the noun", hint: "day-এর আগে ক্রমবাচক সংখ্যা (first/second...) বসান।", ans: "first", exp: "পহেলা বৈশাখ বছরের প্রথম দিন, তাই 'first' Ordinal numeral বসেছে।" },
+        " day of the Bangla calendar. It is celebrated ",
+        { id: "b", dir: "post-modify the verb with an adverb", hint: "কীভাবে উদযাপিত হয় তা বোঝাতে Adverb বসান।", ans: "festively / colorfully / enthusiastically", exp: "'festively' (উৎসবমুখরভাবে) Adverb-টি 'celebrated' verb-কে post-modify করেছে।" },
+        " across the country. People wake up ",
+        { id: "c", dir: "post-modify the verb with an adverb", hint: "সকালে কখন ঘুম থেকে ওঠে তা বোঝাতে Adverb বসান।", ans: "early", exp: "'early' Adverb-টি 'wake up' verb-এর সময় নির্দেশ করছে।" },
+        " in the morning to welcome the new year. Women wear ",
+        { id: "d", dir: "pre-modify the noun", hint: "sarees-এর আগে ঐতিহ্যবাহী বা রঙিন অর্থে Adjective বসান।", ans: "traditional / colorful", exp: "'traditional' বা 'colorful' Adjective-টি 'sarees'-কে pre-modify করেছে।" },
+        " sarees and men put on traditional panjabis. Cultural organizations arrange ",
+        { id: "e", dir: "use a quantifier to pre-modify the noun", hint: "programs-এর আগে Quantifier বসান।", ans: "many / several", exp: "'many' বা 'several' Quantifier হিসেবে 'programs'-এর সংখ্যা বোঝাচ্ছে।" },
+        " programs at Ramna Batamul. Mangal Shobhajatra, ",
+        { id: "f", dir: "post-modify the noun with an appositive", hint: "Mangal Shobhajatra-এর পরিচয় দিতে একটি Appositive বসান।", ans: "a UNESCO cultural heritage", exp: "'a UNESCO cultural heritage' একটি Appositive যা মঙ্গল শোভাযাত্রার পরিচয় তুলে ধরছে।" },
+        ", adds special color to the celebration. Traders open ",
+        { id: "g", dir: "use a possessive to pre-modify the noun", hint: "Traders (Plural)-এর সাথে সঙ্গতিপূর্ণ Possessive বসান।", ans: "their", exp: "Subject 'Traders' Plural হওয়ায় Possessive হিসেবে 'their' বসেছে।" },
+        " new account books known as Halkhata. They offer sweets to customers ",
+        { id: "h", dir: "post-modify the verb with an infinitive phrase", hint: "মিষ্টি খাওয়ানোর উদ্দেশ্য বোঝাতে 'to + V1 + extension' বসান।", ans: "to maintain good relations", exp: "'to maintain good relations' Infinitive Phrase-টি উদ্দেশ্য প্রকাশ করছে।" },
+        ". Foods ",
+        { id: "i", dir: "post-modify the noun with a past participle phrase", hint: "Foods-এর পরে 'prepared...' বা 'served...' দিয়ে Past Participle Phrase বসান।", ans: "prepared traditionally / served in earthen pots", exp: "'prepared traditionally' Past Participle Phrase হিসেবে 'Foods'-কে post-modify করেছে।" },
+        " like Panta-Ilish are enjoyed by all. This festival strengthens ",
+        { id: "j", dir: "pre-modify the noun", hint: "harmony-এর আগে সামাজিক বা সাম্প্রদায়িক অর্থে Adjective বসান।", ans: "social / communal", exp: "'social' বা 'communal' Adjective-টি 'harmony'-কে pre-modify করেছে।" },
+        " harmony among people."
+      ]
+    },
+    {
+      num: 5,
+      title: "সততা ও নৈতিকতা (Honesty & Morality)",
+      bnTranslation: "সততা একটি মহৎ গুণ যা মানুষের চরিত্রকে মহিমান্বিত করে। একজন সৎ ব্যক্তি কখনো মিথ্যা বলেন না বা অন্যকে প্রতারিত করেন না। যদিও তিনি শুরুতে অনেক কষ্টের সম্মুখীন হতে পারেন, তবুও তিনি সর্বত্র সম্মান অর্জন করেন। সমাজ উচ্চ নৈতিকতাসম্পন্ন একজন মানুষকে সম্মান করে। বিপরীতে, অসৎ ব্যক্তিরা অন্যায় উপায়ে সম্পদ সঞ্চয় করে, তবুও তারা কখনো মনের শান্তি পায় না। সত্যবাদিতা—সকল গুণের মূল—আমাদের অভ্যন্তরীণ শক্তি দেয়। শৈশব থেকেই শিশুদের নৈতিক মূল্যবোধ শেখানো উচিত। আমরা যদি আমাদের দৈনন্দিন লেনদেনে সততা চর্চা করি, তবে দুর্নীতি দূর হবে। বারবার মিথ্যা বলা কোনো ব্যক্তিকে কেউ বিশ্বাস করে না। তাই একটি মহৎ জীবন যাপনের জন্য আমাদের সৎ থাকতে হবে।",
+      segments: [
+        "Honesty is a ",
+        { id: "a", dir: "pre-modify the noun", hint: "virtue-এর আগে গুণবাচক Adjective বসান।", ans: "noble / great", exp: "'noble' বা 'great' Adjective-টি 'virtue'-কে pre-modify করেছে।" },
+        " virtue that elevates human character. An ",
+        { id: "b", dir: "pre-modify the noun", hint: "person-এর আগে এবং 'An'-এর পরে Vowel sound যুক্ত Adjective বসান।", ans: "honest", exp: "পূর্বে Article 'An' থাকায় এবং অনুচ্ছেদটি সততা নিয়ে হওয়ায় 'honest' বসেছে।" },
+        " person never tells a lie or deceives others. Though he may face ",
+        { id: "c", dir: "use a quantifier to pre-modify the noun", hint: "hardships-এর আগে Quantifier বসান।", ans: "many / some", exp: "'many' বা 'some' Quantifier হিসেবে 'hardships'-কে pre-modify করেছে।" },
+        " hardships initially, he earns respect everywhere. Society honors a man ",
+        { id: "d", dir: "post-modify the noun with a prepositional phrase", hint: "a man-এর পরে 'of/with + Noun Phrase' বসান।", ans: "of high integrity / with honesty", exp: "'of high integrity' Prepositional Phrase-টি 'a man'-কে post-modify করেছে।" },
+        ". On the contrary, dishonest people accumulate wealth ",
+        { id: "e", dir: "post-modify the verb with a prepositional phrase", hint: "কীভাবে সম্পদ সঞ্চয় করে তা বোঝাতে Prepositional Phrase বসান।", ans: "through unfair means", exp: "'through unfair means' Prepositional Phrase হিসেবে 'accumulate' verb-কে post-modify করেছে।" },
+        ", yet they never find peace of mind. Truthfulness, ",
+        { id: "f", dir: "post-modify the noun with an appositive", hint: "Truthfulness-এর পরিচয় হিসেবে Appositive বসান।", ans: "the root of all virtues", exp: "'the root of all virtues' একটি Appositive যা সত্যবাদিতার গুরুত্ব প্রকাশ করছে।" },
+        ", gives us inner strength. Children should be taught moral values ",
+        { id: "g", dir: "post-modify the verb with an adverbial phrase", hint: "কখন থেকে শেখানো উচিত তা বোঝাতে Adverbial Phrase বসান।", ans: "from early childhood", exp: "'from early childhood' Adverbial Phrase-টি সময়ের সূচনা নির্দেশ করছে।" },
+        ". If we practice honesty in ",
+        { id: "h", dir: "use a possessive to pre-modify the noun", hint: "daily dealings-এর আগে Possessive বসান।", ans: "our", exp: "Subject 'we' হওয়ায় Possessive হিসেবে 'our' বসেছে।" },
+        " daily dealings, corruption will disappear. Nobody trusts a person ",
+        { id: "i", dir: "post-modify the noun with a present participle phrase", hint: "person-এর পরে 'telling...' বা 'deceiving...' যুক্ত করে Present Participle Phrase বসান।", ans: "telling lies repeatedly", exp: "'telling lies repeatedly' Present Participle Phrase হিসেবে 'a person'-কে post-modify করেছে।" },
+        ". So, we must remain honest ",
+        { id: "j", dir: "post-modify the verb with an infinitive phrase", hint: "সৎ থাকার উদ্দেশ্য বোঝাতে 'to + V1' বসান।", ans: "to lead / to live", exp: "'to lead' Infinitive-টি 'remain honest'-এর উদ্দেশ্য বোঝাচ্ছে।" },
+        " a noble life."
+      ]
+    },
+    {
+      num: 6,
+      title: "আর্সেনিক দূষণ (Arsenic Pollution)",
+      bnTranslation: "আর্সেনিক একটি অত্যন্ত বিষাক্ত রাসায়নিক উপাদান। আর্সেনিক দূষিত পানি পান করলে মানবদেহে মারাত্মক রোগ সৃষ্টি হয়। বাংলাদেশে অনেক নলকূপ আর্সেনিক দ্বারা দূষিত বলে শনাক্ত হয়েছে। গ্রামীণ এলাকায় বসবাসকারী মানুষ এই সংকটের সবচেয়ে বড় শিকার। আর্সেনিকোসিসের লক্ষণগুলো ত্বকে ধীরে ধীরে প্রকাশ পায়। এই বিপদ প্রতিরোধ করতে মানুষকে অবশ্যই নিরাপদ পানি পান করতে হবে। বর্ষাকালে সংগৃহীত বৃষ্টির পানি সম্পূর্ণ আর্সেনিকমুক্ত। এছাড়া, ফুটিয়ে বা ফিল্টার করে ভূপৃষ্ঠের পানি বিশুদ্ধ করা যায়। জনসচেতনতা বাড়াতে সরকার ও এনজিওগুলো নিরলসভাবে কাজ করছে। আমাদের কঠোরভাবে তাদের স্বাস্থ্যবিধি অনুসরণ করা উচিত।",
+      segments: [
+        "Arsenic is a ",
+        { id: "a", dir: "use an intensifier to pre-modify the adjective", hint: "poisonous-এর মাত্রা বাড়াতে Intensifier বসান।", ans: "very / highly / extremely", exp: "'highly' বা 'extremely' Intensifier হিসেবে 'poisonous' adjective-কে pre-modify করেছে।" },
+        " poisonous chemical element. Drinking arsenic-contaminated water causes ",
+        { id: "b", dir: "pre-modify the noun", hint: "diseases-এর আগে মারাত্মক অর্থে Adjective বসান।", ans: "fatal / deadly / serious", exp: "'fatal' বা 'deadly' Adjective-টি 'diseases'-কে pre-modify করেছে।" },
+        " diseases in the human body. In Bangladesh, ",
+        { id: "c", dir: "use a quantifier to pre-modify the noun", hint: "tube-wells-এর আগে Quantifier বসান।", ans: "many / thousands of", exp: "'many' বা 'thousands of' Quantifier হিসেবে নলকূপের সংখ্যা বোঝাচ্ছে।" },
+        " tube-wells have been found contaminated with arsenic. People ",
+        { id: "d", dir: "post-modify the noun with a present participle phrase", hint: "People-এর পরে 'living...' বা 'drinking...' যুক্ত করে Present Participle Phrase বসান।", ans: "living in rural areas / drinking tube-well water", exp: "'living in rural areas' Present Participle Phrase হিসেবে 'People'-কে নির্দিষ্ট করেছে।" },
+        " are the worst victims of this crisis. The symptoms of arsenicosis appear ",
+        { id: "e", dir: "post-modify the verb with an adverb", hint: "লক্ষণগুলো কীভাবে প্রকাশ পায় তা বোঝাতে Adverb বসান।", ans: "gradually / slowly", exp: "'gradually' (ধীরে ধীরে) Adverb-টি 'appear' verb-কে post-modify করেছে।" },
+        " on the skin. To prevent ",
+        { id: "f", dir: "use a demonstrative to pre-modify the noun", hint: "danger (Singular)-এর আগে Demonstrative বসান।", ans: "this", exp: "'danger' Singular noun হওয়ায় 'this' Demonstrative বসেছে।" },
+        " danger, people must drink safe water. Rainwater ",
+        { id: "g", dir: "post-modify the noun with a past participle phrase", hint: "Rainwater-এর পরে 'collected...' বা 'stored...' দিয়ে Past Participle Phrase বসান।", ans: "collected during monsoon / stored properly", exp: "'collected during monsoon' Past Participle Phrase-টি 'Rainwater'-কে post-modify করেছে।" },
+        " is completely free from arsenic. Besides, surface water can be purified ",
+        { id: "h", dir: "post-modify the verb with a present participle phrase", hint: "কীভাবে পানি বিশুদ্ধ করা যায় তা বোঝাতে 'by + V1+ing...' বসান।", ans: "by boiling or filtering", exp: "'by boiling or filtering' Present Participle Phrase হিসেবে বিশুদ্ধ করার পদ্ধতি বোঝাচ্ছে।" },
+        ". Government and NGOs are working ",
+        { id: "i", dir: "post-modify the verb with an adverb", hint: "কীভাবে কাজ করছে তা বোঝাতে Adverb বসান।", ans: "tirelessly / actively", exp: "'tirelessly' (নিরলসভাবে) Adverb-টি 'working' verb-কে post-modify করেছে।" },
+        " to raise awareness. We should follow ",
+        { id: "j", dir: "use a possessive to pre-modify the noun", hint: "health guidelines-এর আগে Possessive বসান।", ans: "their / our", exp: "'their' (সরকার ও এনজিওদের প্রদত্ত) Possessive-টি 'health guidelines'-কে pre-modify করেছে।" },
+        " health guidelines strictly."
+      ]
+    },
+    {
+      num: 7,
+      title: "বাংলাদেশের গ্রামীণ জীবন (Village Life in Bangladesh)",
+      bnTranslation: "বাংলাদেশের গ্রামীণ জীবন অত্যন্ত শান্ত ও প্রাকৃতিক। আমাদের অধিকাংশ মানুষ গ্রামে বাস করেন এবং কৃষির ওপর নির্ভরশীল। কৃষকেরা ভোর থেকে সন্ধ্যা পর্যন্ত মাঠে কঠোর পরিশ্রম করেন। সমগ্র জাতিকে খাওয়ানোর জন্য তারা বিভিন্ন ফসল ফলান। গ্রামাঞ্চলের বাতাস সতেজ ও দূষণমুক্ত। মাঠের মধ্য দিয়ে বয়ে যাওয়া নদীগুলো গ্রামীণ এলাকার প্রাকৃতিক সৌন্দর্য বৃদ্ধি করে। তবে, গ্রামবাসীরা এখনো মানসম্মত স্বাস্থ্যসেবা ও উচ্চশিক্ষার মতো অনেক আধুনিক সুযোগ-সুবিধা থেকে বঞ্চিত। জাতীয় অগ্রগতির জন্য এই খাতগুলোর উন্নয়ন অপরিহার্য। আমাদের অর্থনীতির মেরুদণ্ড গ্রামীণ উন্নয়ন শহরমুখী অভিবাসন কমাতে পারে। আমাদের গ্রামগুলোকে উন্নত করতে আমাদের একসঙ্গে কাজ করতে হবে।",
+      segments: [
+        "Village life in Bangladesh is ",
+        { id: "a", dir: "use an intensifier to pre-modify the adjective", hint: "serene-এর মাত্রা বাড়াতে Intensifier বসান।", ans: "very / remarkably", exp: "'very' বা 'remarkably' Intensifier হিসেবে 'serene' adjective-কে pre-modify করেছে।" },
+        " serene and natural. Most of ",
+        { id: "b", dir: "use a possessive to pre-modify the noun", hint: "people-এর আগে Possessive বসান।", ans: "our", exp: "'our' Possessive-টি 'people'-কে pre-modify করেছে।" },
+        " people live in villages and depend on agriculture. Farmers work ",
+        { id: "c", dir: "post-modify the verb with an adverb", hint: "কৃষকেরা কীভাবে কাজ করেন তা বোঝাতে Adverb বসান।", ans: "hard / tirelessly", exp: "'hard' বা 'tirelessly' Adverb হিসেবে 'work' verb-কে post-modify করেছে।" },
+        " in the fields from dawn to dusk. They grow ",
+        { id: "d", dir: "pre-modify the noun", hint: "crops-এর আগে বিভিন্ন বা সোনালি অর্থে Adjective বসান।", ans: "various / golden", exp: "'various' বা 'golden' Adjective-টি 'crops'-কে pre-modify করেছে।" },
+        " crops to feed the entire nation. The air ",
+        { id: "e", dir: "post-modify the noun with a prepositional phrase", hint: "The air-এর পরে কোথাকার বাতাস তা বোঝাতে Prepositional Phrase বসান।", ans: "of villages / in the countryside", exp: "'of villages' Prepositional Phrase-টি 'The air'-কে post-modify করেছে।" },
+        " is fresh and unpolluted. Rivers ",
+        { id: "f", dir: "post-modify the noun with a present participle phrase", hint: "Rivers-এর পরে 'flowing...' যুক্ত করে Present Participle Phrase বসান।", ans: "flowing through the fields", exp: "'flowing through the fields' Present Participle Phrase-টি 'Rivers'-কে বর্ণনা করছে।" },
+        " enhance the scenic beauty of rural areas. However, villagers still lack ",
+        { id: "g", dir: "use a quantifier to pre-modify the noun", hint: "modern facilities-এর আগে Quantifier বসান।", ans: "many / sufficient", exp: "'many' বা 'sufficient' Quantifier হিসেবে সুযোগ-সুবিধার পরিমাণ বোঝাচ্ছে।" },
+        " modern facilities like quality healthcare and higher education. Improving ",
+        { id: "h", dir: "use a demonstrative to pre-modify the noun", hint: "sectors (Plural)-এর আগে Demonstrative বসান।", ans: "these", exp: "'sectors' Plural noun হওয়ায় 'these' Demonstrative বসেছে।" },
+        " sectors is essential for national progress. Rural development, ",
+        { id: "i", dir: "post-modify the noun with an appositive", hint: "Rural development-এর পরিচয় হিসেবে Appositive বসান।", ans: "the backbone of our economy", exp: "'the backbone of our economy' একটি Appositive যা গ্রামীণ উন্নয়নের গুরুত্ব বোঝাচ্ছে।" },
+        ", can reduce urban migration. We must work together ",
+        { id: "j", dir: "post-modify the verb with an infinitive phrase", hint: "একসঙ্গে কাজ করার উদ্দেশ্য বোঝাতে 'to + V1' বসান।", ans: "to develop / to modernize", exp: "'to develop' Infinitive-টি 'work together'-এর উদ্দেশ্য প্রকাশ করছে।" },
+        " our villages."
+      ]
+    },
+    {
+      num: 8,
+      title: "কাজী নজরুল ইসলাম (Kazi Nazrul Islam)",
+      bnTranslation: "আমাদের জাতীয় কবি কাজী নজরুল ইসলাম চুরুলিয়ায় জন্মগ্রহণ করেন। শৈশব থেকেই তিনি কাব্যপ্রতিভার অসাধারণ লক্ষণ দেখিয়েছিলেন। প্রথম বিশ্বযুদ্ধে অংশগ্রহণের জন্য তিনি ব্রিটিশ ভারতীয় সেনাবাহিনীতে যোগ দেন। যুদ্ধ থেকে ফিরে আসার পর তিনি কলকাতায় তাঁর সাহিত্যজীবন শুরু করেন। শোষণের বিরুদ্ধে লেখা তাঁর কবিতাগুলো নিপীড়িত মানুষকে ঔপনিবেশিক শাসনের বিরুদ্ধে জেগে উঠতে অনুপ্রাণিত করেছিল। ব্রিটিশ সরকার তাঁর বেশ কয়েকটি বই নিষিদ্ধ করেছিল এবং তাঁকে কারারুদ্ধ করেছিল। এমনকি কারাগারে থেকেও তিনি অন্যায়ের বিরুদ্ধে নির্ভীকভাবে লিখেছিলেন। তাঁর বিখ্যাত কবিতা 'বিদ্রোহী' তাঁকে রাতারাতি অত্যন্ত জনপ্রিয় করে তুলেছিল। আজও মানুষ গভীর শ্রদ্ধার সাথে তাঁকে স্মরণ করে। তাঁর রচনাবলি লক্ষ লক্ষ পাঠককে অনুপ্রাণিত করে চলেছে।",
+      segments: [
+        "Kazi Nazrul Islam, ",
+        { id: "a", dir: "post-modify the noun with an appositive", hint: "কাজী নজরুল ইসলামের পরিচয় হিসেবে Appositive বসান।", ans: "our national poet", exp: "'our national poet' একটি Appositive যা কাজী নজরুল ইসলামের পরিচয় দিচ্ছে।" },
+        ", was born in Churulia. From his childhood, he showed ",
+        { id: "b", dir: "pre-modify the noun", hint: "signs-এর আগে অসাধারণ অর্থে Adjective বসান।", ans: "remarkable / extraordinary", exp: "'remarkable' বা 'extraordinary' Adjective-টি 'signs'-কে pre-modify করেছে।" },
+        " signs of poetic genius. He joined the British Indian Army ",
+        { id: "c", dir: "post-modify the verb with an infinitive phrase", hint: "সেনাবাহিনীতে যোগ দেওয়ার উদ্দেশ্য বোঝাতে 'to + V1' বসান।", ans: "to fight / to serve", exp: "'to fight' Infinitive-টি সেনাবাহিনীতে যোগ দেওয়ার উদ্দেশ্য প্রকাশ করছে।" },
+        " in the First World War. After returning from the war, he began ",
+        { id: "d", dir: "use a possessive to pre-modify the noun", hint: "literary career-এর আগে Possessive বসান।", ans: "his", exp: "Subject 'he' হওয়ায় Possessive হিসেবে 'his' বসেছে।" },
+        " literary career in Kolkata. His poems ",
+        { id: "e", dir: "post-modify the noun with a past participle phrase", hint: "poems-এর পরে 'written...' যুক্ত করে Past Participle Phrase বসান।", ans: "written against oppression", exp: "'written against oppression' Past Participle Phrase হিসেবে 'His poems'-কে post-modify করেছে।" },
+        " inspired the oppressed people to rise against colonial rule. The British government banned ",
+        { id: "f", dir: "use a quantifier to pre-modify the noun", hint: "of his books-এর আগে Quantifier বসান।", ans: "many / several", exp: "'many' বা 'several' Quantifier হিসেবে নিষিদ্ধ বইয়ের সংখ্যা নির্দেশ করছে।" },
+        " of his books and imprisoned him. Even in prison, he wrote ",
+        { id: "g", dir: "post-modify the verb with an adverb", hint: "কারাগারে তিনি কীভাবে লিখেছিলেন তা বোঝাতে Adverb বসান।", ans: "fearlessly / boldly", exp: "'fearlessly' (নির্ভীকভাবে) Adverb-টি 'wrote' verb-কে post-modify করেছে।" },
+        " against injustice. His famous poem \"Bidrohi\" made him ",
+        { id: "h", dir: "use an intensifier to pre-modify the adjective", hint: "popular-এর মাত্রা বাড়াতে Intensifier বসান।", ans: "immensely / extremely", exp: "'immensely' বা 'extremely' Intensifier হিসেবে 'popular' adjective-কে pre-modify করেছে।" },
+        " popular overnight. Today, people remember him ",
+        { id: "i", dir: "post-modify the verb with a prepositional phrase", hint: "কীভাবে স্মরণ করে তা বোঝাতে Prepositional Phrase বসান।", ans: "with deep respect / with gratitude", exp: "'with deep respect' Prepositional Phrase-টি 'remember' verb-কে post-modify করেছে।" },
+        ". His works continue ",
+        { id: "j", dir: "post-modify the verb with an infinitive phrase", hint: "continue-এর পরে 'to + V1' বসান।", ans: "to inspire / to motivate", exp: "'to inspire' Infinitive-টি 'continue' verb-এর পরে বসে অর্থ সম্পূর্ণ করেছে।" },
+        " millions of readers."
+      ]
+    },
+    {
+      num: 9,
+      title: "সড়ক দুর্ঘটনা (Road Accidents)",
+      bnTranslation: "সড়ক দুর্ঘটনা আমাদের দেশে একটি মারাত্মক সমস্যায় পরিণত হয়েছে। প্রায় প্রতিদিনই আমরা সংবাদপত্রে মর্মান্তিক দুর্ঘটনার হৃদয়বিদারক খবর দেখি। বেপরোয়া গাড়ি চালানোই এই ট্র্যাজেডিগুলোর প্রধান কারণ। অনেক চালক ট্রাফিক সংকেত না মেনে বেপরোয়াভাবে গাড়ি চালান। তদুপরি, ফিটনেসবিহীন যানবাহন মহাসড়কে অবাধে চলাচল করে। অসতর্কভাবে রাস্তা পার হওয়া পথচারীরাও দুর্ঘটনার জন্য দায়ী। ট্রাফিক পুলিশকে অবশ্যই এই আইনগুলো কঠোরভাবে প্রয়োগ করতে হবে। লাইসেন্স পাওয়ার আগে চালকদের যথাযথ প্রশিক্ষণ প্রয়োজন। জনসচেতনতা—একটি মূল প্রতিরোধমূলক ব্যবস্থা—সমানভাবে গুরুত্বপূর্ণ। সড়কে মূল্যবান জীবন বাঁচাতে আমাদের অবশ্যই সতর্ক থাকতে হবে।",
+      segments: [
+        "Road accidents have become a ",
+        { id: "a", dir: "pre-modify the noun", hint: "problem-এর আগে মারাত্মক অর্থে Adjective বসান।", ans: "severe / burning / serious", exp: "'severe' বা 'serious' Adjective-টি 'problem'-কে pre-modify করেছে।" },
+        " problem in our country. Almost every day, we see ",
+        { id: "b", dir: "pre-modify the noun", hint: "news-এর আগে দুঃখজনক বা হৃদয়বিদারক অর্থে Adjective বসান।", ans: "tragic / heartbreaking", exp: "'tragic' বা 'heartbreaking' Adjective-টি 'news'-কে pre-modify করেছে।" },
+        " news of fatal crashes in newspapers. Reckless driving is the ",
+        { id: "c", dir: "pre-modify the noun", hint: "cause-এর আগে প্রধান অর্থে Adjective বসান।", ans: "main / primary", exp: "'main' বা 'primary' Adjective-টি 'cause'-কে pre-modify করেছে।" },
+        " cause behind these tragedies. Many drivers drive vehicles ",
+        { id: "d", dir: "post-modify the verb with an adverb", hint: "চালকেরা কীভাবে গাড়ি চালান তা বোঝাতে Adverb বসান।", ans: "recklessly / carelessly", exp: "'recklessly' (বেপরোয়াভাবে) Adverb-টি 'drive' verb-কে post-modify করেছে।" },
+        " without following traffic signals. Moreover, ",
+        { id: "e", dir: "pre-modify the noun with a past participle / adjective", hint: "vehicles-এর আগে ত্রুটিপূর্ণ বা ক্ষতিগ্রস্ত অর্থে শব্দ বসান।", ans: "damaged / unfit", exp: "'damaged' (Past Participle) বা 'unfit' শব্দটি 'vehicles'-কে pre-modify করেছে।" },
+        " vehicles ply on the highways unchecked. Pedestrians ",
+        { id: "f", dir: "post-modify the noun with a present participle phrase", hint: "Pedestrians-এর পরে 'crossing...' যুক্ত করে Present Participle Phrase বসান।", ans: "crossing roads carelessly", exp: "'crossing roads carelessly' Present Participle Phrase-টি পথচারীদের অসতর্কতা বোঝাচ্ছে।" },
+        " also contribute to accidents. Traffic police must enforce ",
+        { id: "g", dir: "use a demonstrative to pre-modify the noun", hint: "laws (Plural)-এর আগে Demonstrative বসান।", ans: "these", exp: "'laws' Plural noun হওয়ায় 'these' Demonstrative বসেছে।" },
+        " laws strictly. Drivers need ",
+        { id: "h", dir: "pre-modify the noun", hint: "training-এর আগে যথাযথ অর্থে Adjective বসান।", ans: "proper / thorough", exp: "'proper' বা 'thorough' Adjective-টি 'training'-কে pre-modify করেছে।" },
+        " training before getting licenses. Public awareness, ",
+        { id: "i", dir: "post-modify the noun with an appositive", hint: "Public awareness-এর পরিচয় হিসেবে Appositive বসান।", ans: "a key preventive measure", exp: "'a key preventive measure' একটি Appositive যা জনসচেতনতার ভূমিকা স্পষ্ট করছে।" },
+        ", is equally vital. We must be cautious ",
+        { id: "j", dir: "post-modify the verb with an infinitive phrase", hint: "সতর্ক থাকার উদ্দেশ্য বোঝাতে 'to + V1' বসান।", ans: "to save / to protect", exp: "'to save' Infinitive-টি সতর্ক থাকার উদ্দেশ্য প্রকাশ করছে।" },
+        " valuable lives on the road."
+      ]
+    },
+    {
+      num: 10,
+      title: "তথ্যপ্রযুক্তি ও আধুনিক বিশ্ব (Information Technology)",
+      bnTranslation: "তথ্যপ্রযুক্তি মানবসভ্যতায় এক বিশাল বিপ্লব এনেছে। একটি বৈশ্বিক নেটওয়ার্ক ইন্টারনেট সমগ্র বিশ্বকে সংযুক্ত করেছে। মানুষ এখন কয়েক সেকেন্ডের মধ্যে মহাদেশ জুড়ে তাৎক্ষণিকভাবে যোগাযোগ করতে পারে। শিক্ষার্থীরা তাদের জ্ঞান সমৃদ্ধ করতে অনলাইন রিসোর্স ব্যবহার করে। ই-কমার্স ভোক্তাদের ঘরে বসে কেনাকাটা করার সুযোগ দেয়। তবে, ক্রমবর্ধমান সাইবার অপরাধ গোপনীয়তার জন্য গুরুতর হুমকি হয়ে দাঁড়িয়েছে। সচেতনতার অভাবে অনেক ব্যবহারকারী প্রতারণার শিকার হন। তাই আমাদের এই প্রযুক্তি বুদ্ধিমত্তার সাথে ব্যবহার করতে হবে। একবিংশ শতাব্দীতে ডিজিটাল সাক্ষরতা অত্যন্ত গুরুত্বপূর্ণ। যথাযথ নিয়ন্ত্রণ অনলাইনে তাদের নিরাপদ উপস্থিতি নিশ্চিত করতে পারে।",
+      segments: [
+        "Information technology has brought about a ",
+        { id: "a", dir: "pre-modify the noun", hint: "revolution-এর আগে বিশাল অর্থে Adjective বসান।", ans: "great / massive / silent", exp: "'great' বা 'massive' Adjective-টি 'revolution'-কে pre-modify করেছে।" },
+        " revolution in human civilization. The internet, ",
+        { id: "b", dir: "post-modify the noun with an appositive", hint: "The internet-এর পরিচয় দিতে Appositive বসান।", ans: "a global network", exp: "'a global network' একটি Appositive যা ইন্টারনেটের পরিচয় দিচ্ছে।" },
+        ", has connected the whole world. People can now communicate ",
+        { id: "c", dir: "post-modify the verb with an adverb", hint: "কীভাবে যোগাযোগ করতে পারে তা বোঝাতে Adverb বসান।", ans: "instantly / effortlessly", exp: "'instantly' (তাৎক্ষণিকভাবে) Adverb-টি 'communicate' verb-কে post-modify করেছে।" },
+        " across continents within seconds. Students use ",
+        { id: "d", dir: "pre-modify the noun with a noun adjective", hint: "resources-এর আগে Noun Adjective (internet/computer/library) বসান।", ans: "internet / computer / library", exp: "'internet' বা 'computer' মূলত Noun, যা 'resources'-এর আগে বসে Noun Adjective হয়েছে।" },
+        " resources to enrich their knowledge. E-commerce allows consumers ",
+        { id: "e", dir: "post-modify the noun with an infinitive phrase", hint: "consumers-এর পরে 'to + V1' বসিয়ে কী করার সুযোগ পায় তা বোঝান।", ans: "to shop / to buy goods", exp: "'to shop' Infinitive-টি 'consumers'-এর কাজ নির্দেশ করছে।" },
+        " from home. However, ",
+        { id: "f", dir: "pre-modify the noun with a present participle", hint: "cybercrimes-এর আগে ক্রমবর্ধমান অর্থে 'V1+ing' বসান।", ans: "rising / increasing", exp: "'rising' বা 'increasing' Present Participle হিসেবে 'cybercrimes'-কে pre-modify করেছে।" },
+        " cybercrimes pose a serious threat to privacy. Many users fall victim to fraud ",
+        { id: "g", dir: "post-modify the verb with a prepositional phrase", hint: "কেন প্রতারণার শিকার হয় তা বোঝাতে Prepositional Phrase বসান।", ans: "due to lack of awareness", exp: "'due to lack of awareness' Prepositional Phrase হিসেবে কারণ নির্দেশ করছে।" },
+        ". Therefore, we must use ",
+        { id: "h", dir: "use a demonstrative to pre-modify the noun", hint: "technology (Singular)-এর আগে Demonstrative বসান।", ans: "this", exp: "'technology' Singular noun হওয়ায় 'this' Demonstrative বসেছে।" },
+        " technology wisely. Digital literacy is ",
+        { id: "i", dir: "use an intensifier to pre-modify the adjective", hint: "important-এর মাত্রা বাড়াতে Intensifier বসান।", ans: "vitally / extremely", exp: "'vitally' বা 'extremely' Intensifier হিসেবে 'important' adjective-কে pre-modify করেছে।" },
+        " important in the twenty-first century. Proper regulation can ensure ",
+        { id: "j", dir: "use a possessive to pre-modify the noun", hint: "safe presence-এর আগে ব্যবহারকারীদের বোঝাতে Possessive বসান।", ans: "their / our", exp: "'their' (ব্যবহারকারীদের) বা 'our' Possessive-টি 'safe presence'-কে pre-modify করেছে।" },
+        " safe presence online."
+      ]
+    },
+    {
+      num: 11,
+      title: "স্বাস্থ্যই সম্পদ (Health is Wealth)",
+      bnTranslation: "সুস্বাস্থ্য একজন ব্যক্তির সবচেয়ে মূল্যবান সম্পদ। একজন সুস্থ মানুষ জীবন উপভোগ করতে পারেন এবং সঠিকভাবে তাঁর দায়িত্ব পালন করতে পারেন। সুস্বাস্থ্য বজায় রাখতে আমাদের প্রতিদিন সুষম খাদ্য খেতে হবে। ভিটামিনসমৃদ্ধ বা সঠিকভাবে রান্না করা খাবার শরীরে প্রয়োজনীয় পুষ্টি জোগায়। এছাড়া, শারীরিক ব্যায়াম আমাদের পেশীগুলোকে শক্তিশালী ও সক্রিয় রাখে। সকালে হাঁটা ব্যায়ামের একটি চমৎকার মাধ্যম। অন্যদিকে, অতিরিক্ত তেলযুক্ত জাঙ্ক ফুড আমাদের পরিপাকতন্ত্রের ক্ষতি করে। আমাদের প্রতিদিন পর্যাপ্ত বিশুদ্ধ পানিও পান করা উচিত। ভোরে ঘুম থেকে ওঠা—একটি স্বাস্থ্যকর অভ্যাস—শরীর ও মন উভয়কেই সতেজ করে। রোগমুক্ত থাকতে প্রত্যেককে অবশ্যই স্বাস্থ্যবিধি মেনে চলতে হবে।",
+      segments: [
+        "Good health is the ",
+        { id: "a", dir: "pre-modify the noun", hint: "asset-এর আগে শ্রেষ্ঠ বা সবচেয়ে মূল্যবান অর্থে Superlative Adjective বসান।", ans: "greatest / most valuable", exp: "পূর্বে 'the' থাকায় এবং সম্পদের শ্রেষ্ঠত্ব বোঝাতে 'greatest' বা 'most valuable' বসেছে।" },
+        " asset of a person. A ",
+        { id: "b", dir: "pre-modify the noun", hint: "man-এর আগে সুস্থ অর্থে Adjective বসান।", ans: "healthy", exp: "'healthy' Adjective-টি 'man' noun-কে pre-modify করেছে।" },
+        " man can enjoy life and perform his duties properly. To maintain good health, we need to eat a ",
+        { id: "c", dir: "pre-modify the noun with a past participle", hint: "diet-এর আগে সুষম অর্থে Past Participle ('balanced') বসান।", ans: "balanced", exp: "'balanced' (সুষম) Past Participle হিসেবে 'diet'-কে pre-modify করেছে।" },
+        " diet every day. Food ",
+        { id: "d", dir: "post-modify the noun with a past participle phrase", hint: "Food-এর পরে 'cooked...' বা 'enriched...' যুক্ত করে Past Participle Phrase বসান।", ans: "cooked properly / enriched with vitamins", exp: "'cooked properly' Past Participle Phrase-টি 'Food'-কে post-modify করেছে।" },
+        " provides necessary nutrients to the body. Besides, physical exercise keeps ",
+        { id: "e", dir: "use a possessive to pre-modify the noun", hint: "muscles-এর আগে Possessive বসান।", ans: "our", exp: "'our' Possessive-টি 'muscles'-কে pre-modify করেছে।" },
+        " muscles strong and active. Walking ",
+        { id: "f", dir: "post-modify the verb with an adverbial phrase", hint: "কখন হাঁটা উত্তম তা বোঝাতে Adverbial Phrase বসান।", ans: "in the morning", exp: "'in the morning' Adverbial Phrase-টি হাঁটার সময় নির্দেশ করছে।" },
+        " is an excellent form of exercise. On the other hand, junk food ",
+        { id: "g", dir: "post-modify the noun with a present participle phrase", hint: "junk food-এর পরে 'containing...' যুক্ত করে Present Participle Phrase বসান।", ans: "containing excessive oil", exp: "'containing excessive oil' Present Participle Phrase-টি জাঙ্ক ফুডের ক্ষতিকর দিক বোঝাচ্ছে।" },
+        " harms our digestive system. We should also drink ",
+        { id: "h", dir: "use a quantifier to pre-modify the noun", hint: "pure water (Uncountable)-এর আগে Quantifier বসান।", ans: "enough / plenty of", exp: "'enough' বা 'plenty of' Quantifier হিসেবে পানির পরিমাণ বোঝাচ্ছে।" },
+        " pure water daily. Early rising, ",
+        { id: "i", dir: "post-modify the noun with an appositive", hint: "Early rising-এর পরিচয় দিতে Appositive বসান।", ans: "a healthy habit", exp: "'a healthy habit' একটি Appositive যা ভোরে ঘুম থেকে ওঠার পরিচয় দিচ্ছে।" },
+        ", refreshes both body and mind. Everyone must follow health rules ",
+        { id: "j", dir: "post-modify the verb with an infinitive phrase", hint: "স্বাস্থ্যবিধি মানার উদ্দেশ্য বোঝাতে 'to + V1' বসান।", ans: "to remain / to keep", exp: "'to remain' Infinitive-টি রোগমুক্ত থাকার উদ্দেশ্য প্রকাশ করছে।" },
+        " free from diseases."
+      ]
+    },
+    {
+      num: 12,
+      title: "ভাষা আন্দোলন ১৯৫২ (The Language Movement of 1952)",
+      bnTranslation: "১৯৫২ সালের ভাষা আন্দোলন বাংলাদেশের ইতিহাসে একটি গৌরবময় অধ্যায়। ১৯৪৭ সালের দেশভাগের পর পাকিস্তানি শাসকেরা উর্দুকে একমাত্র রাষ্ট্রভাষা হিসেবে চাপিয়ে দিতে চেয়েছিল। পূর্ব বাংলার জনগণ এই অন্যায় সিদ্ধান্তের বিরুদ্ধে তীব্র প্রতিবাদ জানায়। ঢাকা বিশ্ববিদ্যালয়ের শিক্ষার্থীরা এই আন্দোলনে বীরত্বপূর্ণ ভূমিকা পালন করেন। ১৯৫২ সালের ২১ ফেব্রুয়ারি পুলিশ একটি শান্তিপূর্ণ মিছিলে গুলি চালায়। সালাম, বরকত, রফিক ও জব্বারের মতো বীর সন্তানেরা তাঁদের জীবন উৎসর্গ করেন। তাঁদের সর্বোচ্চ ত্যাগ সরকারকে বাংলাকে রাষ্ট্রভাষা হিসেবে স্বীকৃতি দিতে বাধ্য করে। আমাদের ত্যাগের প্রতীক শহীদ মিনার ঢাকায় গর্বের সাথে দাঁড়িয়ে আছে। ১৯৯৯ সালে ইউনেস্কো ২১ ফেব্রুয়ারিকে আন্তর্জাতিক মাতৃভাষা দিবস হিসেবে স্বীকৃতি দেয়। আমরা গভীর শ্রদ্ধার সাথে সেই শহীদদের স্মরণ করি।",
+      segments: [
+        "The Language Movement of 1952 is a ",
+        { id: "a", dir: "pre-modify the noun", hint: "chapter-এর আগে গৌরবময় অর্থে Adjective বসান।", ans: "glorious / memorable", exp: "'glorious' বা 'memorable' Adjective-টি 'chapter'-কে pre-modify করেছে।" },
+        " chapter in the history of Bangladesh. After the partition of 1947, the Pakistani rulers wanted ",
+        { id: "b", dir: "post-modify the verb with an infinitive phrase", hint: "rulers কী চেয়েছিল তা বোঝাতে 'to + V1' বসান।", ans: "to impose / to establish", exp: "'to impose' (চাপিয়ে দিতে) Infinitive-টি 'wanted' verb-এর উদ্দেশ্য প্রকাশ করছে।" },
+        " Urdu as the sole state language. The people of East Bengal protested ",
+        { id: "c", dir: "post-modify the verb with an adverb", hint: "কীভাবে প্রতিবাদ করেছিল তা বোঝাতে Adverb বসান।", ans: "strongly / vehemently", exp: "'strongly' বা 'vehemently' (তীব্রভাবে) Adverb-টি 'protested' verb-কে post-modify করেছে।" },
+        " against this unjust decision. Students of Dhaka University played a ",
+        { id: "d", dir: "pre-modify the noun", hint: "role-এর আগে বীরত্বপূর্ণ বা অগ্রণী অর্থে Adjective বসান।", ans: "heroic / leading", exp: "'heroic' বা 'leading' Adjective-টি 'role'-কে pre-modify করেছে।" },
+        " role in the movement. On 21 February 1952, police opened fire on a ",
+        { id: "e", dir: "pre-modify the noun", hint: "procession-এর আগে শান্তিপূর্ণ অর্থে Adjective বসান।", ans: "peaceful", exp: "'peaceful' (শান্তিপূর্ণ) Adjective-টি 'procession'-কে pre-modify করেছে।" },
+        " procession. Brave sons like Salam, Barkat, Rafiq, and Jabbar sacrificed ",
+        { id: "f", dir: "use a possessive to pre-modify the noun", hint: "lives-এর আগে Plural Possessive বসান।", ans: "their", exp: "শহীদগণ বহুবচন হওয়ায় Possessive হিসেবে 'their' বসেছে।" },
+        " lives. Their supreme sacrifice forced the government ",
+        { id: "g", dir: "post-modify the verb with an infinitive phrase", hint: "সরকারকে কী করতে বাধ্য করেছিল তা বোঝাতে 'to + V1' বসান।", ans: "to recognize / to accept", exp: "'to recognize' Infinitive-টি 'forced' verb-কে post-modify করেছে।" },
+        " Bangla as a state language. Shaheed Minar, ",
+        { id: "h", dir: "post-modify the noun with an appositive", hint: "Shaheed Minar-এর পরিচয় দিতে Appositive বসান।", ans: "the symbol of our sacrifice", exp: "'the symbol of our sacrifice' একটি Appositive যা শহীদ মিনারের তাৎপর্য প্রকাশ করছে।" },
+        ", stands proudly in Dhaka. UNESCO recognized 21 February as International Mother Language Day ",
+        { id: "i", dir: "post-modify the verb with a prepositional phrase", hint: "কবে বা কীভাবে স্বীকৃতি দেয় তা বোঝাতে Prepositional Phrase বসান।", ans: "in 1999 / with great honor", exp: "'in 1999' Prepositional Phrase-টি স্বীকৃতির সাল নির্দেশ করছে।" },
+        ". We remember ",
+        { id: "j", dir: "use a demonstrative to pre-modify the noun", hint: "martyrs (Plural)-এর আগে দূরবর্তী বা নির্দিষ্ট অর্থে Demonstrative বসান।", ans: "those / these", exp: "'martyrs' Plural noun হওয়ায় 'those' বা 'these' Demonstrative বসেছে।" },
+        " martyrs with deep reverence."
+      ]
+    },
+    {
+      num: 13,
+      title: "জলবায়ু পরিবর্তন (Climate Change)",
+      bnTranslation: "জলবায়ু পরিবর্তন আজ বৈশ্বিক অস্তিত্বের জন্য সবচেয়ে বড় হুমকি। গ্রিনহাউস গ্যাস নির্গমনের কারণে পৃথিবীর তাপমাত্রা আশঙ্কাজনকভাবে বাড়ছে। শিল্পোন্নত দেশগুলো বিপুল পরিমাণে জীবাশ্ম জ্বালানি পোড়ায়। ফলে, দ্রুত গলতে থাকা মেরু অঞ্চলের বরফ সমুদ্রপৃষ্ঠের উচ্চতা বাড়িয়ে দিচ্ছে। বাংলাদেশের মতো নিচু দেশগুলো প্লাবনের মারাত্মক ঝুঁকির সম্মুখীন। ঘনঘন ঘূর্ণিঝড় ও বন্যা তাদের ফসল ও অবকাঠামো ধ্বংস করে। বিজ্ঞানীরা অবিলম্বে কার্বন নিঃসরণ কমানোর জন্য আমাদের সতর্ক করেছেন। একটি পরিচ্ছন্ন শক্তির উৎস নবায়নযোগ্য শক্তি একটি টেকসই বিকল্প প্রদান করে। জলবায়ু রক্ষায় প্রতিটি জাতিকে ঐক্যবদ্ধভাবে পদক্ষেপ নিতে হবে। অন্যথায়, ভবিষ্যৎ প্রজন্ম একটি বসবাসের অযোগ্য গ্রহের উত্তরাধিকারী হবে।",
+      segments: [
+        "Climate change is the ",
+        { id: "a", dir: "pre-modify the noun", hint: "threat-এর আগে 'the'-এর পরে Superlative Adjective বসান।", ans: "greatest / gravest", exp: "পূর্বে 'the' থাকায় Superlative Adjective 'greatest' বা 'gravest' বসেছে।" },
+        " threat to global existence today. The temperature of the earth is rising ",
+        { id: "b", dir: "post-modify the verb with an adverb", hint: "তাপমাত্রা কীভাবে বাড়ছে তা বোঝাতে Adverb বসান।", ans: "rapidly / alarmingly", exp: "'rapidly' বা 'alarmingly' Adverb-টি 'rising' verb-কে post-modify করেছে।" },
+        " due to greenhouse gas emissions. Industrialized nations burn ",
+        { id: "c", dir: "pre-modify the noun", hint: "fuels-এর আগে জীবাশ্ম অর্থে Adjective ('fossil') বসান।", ans: "fossil", exp: "'fossil' (জীবাশ্ম) Adjective-টি 'fuels'-কে pre-modify করেছে।" },
+        " fuels in huge quantities. As a result, polar ice caps ",
+        { id: "d", dir: "post-modify the noun with a present participle phrase", hint: "ice caps-এর পরে 'melting...' যুক্ত করে Present Participle Phrase বসান।", ans: "melting rapidly", exp: "'melting rapidly' Present Participle Phrase-টি বরফ গলার চলমান প্রক্রিয়া বোঝাচ্ছে।" },
+        " are raising sea levels. Low-lying countries like Bangladesh face ",
+        { id: "e", dir: "pre-modify the noun", hint: "risks-এর আগে মারাত্মক অর্থে Adjective বসান।", ans: "severe / high", exp: "'severe' বা 'high' Adjective-টি 'risks'-কে pre-modify করেছে।" },
+        " risks of inundation. Frequent cyclones and floods destroy ",
+        { id: "f", dir: "use a possessive to pre-modify the noun", hint: "নিচু দেশগুলোর বোঝাতে Plural Possessive বসান।", ans: "their", exp: "পূর্বের 'Low-lying countries' Plural হওয়ায় 'their' বসেছে।" },
+        " crops and infrastructure. Scientists warn us ",
+        { id: "g", dir: "post-modify the verb with an infinitive phrase", hint: "কী করার জন্য সতর্ক করেন তা বোঝাতে 'to + V1' বসান।", ans: "to reduce / to cut", exp: "'to reduce' Infinitive-টি সতর্ক করার উদ্দেশ্য স্পষ্ট করছে।" },
+        " carbon emissions immediately. Renewable energy, ",
+        { id: "h", dir: "post-modify the noun with an appositive", hint: "Renewable energy-এর পরিচয় দিতে Appositive বসান।", ans: "a clean power source", exp: "'a clean power source' একটি Appositive যা নবায়নযোগ্য শক্তির পরিচয় দিচ্ছে।" },
+        ", offers a sustainable alternative. Every nation must act ",
+        { id: "i", dir: "post-modify the verb with a prepositional phrase", hint: "কীভাবে পদক্ষেপ নিতে হবে তা বোঝাতে Prepositional Phrase বসান।", ans: "without delay / in unity", exp: "'without delay' বা 'in unity' Prepositional Phrase হিসেবে কাজের ধরন বোঝাচ্ছে।" },
+        " to protect the climate. Otherwise, ",
+        { id: "j", dir: "pre-modify the noun", hint: "generations-এর আগে ভবিষ্যৎ অর্থে Adjective বসান।", ans: "future", exp: "'future' Adjective-টি 'generations'-কে pre-modify করেছে।" },
+        " generations will inherit an uninhabitable planet."
+      ]
+    },
+    {
+      num: 14,
+      title: "নৈতিক শিক্ষা ও ছাত্রসমাজ (Moral Education & Students)",
+      bnTranslation: "শিক্ষার্থীরা একটি জাতির ভবিষ্যৎ নেতা। একাডেমিক উৎকর্ষের পাশাপাশি তাদের অবশ্যই নৈতিক গুণাবলি অর্জন করতে হবে। নৈতিকতাবিহীন শিক্ষা একটি আদর্শ সমাজ গঠন করতে পারে না। শিক্ষার্থীদের মন গঠনে শিক্ষকেরা অত্যন্ত গুরুত্বপূর্ণ ভূমিকা পালন করেন। তাঁরা শিক্ষার্থীদের সত্য ও ন্যায়ের পথে আন্তরিকভাবে পরিচালিত করেন। বড়দের সম্মান করা এবং দরিদ্র বা অসহায়দের সাহায্য করা সচ্চরিত্রের লক্ষণ। দুর্ভাগ্যবশত, অনেক তরুণ শিক্ষার্থী নৈতিক মূল্যবোধ থেকে দূরে সরে যাচ্ছে। পারস্পরিক ভালোবাসার ওপর ভিত্তি করে গড়ে ওঠা পারিবারিক বন্ধন নৈতিক অবক্ষয় রোধ করতে পারে। সহমর্মিতা বিকাশের জন্য শিক্ষার্থীদের সামাজিক কার্যক্রমে অংশগ্রহণ করা উচিত। এভাবেই তারা যোগ্য নাগরিক হয়ে গড়ে উঠতে পারে।",
+      segments: [
+        "Students are the ",
+        { id: "a", dir: "pre-modify the noun", hint: "leaders-এর আগে ভবিষ্যৎ অর্থে Adjective বসান।", ans: "future", exp: "'future' Adjective-টি 'leaders'-কে pre-modify করেছে।" },
+        " leaders of a nation. Along with academic excellence, they must acquire ",
+        { id: "b", dir: "pre-modify the noun", hint: "qualities-এর আগে নৈতিক অর্থে Adjective বসান।", ans: "moral / human", exp: "'moral' বা 'human' Adjective-টি 'qualities'-কে pre-modify করেছে।" },
+        " qualities. Education ",
+        { id: "c", dir: "post-modify the noun with a prepositional phrase", hint: "Education-এর পরে 'without...' যুক্ত করে Prepositional Phrase বসান।", ans: "without morality", exp: "'without morality' Prepositional Phrase-টি 'Education'-কে post-modify করেছে।" },
+        " cannot build an ideal society. Teachers play a ",
+        { id: "d", dir: "use an intensifier to pre-modify the adjective", hint: "vital-এর মাত্রা বাড়াতে Intensifier বসান।", ans: "very / extremely", exp: "'very' বা 'extremely' Intensifier হিসেবে 'vital' adjective-কে pre-modify করেছে।" },
+        " vital role in shaping students' minds. They guide learners ",
+        { id: "e", dir: "post-modify the verb with an adverb", hint: "শিক্ষকেরা কীভাবে পরিচালিত করেন তা বোঝাতে Adverb বসান।", ans: "sincerely / affectionately", exp: "'sincerely' বা 'affectionately' Adverb-টি 'guide' verb-কে post-modify করেছে।" },
+        " toward truth and justice. Respecting elders and helping ",
+        { id: "f", dir: "pre-modify the noun with an adjective", hint: "people-এর আগে দরিদ্র বা অসহায় অর্থে Adjective বসান।", ans: "poor / helpless", exp: "'poor' বা 'helpless' Adjective-টি 'people'-কে pre-modify করেছে।" },
+        " people are signs of good character. Unfortunately, ",
+        { id: "g", dir: "use a quantifier to pre-modify the noun", hint: "young learners-এর আগে Quantifier বসান।", ans: "many", exp: "'many' Quantifier হিসেবে তরুণ শিক্ষার্থীদের সংখ্যা বোঝাচ্ছে।" },
+        " young learners are drifting away from moral values. Family bonding ",
+        { id: "h", dir: "post-modify the noun with a present participle phrase", hint: "Family bonding-এর পরে 'fostering...' যুক্ত করে Present Participle Phrase বসান।", ans: "fostering mutual love", exp: "'fostering mutual love' Present Participle Phrase-টি পারিবারিক বন্ধনের ভূমিকা বোঝাচ্ছে।" },
+        " can prevent moral degradation. Students should participate in ",
+        { id: "i", dir: "pre-modify the noun with a noun adjective", hint: "activities-এর আগে Noun Adjective (charity/welfare/community) বসান।", ans: "charity / welfare / community", exp: "'charity' বা 'community' Noun হয়েও 'activities'-এর আগে বসে Noun Adjective হয়েছে।" },
+        " activities to develop empathy. Thus, they can grow up ",
+        { id: "j", dir: "post-modify the verb with an infinitive phrase", hint: "গড়ে ওঠার লক্ষ্য বোঝাতে 'to + V1' বসান।", ans: "to become", exp: "'to become' Infinitive-টি 'grow up'-এর ফলাফল বা লক্ষ্য নির্দেশ করছে।" },
+        " worthy citizens."
+      ]
+    },
+    {
+      num: 15,
+      title: "সুন্দরবন (The Sundarbans)",
+      bnTranslation: "সুন্দরবন বিশ্বের বৃহত্তম ম্যানগ্রোভ বন। বাংলাদেশের দক্ষিণ-পশ্চিমাঞ্চলে অবস্থিত এই বনটি বঙ্গোপসাগরের তীর জুড়ে একটি বিশাল এলাকা জুড়ে বিস্তৃত। আমাদের জাতীয় প্রাণী রয়েল বেঙ্গল টাইগার এই বনে অবাধে বিচরণ করে। বাঘ ছাড়াও এখানে হরিণ, কুমির ও পাখির অসংখ্য প্রজাতি বাস করে। সেখানে প্রচুর পরিমাণে জন্মানো সুন্দরী গাছ থেকে বনটির নামকরণ হয়েছে। এই বন আমাদের উপকূলীয় অঞ্চলকে বিধ্বংসী ঘূর্ণিঝড় থেকে রক্ষা করে। তবে, অবৈধ শিকার এবং নির্বিচারে গাছ কাটা এর জীববৈচিত্র্যকে হুমকির মুখে ফেলছে। পরিবেশবাদীরা এই বিশ্ব ঐতিহ্যবাহী স্থানটি সংরক্ষণের জন্য নিরলসভাবে কাজ করছেন। পর্যটকেরা প্রতি বছর এর বন্য সৌন্দর্য উপভোগ করতে এই বন ভ্রমণ করেন। আমাদের বাস্তুসংস্থানিক ঢালকে রক্ষা করতে সুন্দরবনকে অবশ্যই বাঁচাতে হবে।",
+      segments: [
+        "The Sundarbans is the ",
+        { id: "a", dir: "pre-modify the noun", hint: "mangrove forest-এর আগে 'the'-এর পরে Superlative Adjective বসান।", ans: "largest", exp: "পূর্বে 'the' থাকায় এবং বিশ্বের সবচেয়ে বড় বন বোঝাতে 'largest' বসেছে।" },
+        " mangrove forest in the world. Located in the southwestern part of Bangladesh, it covers a ",
+        { id: "b", dir: "pre-modify the noun", hint: "area-এর আগে বিশাল অর্থে Adjective বসান।", ans: "vast / huge", exp: "'vast' বা 'huge' Adjective-টি 'area'-কে pre-modify করেছে।" },
+        " area along the Bay of Bengal. The Royal Bengal Tiger, ",
+        { id: "c", dir: "post-modify the noun with an appositive", hint: "Royal Bengal Tiger-এর পরিচয় দিতে Appositive বসান।", ans: "our national animal", exp: "'our national animal' একটি Appositive যা রয়েল বেঙ্গল টাইগারের পরিচয় দিচ্ছে।" },
+        ", roams freely in this forest. Besides tigers, ",
+        { id: "d", dir: "use a quantifier to pre-modify the noun", hint: "species-এর আগে Quantifier বসান।", ans: "many / numerous", exp: "'many' বা 'numerous' Quantifier হিসেবে প্রাণীর প্রজাতির সংখ্যা বোঝাচ্ছে।" },
+        " species of deer, crocodiles, and birds live here. Sundari trees ",
+        { id: "e", dir: "post-modify the noun with a present participle phrase", hint: "Sundari trees-এর পরে 'growing...' যুক্ত করে Present Participle Phrase বসান।", ans: "growing abundantly there", exp: "'growing abundantly there' Present Participle Phrase-টি সুন্দরী গাছের প্রাচুর্য বর্ণনা করছে।" },
+        " gave the forest its name. This forest protects ",
+        { id: "f", dir: "use a possessive to pre-modify the noun", hint: "coastal region-এর আগে Possessive বসান।", ans: "our", exp: "'our' Possessive-টি 'coastal region'-কে pre-modify করেছে।" },
+        " coastal region from devastating cyclones. However, ",
+        { id: "g", dir: "pre-modify the noun", hint: "poaching-এর আগে অবৈধ অর্থে Adjective বসান।", ans: "illegal / rampant", exp: "'illegal' বা 'rampant' Adjective-টি 'poaching'-কে pre-modify করেছে।" },
+        " poaching and illegal logging threaten its biodiversity. Environmentalists are working ",
+        { id: "h", dir: "post-modify the verb with an adverb", hint: "পরিবেশবাদীরা কীভাবে কাজ করছেন তা বোঝাতে Adverb বসান।", ans: "relentlessly / hard", exp: "'relentlessly' বা 'hard' Adverb-টি 'working' verb-কে post-modify করেছে।" },
+        " to preserve this World Heritage Site. Tourists visit ",
+        { id: "i", dir: "use a demonstrative to pre-modify the noun", hint: "forest (Singular)-এর আগে Demonstrative বসান।", ans: "this", exp: "'forest' Singular noun হওয়ায় 'this' Demonstrative বসেছে।" },
+        " forest every year to enjoy its wild beauty. We must protect the Sundarbans ",
+        { id: "j", dir: "post-modify the verb with an infinitive phrase", hint: "সুন্দরবন রক্ষার উদ্দেশ্য বোঝাতে 'to + V1' বসান।", ans: "to safeguard / to save", exp: "'to safeguard' Infinitive-টি সুন্দরবন রক্ষার উদ্দেশ্য স্পষ্ট করছে।" },
+        " our ecological shield."
+      ]
+    },
+    {
+      num: 16,
+      title: "নারীর ক্ষমতায়ন (Women Empowerment)",
+      bnTranslation: "নারীরা আমাদের মোট জনসংখ্যার প্রায় অর্ধেক। নারীদের পিছিয়ে রেখে কোনো জাতি টেকসই উন্নয়ন অর্জন করতে পারে না। অতীতে নারীরা ঘরের চার দেয়ালের মাঝে আবদ্ধ ছিলেন। আজ শিক্ষিত নারীরা পুরুষদের সাথে কাঁধে কাঁধ মিলিয়ে কাজ করছেন। তাঁরা শিক্ষা, চিকিৎসা, প্রশাসন ও ব্যবসার মতো বিভিন্ন খাতে কৃতিত্বের স্বাক্ষর রাখছেন। বাংলার নারী জাগরণের অগ্রদূত বেগম রোকেয়া নারী শিক্ষার পথ প্রশস্ত করেছিলেন। তবুও, গ্রামীণ এলাকার অনেক নারী সামাজিক বৈষম্যের শিকার হন। সমান সুযোগ প্রদান তাঁদের ব্যাপকভাবে ক্ষমতায়িত করতে পারে। যখন একজন নারী স্বাবলম্বী হন, তখন তাঁর পুরো পরিবার সমৃদ্ধ হয়। লিঙ্গ সমতা নিশ্চিত করতে সমাজকে অবশ্যই তার মানসিকতা পরিবর্তন করতে হবে।",
+      segments: [
+        "Women constitute nearly half of ",
+        { id: "a", dir: "use a possessive to pre-modify the noun", hint: "total population-এর আগে Possessive বসান।", ans: "our", exp: "'our' Possessive-টি 'total population'-কে pre-modify করেছে।" },
+        " total population. No nation can achieve ",
+        { id: "b", dir: "pre-modify the noun", hint: "development-এর আগে টেকসই বা প্রকৃত অর্থে Adjective বসান।", ans: "sustainable / true", exp: "'sustainable' বা 'true' Adjective-টি 'development'-কে pre-modify করেছে।" },
+        " development keeping women behind. In the past, women were confined ",
+        { id: "c", dir: "post-modify the verb with a prepositional phrase", hint: "নারীরা কোথায় আবদ্ধ ছিলেন তা বোঝাতে Prepositional Phrase বসান।", ans: "within four walls / inside the house", exp: "'within four walls' Prepositional Phrase-টি 'confined' verb-কে post-modify করেছে।" },
+        ". Today, ",
+        { id: "d", dir: "pre-modify the noun with a past participle", hint: "women-এর আগে শিক্ষিত অর্থে Past Participle বসান।", ans: "educated / empowered", exp: "'educated' বা 'empowered' Past Participle হিসেবে 'women'-কে pre-modify করেছে।" },
+        " women are working shoulder to shoulder with men. They are excelling in ",
+        { id: "e", dir: "pre-modify the noun", hint: "sectors-এর আগে বিভিন্ন অর্থে Adjective বসান।", ans: "various / important", exp: "'various' বা 'important' Adjective-টি 'sectors'-কে pre-modify করেছে।" },
+        " sectors like education, medicine, administration, and business. Begum Rokeya, ",
+        { id: "f", dir: "post-modify the noun with an appositive", hint: "বেগম রোকেয়ার পরিচয় দিতে Appositive বসান।", ans: "a pioneer of women's awakening", exp: "'a pioneer of women's awakening' একটি Appositive যা বেগম রোকেয়ার অবদান তুলে ধরছে।" },
+        ", paved the way for female education in Bengal. Still, ",
+        { id: "g", dir: "use a quantifier to pre-modify the noun", hint: "women-এর আগে Quantifier বসান।", ans: "many", exp: "'many' Quantifier হিসেবে গ্রামীণ নারীদের সংখ্যা বোঝাচ্ছে।" },
+        " women in rural areas face social discrimination. Providing equal opportunities can empower them ",
+        { id: "h", dir: "post-modify the verb with an adverb", hint: "কীভাবে ক্ষমতায়িত করতে পারে তা বোঝাতে Adverb বসান।", ans: "greatly / effectively", exp: "'greatly' বা 'effectively' Adverb-টি 'empower' verb-কে post-modify করেছে।" },
+        ". When a woman becomes self-reliant, ",
+        { id: "i", dir: "use a possessive to pre-modify the noun", hint: "a woman (Singular female)-এর সাথে সঙ্গতিপূর্ণ Possessive বসান।", ans: "her", exp: "'a woman' Singular feminine হওয়ায় 'her' Possessive বসেছে।" },
+        " entire family prospers. Society must change its mindset ",
+        { id: "j", dir: "post-modify the verb with an infinitive phrase", hint: "মানসিকতা পরিবর্তনের উদ্দেশ্য বোঝাতে 'to + V1' বসান।", ans: "to ensure / to establish", exp: "'to ensure' Infinitive-টি লিঙ্গ সমতা নিশ্চিত করার উদ্দেশ্য প্রকাশ করছে।" },
+        " gender equality."
+      ]
+    },
+    {
+      num: 17,
+      title: "প্লাস্টিক দূষণ (Plastic Pollution)",
+      bnTranslation: "প্লাস্টিক আধুনিক দৈনন্দিন জীবনের একটি অবিচ্ছেদ্য অংশ হয়ে উঠেছে। এর স্বল্প মূল্য ও স্থায়িত্বের কারণে মানুষ সর্বত্র প্লাস্টিকের ব্যাগ ব্যবহার করে। তবে, প্লাস্টিক একটি অপচনশীল পদার্থ যা সহজে পচে না। ড্রেনে অসতর্কভাবে ফেলে দেওয়া প্লাস্টিক বর্জ্য শহরের নিষ্কাশন ব্যবস্থা বন্ধ করে দেয়। ফলে, বর্ষাকালে তীব্র জলাবদ্ধতা দেখা দেয়। মাইক্রোপ্লাস্টিক গিলে ফেলার পর সামুদ্রিক প্রাণীরাও সমুদ্রে মারা যায়। বিজ্ঞানীরা একবার ব্যবহারযোগ্য প্লাস্টিকের বিপদ সম্পর্কে বারবার সতর্ক করেছেন। পাটের ব্যাগ—একটি পরিবেশবান্ধব বিকল্প—সহজেই পলিথিনের জায়গা নিতে পারে। সরকারের উচিত এই ক্ষতিকর পণ্যগুলো কঠোরভাবে নিষিদ্ধ করা। প্লাস্টিক দূষণ কমাতে নাগরিকদের অবশ্যই পরিবেশবান্ধব অভ্যাস গড়ে তুলতে হবে।",
+      segments: [
+        "Plastic has become an ",
+        { id: "a", dir: "pre-modify the noun", hint: "part-এর আগে এবং 'an'-এর পরে Vowel sound যুক্ত Adjective বসান।", ans: "integral / inseparable", exp: "পূর্বে Article 'an' থাকায় Vowel sound যুক্ত 'integral' বা 'inseparable' বসেছে।" },
+        " part of modern daily life. Because of ",
+        { id: "b", dir: "use a possessive to pre-modify the noun", hint: "Plastic (বস্তুবাচক Singular)-এর সাথে সঙ্গতিপূর্ণ Possessive বসান।", ans: "its", exp: "প্লাস্টিক বস্তুবাচক Singular হওয়ায় Possessive হিসেবে 'its' বসেছে।" },
+        " low cost and durability, people use plastic bags everywhere. However, plastic is a ",
+        { id: "c", dir: "pre-modify the noun", hint: "substance-এর আগে অপচনশীল অর্থে Adjective বসান।", ans: "non-biodegradable / synthetic", exp: "'non-biodegradable' (অপচনশীল) Adjective-টি 'substance'-কে pre-modify করেছে।" },
+        " substance that does not decompose easily. Discarded plastic wastes ",
+        { id: "d", dir: "post-modify the noun with a present participle phrase", hint: "plastic wastes-এর পরে 'floating...' যুক্ত করে Present Participle Phrase বসান।", ans: "floating in city canals", exp: "'floating in city canals' Present Participle Phrase-টি বর্জ্যের অবস্থান বর্ণনা করছে।" },
+        " clog drainage systems in cities. Consequently, ",
+        { id: "e", dir: "pre-modify the noun", hint: "waterlogging-এর আগে তীব্র অর্থে Adjective বসান।", ans: "severe / acute", exp: "'severe' বা 'acute' Adjective-টি 'waterlogging'-কে pre-modify করেছে।" },
+        " waterlogging occurs during the monsoon. Marine animals also die ",
+        { id: "f", dir: "post-modify the verb with a prepositional phrase", hint: "কোথায় বা কীভাবে মারা যায় তা বোঝাতে Prepositional Phrase বসান।", ans: "in the oceans / in large numbers", exp: "'in the oceans' বা 'in large numbers' Prepositional Phrase হিসেবে 'die' verb-কে post-modify করেছে।" },
+        " after swallowing microplastics. Scientists have warned ",
+        { id: "g", dir: "post-modify the verb with an adverb", hint: "বিজ্ঞানীরা কীভাবে সতর্ক করেছেন তা বোঝাতে Adverb বসান।", ans: "repeatedly / seriously", exp: "'repeatedly' (বারবার) Adverb-টি 'warned' verb-কে post-modify করেছে।" },
+        " about the hazards of single-use plastic. Jute bags, ",
+        { id: "h", dir: "post-modify the noun with an appositive", hint: "Jute bags-এর পরিচয় দিতে Appositive বসান।", ans: "an eco-friendly alternative", exp: "'an eco-friendly alternative' একটি Appositive যা পাটের ব্যাগের উপকারিতা বোঝাচ্ছে।" },
+        ", can easily replace polythene. Governments should ban ",
+        { id: "i", dir: "use a demonstrative to pre-modify the noun", hint: "harmful products (Plural)-এর আগে Demonstrative বসান।", ans: "these", exp: "'harmful products' Plural হওয়ায় 'these' Demonstrative বসেছে।" },
+        " harmful products strictly. Citizens must adopt eco-friendly habits ",
+        { id: "j", dir: "post-modify the verb with an infinitive phrase", hint: "পরিবেশবান্ধব অভ্যাস গ্রহণের উদ্দেশ্য বোঝাতে 'to + V1' বসান।", ans: "to curb / to reduce", exp: "'to curb' বা 'to reduce' Infinitive-টি প্লাস্টিক দূষণ কমানোর উদ্দেশ্য প্রকাশ করছে।" },
+        " plastic pollution."
+      ]
+    },
+    {
+      num: 18,
+      title: "অধ্যবসায় ও সাফল্য (Perseverance & Success)",
+      bnTranslation: "অধ্যবসায় জীবনে মহত্ত্ব অর্জনের চূড়ান্ত চাবিকাঠি। কঠোর পরিশ্রম ছাড়া কেবল প্রতিভা সাফল্য আনতে পারে না। ইতিহাস দেখায় যে অনেক মহান বিজ্ঞানী তাঁদের সাফল্যের আগে বারবার ব্যর্থতার সম্মুখীন হয়েছিলেন। টমাস আলভা এডিসন বৈদ্যুতিক বাতি আবিষ্কারের জন্য বছরের পর বছর নিরলসভাবে কাজ করেছিলেন। পরীক্ষার সময় সম্মুখীন হওয়া ব্যর্থতাগুলো প্রতিবারই তাঁকে নতুন শিক্ষা দিয়েছিল। একজন অধ্যবসায়ী ব্যক্তি বাধার মুখে কখনো হাল ছাড়েন না। তিনি তাঁর ভুলগুলো বিশ্লেষণ করেন এবং নতুন উদ্যমে আবার চেষ্টা করেন। ধৈর্য—একটি বিরল গুণ—সর্বদা অধ্যবসায়ের সঙ্গী হয়। ধারাবাহিকভাবে অধ্যয়নরত শিক্ষার্থীরা অবশেষে কঠিন বিষয়গুলো জয় করে। অতএব, আমাদের কাঙ্ক্ষিত লক্ষ্যে পৌঁছাতে অধ্যবসায়ের চর্চা করতে হবে।",
+      segments: [
+        "Perseverance is the ",
+        { id: "a", dir: "pre-modify the noun", hint: "key-এর আগে চূড়ান্ত বা প্রকৃত অর্থে Adjective বসান।", ans: "ultimate / true", exp: "'ultimate' বা 'true' Adjective-টি 'key'-কে pre-modify করেছে।" },
+        " key to achieving greatness in life. Talent alone cannot bring success ",
+        { id: "b", dir: "post-modify the verb with a prepositional phrase", hint: "কী ছাড়া সাফল্য আসে না তা বোঝাতে Prepositional Phrase বসান।", ans: "without hard work", exp: "'without hard work' Prepositional Phrase-টি 'bring success'-কে post-modify করেছে।" },
+        ". History shows that ",
+        { id: "c", dir: "use a quantifier to pre-modify the noun", hint: "great scientists-এর আগে Quantifier বসান।", ans: "many", exp: "'many' Quantifier হিসেবে মহান বিজ্ঞানীদের সংখ্যা বোঝাচ্ছে।" },
+        " great scientists faced repeated failures before their breakthroughs. Thomas Alva Edison worked ",
+        { id: "d", dir: "post-modify the verb with an adverb", hint: "এডিসন কীভাবে কাজ করেছিলেন তা বোঝাতে Adverb বসান।", ans: "tirelessly / patiently", exp: "'tirelessly' বা 'patiently' Adverb-টি 'worked' verb-কে post-modify করেছে।" },
+        " for years to invent the electric bulb. Failures ",
+        { id: "e", dir: "post-modify the noun with a past participle phrase", hint: "Failures-এর পরে 'faced...' যুক্ত করে Past Participle Phrase বসান।", ans: "faced during experiments", exp: "'faced during experiments' Past Participle Phrase-টি 'Failures'-কে post-modify করেছে।" },
+        " taught him new lessons every time. A ",
+        { id: "f", dir: "pre-modify the noun", hint: "person-এর আগে অধ্যবসায়ী বা দৃঢ়প্রতিজ্ঞ অর্থে Adjective বসান।", ans: "persevering / determined", exp: "'persevering' বা 'determined' Adjective-টি 'person'-কে pre-modify করেছে।" },
+        " person never gives up in the face of obstacles. He analyzes ",
+        { id: "g", dir: "use a possessive to pre-modify the noun", hint: "mistakes-এর আগে 'He'-এর সাথে সঙ্গতিপূর্ণ Possessive বসান।", ans: "his", exp: "Subject 'He' হওয়ায় Possessive হিসেবে 'his' বসেছে।" },
+        " mistakes and tries again with renewed vigor. Patience, ",
+        { id: "h", dir: "post-modify the noun with an appositive", hint: "Patience-এর পরিচয় দিতে Appositive বসান।", ans: "a rare virtue", exp: "'a rare virtue' একটি Appositive যা ধৈর্যের গুণগত পরিচয় দিচ্ছে।" },
+        ", always accompanies perseverance. Students ",
+        { id: "i", dir: "post-modify the noun with a present participle phrase", hint: "Students-এর পরে 'studying...' যুক্ত করে Present Participle Phrase বসান।", ans: "studying consistently", exp: "'studying consistently' Present Participle Phrase-টি অধ্যবসায়ী শিক্ষার্থীদের বৈশিষ্ট্য বোঝাচ্ছে।" },
+        " eventually overcome difficult subjects. Therefore, we must cultivate perseverance ",
+        { id: "j", dir: "post-modify the verb with an infinitive phrase", hint: "অধ্যবসায় চর্চার উদ্দেশ্য বোঝাতে 'to + V1' বসান।", ans: "to reach / to achieve", exp: "'to reach' বা 'to achieve' Infinitive-টি কাঙ্ক্ষিত লক্ষ্যে পৌঁছানোর উদ্দেশ্য প্রকাশ করছে।" },
+        " our cherished goals."
+      ]
+    },
+    {
+      num: 19,
+      title: "বাংলা লোকসংস্কৃতি (Bangla Folk Culture)",
+      bnTranslation: "লোকসংস্কৃতি একটি জাতির প্রকৃত আত্মাকে প্রতিনিধিত্ব করে। বাংলাদেশের লোকসংগীত, নৃত্য ও কারুশিল্পের অত্যন্ত সমৃদ্ধ ঐতিহ্য রয়েছে। ভাটিয়ালি, ভাওয়াইয়া ও লালন গীতির মতো গানগুলো আমাদের গ্রামীণ আবেগ ও দর্শনকে প্রতিফলিত করে। নদী বেয়ে নৌকা চালানো মাঝিরা সুরেলা কণ্ঠে ভাটিয়ালি গান গায়। নকশী কাঁথা—একটি ঐতিহ্যবাহী সূচিকর্ম করা কাঁথা—দেশে ও বিদেশে সমাদৃত। গ্রামীণ বাংলা জুড়ে অনুষ্ঠিত গ্রাম্য মেলাগুলো এই ঐতিহ্যগুলোকে বাঁচিয়ে রাখে। দুর্ভাগ্যবশত, বিদেশি বা আধুনিক স্যাটেলাইট সংস্কৃতি দেশীয় শিল্পকলাকে ম্লান করে দিচ্ছে। অনেক তরুণ আমাদের ঐতিহ্যবাহী গীতিকা সম্পর্কে খুব কমই জানে। লোকশিল্পের প্রসার ঘটাতে সাংস্কৃতিক প্রতিষ্ঠানগুলোর উৎসব আয়োজন করা উচিত। এই ঐতিহ্য সংরক্ষণ করা আমাদের সম্মিলিত দায়িত্ব।",
+      segments: [
+        "Folk culture represents the ",
+        { id: "a", dir: "pre-modify the noun", hint: "soul-এর আগে প্রকৃত বা খাঁটি অর্থে Adjective বসান।", ans: "true / authentic", exp: "'true' বা 'authentic' Adjective-টি 'soul'-কে pre-modify করেছে।" },
+        " soul of a nation. Bangladesh possesses a ",
+        { id: "b", dir: "use an intensifier to pre-modify the adjective", hint: "rich-এর মাত্রা বাড়াতে Intensifier বসান।", ans: "very / remarkably", exp: "'very' বা 'remarkably' Intensifier হিসেবে 'rich' adjective-কে pre-modify করেছে।" },
+        " rich heritage of folk songs, dances, and crafts. Songs like Bhatiali, Bhawaiya, and Lalon Geeti reflect ",
+        { id: "c", dir: "use a possessive to pre-modify the noun", hint: "rural emotions-এর আগে Possessive বসান।", ans: "our", exp: "'our' Possessive-টি 'rural emotions'-কে pre-modify করেছে।" },
+        " rural emotions and philosophy. Boatmen ",
+        { id: "d", dir: "post-modify the noun with a present participle phrase", hint: "Boatmen-এর পরে 'rowing...' যুক্ত করে Present Participle Phrase বসান।", ans: "rowing down the rivers", exp: "'rowing down the rivers' Present Participle Phrase-টি মাঝিদের চলমান কাজ বর্ণনা করছে।" },
+        " sing Bhatiali in melodious voices. Nakshi Kantha, ",
+        { id: "e", dir: "post-modify the noun with an appositive", hint: "Nakshi Kantha-এর পরিচয় দিতে Appositive বসান।", ans: "a traditional embroidered quilt", exp: "'a traditional embroidered quilt' একটি Appositive যা নকশী কাঁথার পরিচয় দিচ্ছে।" },
+        ", is admired both at home and abroad. Village fairs held ",
+        { id: "f", dir: "post-modify the noun with an adverbial phrase", hint: "কোথায় মেলা অনুষ্ঠিত হয় তা বোঝাতে Adverbial Phrase বসান।", ans: "across rural Bengal", exp: "'across rural Bengal' Adverbial Phrase-টি মেলার স্থান নির্দেশ করছে।" },
+        " keep these traditions alive. Unfortunately, ",
+        { id: "g", dir: "pre-modify the noun", hint: "satellite culture-এর আগে বিদেশি বা আধুনিক অর্থে Adjective বসান।", ans: "foreign / modern", exp: "'foreign' বা 'modern' Adjective-টি 'satellite culture'-কে pre-modify করেছে।" },
+        " satellite culture is overshadowing indigenous arts. Many young people know ",
+        { id: "h", dir: "use a quantifier to pre-modify the pronoun", hint: "খুব কম জানে অর্থে নেতিবাচক Quantifier ('little') বসান।", ans: "little", exp: "'little' Quantifier হিসেবে অজ্ঞতা বা খুব কম জানার পরিমাণ বোঝাচ্ছে।" },
+        " about our traditional ballads. Cultural institutions should organize festivals ",
+        { id: "i", dir: "post-modify the verb with an infinitive phrase", hint: "উৎসব আয়োজনের উদ্দেশ্য বোঝাতে 'to + V1 + extension' বসান।", ans: "to promote folk art", exp: "'to promote folk art' Infinitive Phrase-টি উৎসব আয়োজনের উদ্দেশ্য স্পষ্ট করছে।" },
+        ". Preserving ",
+        { id: "j", dir: "use a demonstrative to pre-modify the noun", hint: "heritage (Singular)-এর আগে Demonstrative বসান।", ans: "this", exp: "'heritage' Singular noun হওয়ায় 'this' Demonstrative বসেছে।" },
+        " heritage is our collective responsibility."
+      ]
+    },
+    {
+      num: 20,
+      title: "দুর্নীতি দমন (Combating Corruption)",
+      bnTranslation: "দুর্নীতি একটি সামাজিক অভিশাপ যা জাতীয় অগ্রগতিকে বাধাগ্রস্ত করে। এটি প্রতিষ্ঠানজুড়ে সংক্রামক ব্যাধির মতো দ্রুত ছড়িয়ে পড়ে। দুর্নীতিবাজ কর্মকর্তারা ব্যক্তিগত স্বার্থে তাঁদের ক্ষমতার অপব্যবহার করেন। ফলে, সাধারণ নাগরিকেরা তাঁদের ন্যায্য অধিকার থেকে বঞ্চিত হন। অর্থ আত্মসাতের শিকার উন্নয়ন প্রকল্পগুলো কাঙ্ক্ষিত ফল দিতে ব্যর্থ হয়। ঘুষ ও স্বজনপ্রীতি সমাজের প্রকৃত মেধাভিত্তিক ব্যবস্থাকে ধ্বংস করে। অপরাধীদের শাস্তি দিতে দুর্নীতি দমন কমিশনকে নির্ভয়ে ও নিরপেক্ষভাবে কাজ করতে হবে। জবাবদিহিতা—সুশাসনের একটি স্তম্ভ—প্রশাসনিক অনিয়ম দমন করতে পারে। দুর্নীতির বিরুদ্ধে কণ্ঠস্বর তোলা তরুণেরা একটি দুর্নীতিমুক্ত জাতি গঠন করতে পারেন। এই সামাজিক ব্যাধি নির্মূল করতে আমাদের সবাইকে ঐক্যবদ্ধ হতে হবে।",
+      segments: [
+        "Corruption is a ",
+        { id: "a", dir: "pre-modify the noun", hint: "curse-এর আগে সামাজিক বা মারাত্মক অর্থে Adjective বসান।", ans: "social / deadly", exp: "'social' বা 'deadly' Adjective-টি 'curse'-কে pre-modify করেছে।" },
+        " curse that hinders national progress. It spreads ",
+        { id: "b", dir: "post-modify the verb with an adverb", hint: "দুর্নীতি কীভাবে ছড়ায় তা বোঝাতে Adverb বসান।", ans: "rapidly / silently", exp: "'rapidly' (দ্রুত) Adverb-টি 'spreads' verb-কে post-modify করেছে।" },
+        " like a contagious disease across institutions. Corrupt officials abuse ",
+        { id: "c", dir: "use a possessive to pre-modify the noun", hint: "Corrupt officials (Plural)-এর সাথে সঙ্গতিপূর্ণ Possessive বসান।", ans: "their", exp: "Subject 'Corrupt officials' Plural হওয়ায় 'their' Possessive বসেছে।" },
+        " power for personal gain. As a result, ",
+        { id: "d", dir: "pre-modify the noun", hint: "citizens-এর আগে সাধারণ বা সৎ অর্থে Adjective বসান।", ans: "ordinary / honest", exp: "'ordinary' বা 'honest' Adjective-টি 'citizens'-কে pre-modify করেছে।" },
+        " citizens are deprived of their legitimate rights. Development projects ",
+        { id: "e", dir: "post-modify the noun with a past participle phrase", hint: "projects-এর পরে 'affected...' যুক্ত করে Past Participle Phrase বসান।", ans: "affected by embezzlement", exp: "'affected by embezzlement' Past Participle Phrase-টি 'Development projects'-কে post-modify করেছে।" },
+        " fail to yield desired results. Bribery and nepotism destroy ",
+        { id: "f", dir: "pre-modify the noun", hint: "meritocracy-এর আগে প্রকৃত অর্থে Adjective বসান।", ans: "true / genuine", exp: "'true' বা 'genuine' Adjective-টি 'meritocracy'-কে pre-modify করেছে।" },
+        " meritocracy in society. The Anti-Corruption Commission must work ",
+        { id: "g", dir: "post-modify the verb with a prepositional phrase", hint: "কীভাবে কাজ করতে হবে তা বোঝাতে Prepositional Phrase বসান।", ans: "without fear or favor", exp: "'without fear or favor' Prepositional Phrase-টি নির্ভীক ও নিরপেক্ষভাবে কাজ করার ধরন বোঝাচ্ছে।" },
+        " to punish offenders. Accountability, ",
+        { id: "h", dir: "post-modify the noun with an appositive", hint: "Accountability-এর পরিচয় দিতে Appositive বসান।", ans: "a pillar of good governance", exp: "'a pillar of good governance' একটি Appositive যা জবাবদিহিতার গুরুত্ব প্রকাশ করছে।" },
+        ", can curb administrative irregularities. Young people ",
+        { id: "i", dir: "post-modify the noun with a present participle phrase", hint: "Young people-এর পরে 'raising...' যুক্ত করে Present Participle Phrase বসান।", ans: "raising their voice against graft", exp: "'raising their voice against graft' Present Participle Phrase-টি তরুণদের সক্রিয় ভূমিকা বোঝাচ্ছে।" },
+        " can build a corruption-free nation. We all need to unite ",
+        { id: "j", dir: "post-modify the verb with an infinitive phrase", hint: "ঐক্যবদ্ধ হওয়ার উদ্দেশ্য বোঝাতে 'to + V1' বসান।", ans: "to uproot / to eliminate", exp: "'to uproot' বা 'to eliminate' Infinitive-টি দুর্নীতি নির্মূল করার উদ্দেশ্য প্রকাশ করছে।" },
+        " this social evil."
+      ]
+    }
+  ];
+
+  /* ==========================================================================
+     4. BOARD-STANDARD 20 MCQ QUIZ DATA
+     ========================================================================== */
+  const MCQ_DATA = [
+    {
+      q: "1. Identify the modifier in: 'The man standing at the gate is my uncle.'",
+      opts: ["The man", "standing at the gate", "is my uncle", "at the gate only"],
+      ans: 1,
+      exp: "'standing at the gate' একটি Present Participle Phrase যা 'The man' noun-কে post-modify করেছে।"
+    },
+    {
+      q: "2. Which OSASCOMP order is grammatically correct?",
+      opts: ["A wooden small round table", "A round small wooden table", "A small round wooden table", "A wooden round small table"],
+      ans: 2,
+      exp: "OSASCOMP অনুযায়ী Size (small) → Shape (round) → Material (wooden) ক্রমটি সঠিক।"
+    },
+    {
+      q: "3. 'He is a village doctor.' Here 'village' is a/an —",
+      opts: ["Adverb", "Noun Adjective", "Past Participle", "Appositive"],
+      ans: 1,
+      exp: "'village' মূলত Noun হলেও 'doctor' noun-এর আগে বসে Adjective-এর কাজ করায় এটি Noun Adjective।"
+    },
+    {
+      q: "4. Which sentence is free from a Dangling Modifier?",
+      opts: [
+        "Walking in the park, a snake bit him.",
+        "Walking in the park, he was bitten by a snake.",
+        "Having finished the work, the TV was turned on.",
+        "To pass the exam, hard work must be done."
+      ],
+      ans: 1,
+      exp: "হাঁটার কাজটি 'he' করেছে, সাপ বা টিভি নয়। তাই Main clause-এর Subject 'he' হওয়ায় (b) সঠিক।"
+    },
+    {
+      q: "5. In 'This exam is ___ easier than the previous one', which degree modifier fits best?",
+      opts: ["very", "much", "too", "so"],
+      ans: 1,
+      exp: "Comparative degree ('easier')-এর আগে 'very' বসে না; 'much' বা 'far' বসে।"
+    },
+    {
+      q: "6. 'Kazi Nazrul Islam, our national poet, was born in 1899.' The underlined/middle phrase is —",
+      opts: ["Relative Clause", "Appositive Phrase", "Infinitive Phrase", "Prepositional Phrase"],
+      ans: 1,
+      exp: "দুই কমার মাঝে বসে আগের Noun-এর সমার্থক পরিচয় দিলে তাকে Appositive বলে।"
+    },
+    {
+      q: "7. Which word acts as a Post-positive Adjective in 'There is nothing wrong with the plan'?",
+      opts: ["nothing", "wrong", "with", "plan"],
+      ans: 1,
+      exp: "Indefinite pronoun ('nothing')-এর ঠিক পরে বসা 'wrong' হলো Post-positive Adjective।"
+    },
+    {
+      q: "8. 'He has ___ friends, so he feels lonely.' Choose the negative quantifier:",
+      opts: ["a few", "few", "the few", "many"],
+      ans: 1,
+      exp: "'few' (নেই বললেই চলে) নেতিবাচক অর্থ দেয়, যা একাকীত্বের সাথে সঙ্গতিপূর্ণ।"
+    },
+    {
+      q: "9. Identify the function of 'to eradicate poverty' in: 'We must work hard to eradicate poverty.'",
+      opts: ["Pre-modifier of verb", "Post-modifier of verb (Infinitive phrase)", "Appositive", "Noun adjunct"],
+      ans: 1,
+      exp: "'to + V1 + ext.' দ্বারা কাজের উদ্দেশ্য বোঝালে সেটি Infinitive Phrase হিসেবে Verb-কে post-modify করে।"
+    },
+    {
+      q: "10. Which sentence contains a Misplaced Modifier?",
+      opts: [
+        "She served sandwiches to the children on paper plates.",
+        "She served sandwiches on paper plates to the children.",
+        "On paper plates, she served sandwiches to the children.",
+        "She carefully served sandwiches to the children."
+      ],
+      ans: 0,
+      exp: "প্রথম বাক্যে 'on paper plates' শিশুদের পাশে বসায় মনে হয় শিশুরাই কাগজের প্লেটের ওপর বসে আছে!"
+    },
+    {
+      q: "11. In 'A swimming duck', 'swimming' is a Participle; in 'A swimming pool', 'swimming' is a —",
+      opts: ["Gerund", "Infinitive", "Intensifier", "Demonstrative"],
+      ans: 0,
+      exp: "পুকুর সাঁতার কাটে না, বরং সাঁতার কাটার জন্য পুকুর (উদ্দেশ্য)—তাই এটি Gerund।"
+    },
+    {
+      q: "12. Choose the correct Compound Modifier:",
+      opts: ["A ten-years-old boy", "A ten-year-old boy", "A ten-years-olds boy", "A ten-year-olds boy"],
+      ans: 1,
+      exp: "হাইফেনযুক্ত Compound Adjective-এ পরিমাপবাচক শব্দ সর্বদা Singular ('ten-year-old') হয়।"
+    },
+    {
+      q: "13. 'Undoubtedly, honesty is the best policy.' Here 'Undoubtedly' is a —",
+      opts: ["Noun Modifier", "Sentence Modifier (Disjunct)", "Determiner", "Participle"],
+      ans: 1,
+      exp: "পুরো বাক্যের শুরুতে বসে সমগ্র বক্তব্যের ওপর বক্তার দৃঢ় মত প্রকাশ করলে তা Sentence Modifier।"
+    },
+    {
+      q: "14. Which relative pronoun CANNOT be used after a comma in a Non-restrictive clause?",
+      opts: ["who", "which", "that", "whose"],
+      ans: 2,
+      exp: "Non-restrictive relative clause-এ কমার পর 'that' ব্যবহার করা ব্যাকরণগতভাবে অশুদ্ধ।"
+    },
+    {
+      q: "15. 'The bridge ___ over the river is very long.' (Use past participle)",
+      opts: ["building", "built", "to build", "builds"],
+      ans: 1,
+      exp: "সেতুটি নির্মিত হয়েছে (Passive অর্থ)—তাই Past Participle 'built' বসবে।"
+    },
+    {
+      q: "16. 'She is ___ intelligent to solve the puzzle.'",
+      opts: ["very", "too", "much", "few"],
+      ans: 0,
+      exp: "'intelligent' Positive Adjective-এর মাত্রা বাড়াতে Intensifier হিসেবে 'very' বসে।"
+    },
+    {
+      q: "17. What modifies 'aware' in 'He is well aware of his duties'?",
+      opts: ["He", "is", "well", "duties"],
+      ans: 2,
+      exp: "'well' Adverb-টি 'aware' Adjective-এর আগে বসে তাকে pre-modify করেছে।"
+    },
+    {
+      q: "18. 'The man of great wisdom spoke calmly.' Here 'of great wisdom' is a —",
+      opts: ["Prepositional Phrase", "Infinitive Phrase", "Present Participle", "Determiner"],
+      ans: 0,
+      exp: "Preposition 'of' + Noun phrase 'great wisdom' মিলে 'The man'-কে post-modify করেছে।"
+    },
+    {
+      q: "19. Select the correct order of numerals: '___ chapters of this book are easy.'",
+      opts: ["The two first", "The first two", "Two the first", "First the two"],
+      ans: 1,
+      exp: "Ordinal numeral ('first') সর্বদা Cardinal numeral ('two')-এর আগে বসে।"
+    },
+    {
+      q: "20. 'A drowning man catches at a straw.' Here 'drowning' is a —",
+      opts: ["Past Participle", "Present Participle", "Gerund", "Preposition"],
+      ans: 1,
+      exp: "'drowning' (ডুবন্ত / চলমান অবস্থা) 'man' noun-কে pre-modify করায় এটি Present Participle।"
+    }
+  ];
+
+  /* ==========================================================================
+     5. PASSAGES STATE MANAGEMENT, SELF-TEST & RENDER ENGINE
+     ========================================================================== */
+  const gapStates = {};
+  let selfTestMode = false;
+
+  function getGapKey(pNum, gapId) {
+    return `${pNum}_${gapId}`;
+  }
+
+  function renderAllPassages() {
+    const jumpContainer = document.getElementById("passageJumpPills");
+    const passagesContainer = document.getElementById("passagesContainer");
+
+    jumpContainer.innerHTML = PASSAGES_DATA.map(p =>
+      `<button class="p-pill" onclick="scrollToPassage(${p.num})">${p.num}</button>`
+    ).join("");
+
+    passagesContainer.innerHTML = PASSAGES_DATA.map(p => {
+      const gapsOnly = p.segments.filter(seg => typeof seg === "object");
+
+      const inlineHTML = p.segments.map(seg => {
+        if (typeof seg === "string") return seg;
+        const key = getGapKey(p.num, seg.id);
+        if (gapStates[key] === undefined) gapStates[key] = 0;
+
+        return `<span class="gap-token" id="token_${key}" onclick="advanceGap('${key}')" title="ক্লিক করুন: ১ম বার Clue, ২য় বার Answer, ৩য় বার ব্যাখ্যা">
+          <span class="gap-letter">(${seg.id})</span>
+          ${selfTestMode
+            ? `<input type="text" class="self-test-input" id="input_${key}" placeholder="উত্তর লিখুন..." onclick="event.stopPropagation()" aria-label="Gap ${seg.id}">`
+            : `<span class="gap-answer-inline" id="inline_ans_${key}">______</span>`}
+          <span class="gap-directive">(${seg.dir})</span>
+          <span class="gap-stage-badge" id="badge_${key}">ক্লিক ১: Clue</span>
+        </span>`;
+      }).join("");
+
+      const plainEnglish = p.segments.map(seg =>
+        typeof seg === "string" ? seg : `(${seg.id}) ${seg.ans.split('/')[0].trim()}`
+      ).join("").replace(/"/g, "&quot;");
+
+      const detailCardsHTML = gapsOnly.map(g => {
+        const key = getGapKey(p.num, g.id);
+        return `<div class="gap-detail-card" id="card_${key}" onclick="advanceGap('${key}')">
+          <div class="gap-detail-top">
+            <strong style="color:var(--accent-primary); font-family:var(--font-en);">(${g.id}) <span style="font-weight:500; font-size:0.86rem; color:var(--text-muted);">${g.dir}</span></strong>
+            <span class="detail-step-pill" id="card_badge_${key}">ধাপ ০/৩</span>
+          </div>
+          <div id="card_body_${key}" style="font-size:0.86rem; color:var(--text-muted);">
+            👆 ক্লিক করে ধাপে ধাপে বাংলা সংকেত, উত্তর ও ব্যাখ্যা দেখুন
+          </div>
+        </div>`;
+      }).join("");
+
+      return `<article class="passage-card rgb-rim" id="passage_${p.num}">
+        <div class="passage-head">
+          <div class="passage-title-group">
+            <h3>প্যাসেজ ${p.num}: ${p.title}</h3>
+            <p>প্রতিটি শূন্যস্থানে ক্লিক করুন: ১ম ক্লিকে বাংলা সংকেত → ২য় ক্লিকে উত্তর → ৩য় ক্লিকে বিস্তারিত ব্যাখ্যা</p>
+          </div>
+          <div class="passage-actions">
+            <button class="btn-3d" onclick="speakText('${plainEnglish}')">🔊 শুনুন</button>
+            <button class="btn-3d" onclick="setPassageStage(${p.num}, 1)">💡 সব Clue</button>
+            <button class="btn-3d active-pill" onclick="setPassageStage(${p.num}, 3)">✅ সব উত্তর ও ব্যাখ্যা</button>
+            <button class="btn-3d" onclick="togglePassageTranslation(${p.num})">📖 বঙ্গানুবাদ</button>
+            <button class="btn-3d" onclick="setPassageStage(${p.num}, 0)">🔄 রিসেট</button>
+          </div>
+        </div>
+
+        <div class="passage-body">${inlineHTML}</div>
+
+        <div class="gap-details-grid">${detailCardsHTML}</div>
+
+        <div class="passage-translation-box" id="trans_${p.num}">
+          <strong style="color:var(--accent-secondary);">📖 সম্পূর্ণ প্যাসেজের বাংলা অনুবাদ:</strong>
+          <p style="margin-top:0.35rem; color:var(--text-secondary);">${p.bnTranslation}</p>
+        </div>
+      </article>`;
+    }).join("");
+
+    Object.keys(gapStates).forEach(key => updateGapUI(key));
+  }
+
+  function findGapObj(key) {
+    const [pStr, gId] = key.split("_");
+    const pNum = parseInt(pStr, 10);
+    const passage = PASSAGES_DATA.find(p => p.num === pNum);
+    if (!passage) return null;
+    return passage.segments.find(s => typeof s === "object" && s.id === gId);
+  }
+
+  function advanceGap(key) {
+    const current = gapStates[key] || 0;
+    gapStates[key] = current >= 3 ? 0 : current + 1;
+    updateGapUI(key);
+  }
+
+  function setPassageStage(pNum, targetStage) {
+    const passage = PASSAGES_DATA.find(p => p.num === pNum);
+    if (!passage) return;
+    passage.segments.forEach(seg => {
+      if (typeof seg === "object") {
+        const key = getGapKey(pNum, seg.id);
+        gapStates[key] = targetStage;
+        updateGapUI(key);
+      }
+    });
+    if (targetStage === 3) showToast(`প্যাসেজ ${pNum}-এর সব উত্তর ও বাংলা ব্যাখ্যা দেখানো হয়েছে।`);
+    if (targetStage === 0) showToast(`প্যাসেজ ${pNum} রিসেট করা হয়েছে।`);
+  }
+
+  function expandAllPassages(reveal) {
+    PASSAGES_DATA.forEach(p => setPassageStage(p.num, reveal ? 3 : 0));
+    showToast(reveal ? "সকল ২০টি প্যাসেজের উত্তর ও ব্যাখ্যা উন্মুক্ত করা হয়েছে!" : "সকল প্যাসেজ রিসেট করা হয়েছে।");
+  }
+
+  function updateGapUI(key) {
+    const stage = gapStates[key] || 0;
+    const gap = findGapObj(key);
+    if (!gap) return;
+
+    const tokenEl = document.getElementById(`token_${key}`);
+    const inlineAnsEl = document.getElementById(`inline_ans_${key}`);
+    const badgeEl = document.getElementById(`badge_${key}`);
+    const cardBadgeEl = document.getElementById(`card_badge_${key}`);
+    const cardBodyEl = document.getElementById(`card_body_${key}`);
+
+    if (!tokenEl || !cardBodyEl) return;
+
+    tokenEl.classList.remove("stage-1", "stage-2", "stage-3");
+
+    if (stage === 0) {
+      if (inlineAnsEl) inlineAnsEl.textContent = "______";
+      badgeEl.textContent = "ক্লিক ১: Clue";
+      cardBadgeEl.textContent = "ধাপ ০/৩";
+      cardBodyEl.innerHTML = `<span style="color:var(--text-muted);">👆 ক্লিক করে ধাপে ধাপে বাংলা সংকেত, উত্তর ও ব্যাখ্যা দেখুন</span>`;
+    } else if (stage === 1) {
+      tokenEl.classList.add("stage-1");
+      if (inlineAnsEl) inlineAnsEl.textContent = "💡 Clue";
+      badgeEl.textContent = "ক্লিক ২: উত্তর";
+      cardBadgeEl.textContent = "ধাপ ১/৩ (Clue)";
+      cardBodyEl.innerHTML = `<div class="reveal-block reveal-hint"><strong>💡 বাংলা সংকেত:</strong> ${gap.hint}</div>`;
+    } else if (stage === 2) {
+      tokenEl.classList.add("stage-2");
+      if (inlineAnsEl) inlineAnsEl.textContent = gap.ans;
+      badgeEl.textContent = "ক্লিক ৩: ব্যাখ্যা";
+      cardBadgeEl.textContent = "ধাপ ২/৩ (উত্তর)";
+      cardBodyEl.innerHTML = `
+        <div class="reveal-block reveal-hint"><strong>💡 সংকেত:</strong> ${gap.hint}</div>
+        <div class="reveal-block reveal-ans"><strong>✅ সঠিক উত্তর:</strong> <span class="en-text">${gap.ans}</span></div>
+      `;
+    } else if (stage === 3) {
+      tokenEl.classList.add("stage-3");
+      if (inlineAnsEl) inlineAnsEl.textContent = gap.ans;
+      badgeEl.textContent = "রিসেট ↺";
+      cardBadgeEl.textContent = "ধাপ ৩/৩ (সম্পূর্ণ)";
+      cardBodyEl.innerHTML = `
+        <div class="reveal-block reveal-hint"><strong>💡 সংকেত:</strong> ${gap.hint}</div>
+        <div class="reveal-block reveal-ans"><strong>✅ সঠিক উত্তর:</strong> <span class="en-text">${gap.ans}</span></div>
+        <div class="reveal-block reveal-exp"><strong>📘 ব্যাখ্যা:</strong> ${gap.exp}</div>
+      `;
+    }
+  }
+
+  function togglePassageTranslation(pNum) {
+    const box = document.getElementById(`trans_${pNum}`);
+    if (box) box.classList.toggle("visible");
+  }
+
+  function toggleSelfTestMode() {
+    selfTestMode = !selfTestMode;
+    const btn = document.getElementById("selfTestToggleBtn");
+    const checkBtn = document.getElementById("checkSelfTestBtn");
+    btn.textContent = selfTestMode ? "✍️ Self-Test (নিজে লিখুন: ON)" : "✍️ Self-Test (নিজে লিখুন: OFF)";
+    btn.classList.toggle("active-pill", selfTestMode);
+    checkBtn.style.display = selfTestMode ? "inline-flex" : "none";
+    renderAllPassages();
+    showToast(selfTestMode ? "Self-Test চালু হয়েছে! শূন্যস্থানে উত্তর লিখে 'উত্তর যাচাই করুন' চাপুন।" : "Self-Test বন্ধ করা হয়েছে।");
+  }
+
+  function checkAllSelfTests() {
+    let attempted = 0;
+    let correct = 0;
+    PASSAGES_DATA.forEach(p => {
+      p.segments.forEach(seg => {
+        if (typeof seg === "object") {
+          const key = getGapKey(p.num, seg.id);
+          const input = document.getElementById(`input_${key}`);
+          if (input && input.value.trim().length > 0) {
+            attempted++;
+            const userVal = input.value.trim().toLowerCase();
+            const validList = seg.ans.split("/").map(s => s.trim().toLowerCase());
+            const isMatch = validList.some(v => v === userVal || (v.length > 4 && userVal.includes(v.split(" ")[0])));
+            input.classList.remove("correct-ans", "wrong-ans");
+            if (isMatch) {
+              correct++;
+              input.classList.add("correct-ans");
+            } else {
+              input.classList.add("wrong-ans");
+            }
+          }
+        }
+      });
+    });
+    if (attempted === 0) {
+      showToast("প্রথমে যেকোনো শূন্যস্থানে আপনার উত্তর টাইপ করুন!");
+    } else {
+      showToast(`ফলাফল: ${attempted}টি পূরণকৃত উত্তরের মধ্যে ${correct}টি সঠিক হয়েছে!`);
+    }
+  }
+
+  function scrollToPassage(num) {
+    const el = document.getElementById(`passage_${num}`);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }
+
+  /* ==========================================================================
+     6. BOARD-STANDARD 20 MCQ QUIZ RENDER & SCORING
+     ========================================================================== */
+  const mcqAnswered = {};
+
+  function renderMCQ() {
+    const container = document.getElementById("mcqContainer");
+    if (!container) return;
+
+    container.innerHTML = MCQ_DATA.map((item, qIdx) => {
+      const optsHTML = item.opts.map((opt, oIdx) =>
+        `<button class="mcq-opt-btn" id="mcq_${qIdx}_${oIdx}" onclick="answerMCQ(${qIdx}, ${oIdx})">
+          (${String.fromCharCode(97 + oIdx)}) ${opt}
+        </button>`
+      ).join("");
+
+      return `<div class="mcq-card">
+        <div class="mcq-q">${item.q}</div>
+        <div class="mcq-options">${optsHTML}</div>
+        <div class="mcq-exp" id="mcq_exp_${qIdx}"><strong>📘 ব্যাখ্যা:</strong> ${item.exp}</div>
+      </div>`;
+    }).join("");
+  }
+
+  function answerMCQ(qIdx, oIdx) {
+    if (mcqAnswered[qIdx] !== undefined) return;
+    const item = MCQ_DATA[qIdx];
+    mcqAnswered[qIdx] = (oIdx === item.ans);
+
+    item.opts.forEach((_, idx) => {
+      const btn = document.getElementById(`mcq_${qIdx}_${idx}`);
+      if (idx === item.ans) btn.classList.add("opt-correct");
+      else if (idx === oIdx) btn.classList.add("opt-wrong");
+    });
+
+    document.getElementById(`mcq_exp_${qIdx}`).classList.add("visible");
+
+    const score = Object.values(mcqAnswered).filter(Boolean).length;
+    document.getElementById("mcqScoreBadge").textContent = `স্কোর: ${score} / ${MCQ_DATA.length}`;
+  }
+
+  function resetMCQ() {
+    Object.keys(mcqAnswered).forEach(k => delete mcqAnswered[k]);
+    document.getElementById("mcqScoreBadge").textContent = `স্কোর: ০ / ${MCQ_DATA.length}`;
+    renderMCQ();
+    showToast("MCQ কুইজ রিসেট করা হয়েছে।");
+  }
+
+  /* ==========================================================================
+     7. RULE EXAMPLE TOGGLE, PRINT, THEME & AUTO-HIDING RIBBON
+     ========================================================================== */
+  function toggleExample(el) {
+    el.classList.toggle("revealed");
+  }
+
+  function revealAllRuleExamples() {
+    document.querySelectorAll(".example-box").forEach(box => box.classList.add("revealed"));
+    showToast("সব নিয়মের উদাহরণগুলোর বাংলা অর্থ ও ব্যাখ্যা উন্মুক্ত করা হয়েছে।");
+  }
+
+  function printFullGuide() {
+    document.querySelectorAll(".example-box").forEach(box => box.classList.add("revealed"));
+    expandAllPassages(true);
+    setTimeout(() => window.print(), 250);
+  }
+
+  function setTheme(themeName) {
+    document.documentElement.setAttribute("data-theme", themeName);
+    document.querySelectorAll("[data-set-theme]").forEach(btn => {
+      btn.classList.toggle("active-pill", btn.getAttribute("data-set-theme") === themeName);
+    });
+    const labels = { rgb: "Real RGB Neon", white: "Crisp White", dark: "Midnight Dark" };
+    showToast(`থিম পরিবর্তন হয়েছে: ${labels[themeName]}`);
+  }
+
+  function toggleDrawer(open) {
+    document.getElementById("navDrawer").classList.toggle("open", open);
+    document.getElementById("drawerBackdrop").classList.toggle("open", open);
+  }
+
+  let lastScrollY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const header = document.getElementById("topHeader");
+    const currentScrollY = window.scrollY;
+    if (currentScrollY > 120 && currentScrollY > lastScrollY) {
+      header.classList.add("header-hidden");
+    } else {
+      header.classList.remove("header-hidden");
+    }
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+
+  /* ==========================================================================
+     8. OFFLINE WEB SPEECH API PRONUNCIATION (Female English Voice Preferred)
+     ========================================================================== */
+  function speakText(text) {
+    if (!("speechSynthesis" in window)) {
+      showToast("আপনার ব্রাউজারে অডিও উচ্চারণ সমর্থিত নয়।");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.94;
+
+    const voices = window.speechSynthesis.getVoices();
+    const femaleVoice = voices.find(v =>
+      v.lang.startsWith("en") && /female|samantha|zira|victoria|google us english/i.test(v.name)
+    ) || voices.find(v => v.lang.startsWith("en"));
+
+    if (femaleVoice) utterance.voice = femaleVoice;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  /* ==========================================================================
+     9. LASER-LIGHT CURSOR & TOUCH TRAIL EFFECT (Toggleable)
+     ========================================================================== */
+  let laserEnabled = true;
+  const laserCanvas = document.getElementById("laserCanvas");
+  const ctx = laserCanvas.getContext("2d");
+  const trailPoints = [];
+
+  function resizeLaserCanvas() {
+    laserCanvas.width = window.innerWidth;
+    laserCanvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeLaserCanvas);
+  resizeLaserCanvas();
+
+  function addTrailPoint(x, y) {
+    if (!laserEnabled) return;
+    trailPoints.push({ x, y, life: 1.0, hue: (Date.now() * 0.18) % 360 });
+    if (trailPoints.length > 36) trailPoints.shift();
+  }
+
+  window.addEventListener("mousemove", e => addTrailPoint(e.clientX, e.clientY), { passive: true });
+  window.addEventListener("touchmove", e => {
+    if (e.touches && e.touches[0]) {
+      addTrailPoint(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: true });
+
+  function toggleLaser() {
+    laserEnabled = !laserEnabled;
+    const btn = document.getElementById("laserToggleBtn");
+    btn.classList.toggle("active-pill", laserEnabled);
+    if (!laserEnabled) {
+      trailPoints.length = 0;
+      ctx.clearRect(0, 0, laserCanvas.width, laserCanvas.height);
+    }
+    showToast(laserEnabled ? "✨ লেজার লাইট ট্রেইল চালু হয়েছে" : "লেজার লাইট ট্রেইল বন্ধ করা হয়েছে");
+  }
+
+  function animateLaser() {
+    ctx.clearRect(0, 0, laserCanvas.width, laserCanvas.height);
+    if (laserEnabled && trailPoints.length > 1) {
+      for (let i = 1; i < trailPoints.length; i++) {
+        const p1 = trailPoints[i - 1];
+        const p2 = trailPoints[i];
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = `hsla(${p2.hue}, 100%, 60%, ${p2.life * 0.78})`;
+        ctx.lineWidth = p2.life * 5;
+        ctx.lineCap = "round";
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = `hsla(${p2.hue}, 100%, 60%, 0.9)`;
+        ctx.stroke();
+      }
+    }
+    for (let i = trailPoints.length - 1; i >= 0; i--) {
+      trailPoints[i].life -= 0.045;
+      if (trailPoints[i].life <= 0) trailPoints.splice(i, 1);
+    }
+    requestAnimationFrame(animateLaser);
+  }
+
+  /* ==========================================================================
+     10. TOAST & INITIALIZATION
+     ========================================================================== */
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = document.getElementById("toastMsg");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2700);
+  }
+
+  window.onload = function () {
+    init3DSyntaxOrbit();
+    renderDissector(0);
+    renderAllPassages();
+    renderMCQ();
+    animateLaser();
+  };
+</script>
+</body>
+</html>
