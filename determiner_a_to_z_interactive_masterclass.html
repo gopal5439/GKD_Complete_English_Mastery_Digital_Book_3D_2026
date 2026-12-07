@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="rgb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Determiner (A to Z) — সম্পূর্ণ ইন্টারেক্টিভ মাস্টারক্লাস</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Tiro Bangla + Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. TYPOGRAPHY & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --font-bn: 'Tiro Bangla', serif;
+      --font-en: 'Poppins', 'Times New Roman', serif;
+      --base-size: 16px;
+      
+      /* Default RGB Dark Base */
+      --bg-primary: #070913;
+      --bg-secondary: rgba(16, 20, 38, 0.85);
+      --bg-card: rgba(20, 26, 48, 0.88);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.14);
+      --accent-primary: #38bdf8;
+      --accent-secondary: #c084fc;
+      --badge-bg: rgba(56, 189, 248, 0.15);
+      --badge-text: #7dd3fc;
+      --shadow-3d: 0 14px 30px -8px rgba(0, 0, 0, 0.65), 0 4px 10px -2px rgba(0, 0, 0, 0.4);
+      --btn-shadow: 0 5px 0 #1e293b, 0 8px 16px rgba(0,0,0,0.45);
+    }
+
+    /* Dark Mode Theme */
+    [data-theme="dark"] {
+      --bg-primary: #0f172a;
+      --bg-secondary: rgba(30, 41, 59, 0.9);
+      --bg-card: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --accent-primary: #60a5fa;
+      --accent-secondary: #34d399;
+      --badge-bg: rgba(96, 165, 250, 0.15);
+      --badge-text: #93c5fd;
+      --shadow-3d: 0 12px 24px -6px rgba(0, 0, 0, 0.5);
+      --btn-shadow: 0 4px 0 #0f172a, 0 6px 12px rgba(0,0,0,0.35);
+    }
+
+    /* Clean Light / White Theme */
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: rgba(255, 255, 255, 0.94);
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #2563eb;
+      --accent-secondary: #7c3aed;
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+      --shadow-3d: 0 12px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --btn-shadow: 0 4px 0 #cbd5e1, 0 6px 12px rgba(15,23,42,0.1);
+    }
+
+    /* Royal Emerald & Gold Theme */
+    [data-theme="emerald"] {
+      --bg-primary: #041f1a;
+      --bg-secondary: rgba(6, 44, 37, 0.9);
+      --bg-card: #08332c;
+      --text-primary: #ecfdf5;
+      --text-secondary: #d1fae5;
+      --text-muted: #6ee7b7;
+      --border-color: rgba(251, 191, 36, 0.25);
+      --accent-primary: #fbbf24;
+      --accent-secondary: #34d399;
+      --badge-bg: rgba(251, 191, 36, 0.15);
+      --badge-text: #fcd34d;
+      --shadow-3d: 0 14px 30px -8px rgba(0, 0, 0, 0.6);
+      --btn-shadow: 0 4px 0 #021410, 0 8px 15px rgba(0,0,0,0.45);
+    }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-bn), var(--font-en), sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+      line-height: 1.75;
+    }
+
+    .en-text {
+      font-family: var(--font-en);
+      letter-spacing: 0.01em;
+    }
+
+    /* ==========================================================================
+       2. REAL RGB ANIMATIONS & 3D EFFECTS
+       ========================================================================== */
+    @keyframes rgbFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes float3D {
+      0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+      50% { transform: translateY(-10px) rotateX(4deg) rotateY(-4deg); }
+    }
+
+    .rgb-text {
+      background: linear-gradient(270deg, #ff0055, #ff7b00, #ffd500, #00e676, #00b0ff, #d500f9, #ff0055);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rgbFlow 7s ease infinite;
+    }
+
+    /* RGB Animated Border Card when RGB Theme is Active */
+    [data-theme="rgb"] .rgb-border-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid transparent;
+      background-clip: padding-box;
+    }
+    [data-theme="rgb"] .rgb-border-card::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(125deg, #ff0055, #ff9100, #00e676, #00b0ff, #aa00ff, #ff0055);
+      background-size: 300% 300%;
+      animation: rgbFlow 6s linear infinite;
+      opacity: 0.65;
+      transition: opacity 0.3s ease;
+    }
+    [data-theme="rgb"] .rgb-border-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Standard Theme Card Styling */
+    .theme-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-3d);
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .tilt-3d:hover {
+      transform: translateY(-4px) perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg);
+    }
+
+    /* 3D Tactile Push Buttons */
+    .btn-3d {
+      position: relative;
+      transition: all 0.15s ease;
+      box-shadow: var(--btn-shadow);
+      transform: translateY(0);
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.4);
+    }
+
+    /* 3D Pipeline Blocks for Chapter 3 */
+    .pipeline-block {
+      transform: perspective(700px) rotateY(-4deg);
+      transition: transform 0.35s ease;
+    }
+    .pipeline-block:hover {
+      transform: perspective(700px) rotateY(0deg) scale(1.04);
+    }
+
+    /* 3D Background Canvas */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Drawer Overlay */
+    .drawer-backdrop {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-primary);
+      border-radius: 9999px;
+    }
+
+    /* Print Styles */
+    @media print {
+      #bg-canvas, header, #side-drawer, #drawer-overlay, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 12pt !important;
+      }
+      .theme-card, .rgb-border-card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cccccc !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .rgb-border-card::before {
+        display: none !important;
+      }
+      .answer-drawer {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- 3D Floating Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ==========================================================================
+       TOP NAVIGATION HEADER (Sleek, Theme Switcher, Font Resizer, 3-Line Menu)
+       ========================================================================== -->
+  <header id="main-header" class="sticky top-0 z-40 transition-transform duration-300 border-b" style="background: var(--bg-secondary); border-color: var(--border-color); backdrop-filter: blur(14px);">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      
+      <!-- Left: 3-Line Hamburger Menu & Brand -->
+      <div class="flex items-center gap-2.5">
+        <button id="open-drawer-btn" aria-label="মেনু খুলুন" class="btn-3d p-2.5 rounded-xl border flex flex-col justify-center items-center gap-1.5 cursor-pointer" style="background: var(--bg-card); border-color: var(--border-color);">
+          <span class="w-5 h-0.5 rounded-full block" style="background: var(--accent-primary);"></span>
+          <span class="w-5 h-0.5 rounded-full block" style="background: var(--accent-secondary);"></span>
+          <span class="w-3.5 h-0.5 rounded-full block self-start" style="background: var(--text-primary);"></span>
+        </button>
+
+        <a href="#top" class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-lg shadow-lg text-white" style="background: linear-gradient(135deg, #0ea5e9, #9333ea);">
+            D
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold leading-tight">
+              <span class="en-text">Determiner</span> <span class="rgb-text">A to Z</span>
+            </h1>
+            <p class="text-[11px] hidden sm:block" style="color: var(--text-muted);">সম্পূর্ণ বাংলা ও ইংরেজি মাস্টারক্লাস</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center: Quick Chapter Pills (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-1.5 text-sm">
+        <a href="#chapter-1" class="px-3 py-1.5 rounded-lg hover:opacity-80 transition font-medium" style="background: var(--badge-bg); color: var(--badge-text);">১. পরিচিতি</a>
+        <a href="#chapter-2" class="px-3 py-1.5 rounded-lg hover:opacity-80 transition font-medium" style="background: var(--badge-bg); color: var(--badge-text);">২. ৬টি প্রকারভেদ</a>
+        <a href="#chapter-3" class="px-3 py-1.5 rounded-lg hover:opacity-80 transition font-medium" style="background: var(--badge-bg); color: var(--badge-text);">৩. বসার ক্রম</a>
+        <a href="#chapter-4" class="px-3 py-1.5 rounded-lg hover:opacity-80 transition font-medium" style="background: var(--badge-bg); color: var(--badge-text);">৪. সূক্ষ্ম পার্থক্য</a>
+        <a href="#chapter-5" class="px-3 py-1.5 rounded-lg font-bold text-white shadow" style="background: linear-gradient(135deg, #2563eb, #9333ea);">৫. ৫০টি অনুশীলন</a>
+      </nav>
+
+      <!-- Right: Theme Switcher & Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Theme Selector -->
+        <div class="flex items-center rounded-xl p-1 border" style="background: var(--bg-card); border-color: var(--border-color);" title="থিম পরিবর্তন করুন">
+          <button onclick="setTheme('rgb')" data-theme-btn="rgb" class="theme-pill px-2 py-1 rounded-lg text-xs font-bold transition cursor-pointer" title="RGB অ্যানিমেটেড থিম">RGB</button>
+          <button onclick="setTheme('dark')" data-theme-btn="dark" class="theme-pill px-2 py-1 rounded-lg text-xs font-bold transition cursor-pointer" title="ডার্ক থিম">Dark</button>
+          <button onclick="setTheme('light')" data-theme-btn="light" class="theme-pill px-2 py-1 rounded-lg text-xs font-bold transition cursor-pointer" title="লাইট থিম">Light</button>
+          <button onclick="setTheme('emerald')" data-theme-btn="emerald" class="theme-pill px-2 py-1 rounded-lg text-xs font-bold transition cursor-pointer hidden sm:inline-block" title="রয়্যাল এমারেল্ড থিম">Royal</button>
+        </div>
+
+        <!-- Font Size Controls -->
+        <button onclick="changeFontSize(-1)" class="btn-3d px-2.5 py-1.5 rounded-lg text-xs font-bold border hidden md:inline-flex cursor-pointer" style="background: var(--bg-card); border-color: var(--border-color);" title="ফন্ট ছোট করুন">A-</button>
+        <button onclick="changeFontSize(1)" class="btn-3d px-2.5 py-1.5 rounded-lg text-xs font-bold border hidden md:inline-flex cursor-pointer" style="background: var(--bg-card); border-color: var(--border-color);" title="ফন্ট বড় করুন">A+</button>
+
+        <!-- Print / PDF -->
+        <button onclick="window.print()" class="btn-3d p-2 rounded-xl border cursor-pointer hidden sm:inline-flex items-center gap-1 text-xs font-semibold" style="background: var(--bg-card); border-color: var(--border-color);" title="প্রিন্ট বা PDF সেভ করুন">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       3-LINE SLIDE-OUT NAVIGATION DRAWER
+       ========================================================================== -->
+  <div id="drawer-overlay" class="fixed inset-0 z-50 drawer-backdrop hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="side-drawer" class="fixed top-0 left-0 z-50 h-full w-72 sm:w-80 transform -translate-x-full transition-transform duration-300 border-r p-5 flex flex-col justify-between overflow-y-auto" style="background: var(--bg-card); border-color: var(--border-color);">
+    <div>
+      <div class="flex items-center justify-between pb-4 mb-4 border-b" style="border-color: var(--border-color);">
+        <span class="font-bold text-lg rgb-text">সূচিপত্র (Chapters)</span>
+        <button id="close-drawer-btn" class="p-2 rounded-lg border cursor-pointer" style="border-color: var(--border-color);">✕</button>
+      </div>
+
+      <ul class="space-y-2 text-sm">
+        <li><a href="#chapter-1" onclick="closeDrawer()" class="block p-3 rounded-xl font-medium transition hover:translate-x-1" style="background: var(--badge-bg); color: var(--badge-text);">অধ্যায় ১: Determiner-এর পূর্ণাঙ্গ ধারণা</a></li>
+        <li><a href="#chapter-2" onclick="closeDrawer()" class="block p-3 rounded-xl font-medium transition hover:translate-x-1" style="background: var(--badge-bg); color: var(--badge-text);">অধ্যায় ২: ৬টি প্রধান শ্রেণিবিন্যাস</a></li>
+        <li><a href="#chapter-3" onclick="closeDrawer()" class="block p-3 rounded-xl font-medium transition hover:translate-x-1" style="background: var(--badge-bg); color: var(--badge-text);">অধ্যায় ৩: Determiner বসার সঠিক ক্রম (Order)</a></li>
+        <li><a href="#chapter-4" onclick="closeDrawer()" class="block p-3 rounded-xl font-medium transition hover:translate-x-1" style="background: var(--badge-bg); color: var(--badge-text);">অধ্যায় ৪: সূক্ষ্ম পার্থক্য ও বিশেষ নিয়ম</a></li>
+        <li><a href="#chapter-5" onclick="closeDrawer()" class="block p-3 rounded-xl font-bold text-white transition hover:translate-x-1" style="background: linear-gradient(135deg, #2563eb, #9333ea);">অধ্যায় ৫: ৫০টি ইন্টারেক্টিভ অনুশীলন</a></li>
+      </ul>
+
+      <div class="mt-6 pt-4 border-t" style="border-color: var(--border-color);">
+        <p class="text-xs font-semibold mb-2" style="color: var(--text-muted);">থিম নির্বাচন করুন:</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="setTheme('rgb')" class="p-2 rounded-xl border text-xs font-bold cursor-pointer" style="border-color: var(--border-color);">🌈 RGB থিম</button>
+          <button onclick="setTheme('dark')" class="p-2 rounded-xl border text-xs font-bold cursor-pointer" style="border-color: var(--border-color);">🌙 Dark থিম</button>
+          <button onclick="setTheme('light')" class="p-2 rounded-xl border text-xs font-bold cursor-pointer" style="border-color: var(--border-color);">☀️ Light থিম</button>
+          <button onclick="setTheme('emerald')" class="p-2 rounded-xl border text-xs font-bold cursor-pointer" style="border-color: var(--border-color);">👑 Royal থিম</button>
+        </div>
+      </div>
+
+      <div class="mt-4 flex gap-2">
+        <button onclick="changeFontSize(-1)" class="flex-1 p-2 rounded-xl border text-xs font-bold cursor-pointer" style="border-color: var(--border-color);">ফন্ট ছোট (A-)</button>
+        <button onclick="changeFontSize(1)" class="flex-1 p-2 rounded-xl border text-xs font-bold cursor-pointer" style="border-color: var(--border-color);">ফন্ট বড় (A+)</button>
+      </div>
+    </div>
+
+    <div class="pt-4 mt-6 border-t text-xs text-center" style="border-color: var(--border-color); color: var(--text-muted);">
+      শিক্ষার্থীদের জন্য তৈরি ইন্টারেক্টিভ গ্রামার গাইড
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section id="top" class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-10">
+    <div class="theme-card rgb-border-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4" style="background: var(--badge-bg); color: var(--badge-text);">
+        <span>✨ সম্পূর্ণ A to Z ইংরেজি ব্যাকরণ গাইড</span>
+      </div>
+      
+      <h1 class="text-3xl sm:text-5xl font-bold mb-4 leading-tight">
+        ইংরেজি গ্রামারে <span class="en-text rgb-text">Determiner</span> শিখুন ধাপে ধাপে
+      </h1>
+      
+      <p class="max-w-3xl mx-auto text-base sm:text-lg mb-7" style="color: var(--text-secondary);">
+        সংজ্ঞা, ৬টি পূর্ণাঙ্গ প্রকারভেদ, বাক্যে বসার সঠিক ক্রম (<span class="en-text">Pre, Central & Post Determiner</span>), সূক্ষ্ম পার্থক্য এবং বাংলা অর্থ ও ব্যাখ্যাসহ <strong>৫০টি ইন্টারেক্টিভ অনুশীলন</strong>—সবকিছু এক পাতায়।
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
+        <a href="#chapter-1" class="btn-3d px-6 py-3 rounded-2xl font-bold text-white text-sm sm:text-base" style="background: linear-gradient(135deg, #0284c7, #7c3aed);">
+          📖 পড়া শুরু করুন (অধ্যায় ১)
+        </a>
+        <a href="#chapter-5" class="btn-3d px-6 py-3 rounded-2xl font-bold text-sm sm:text-base border" style="background: var(--bg-secondary); border-color: var(--accent-primary); color: var(--accent-primary);">
+          🎯 ৫০টি অনুশীলন সমাধান করুন
+        </a>
+      </div>
+
+      <!-- Quick Stats Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-6 border-t" style="border-color: var(--border-color);">
+        <div class="p-3 rounded-2xl" style="background: var(--badge-bg);">
+          <div class="text-xl sm:text-2xl font-bold en-text" style="color: var(--accent-primary);">৬টি</div>
+          <div class="text-xs sm:text-sm" style="color: var(--text-secondary);">প্রধান শ্রেণিবিন্যাস</div>
+        </div>
+        <div class="p-3 rounded-2xl" style="background: var(--badge-bg);">
+          <div class="text-xl sm:text-2xl font-bold en-text" style="color: var(--accent-secondary);">৩ স্তর</div>
+          <div class="text-xs sm:text-sm" style="color: var(--text-secondary);">বসার ক্রম (Order)</div>
+        </div>
+        <div class="p-3 rounded-2xl" style="background: var(--badge-bg);">
+          <div class="text-xl sm:text-2xl font-bold en-text" style="color: var(--accent-primary);">৫০টি</div>
+          <div class="text-xs sm:text-sm" style="color: var(--text-secondary);">অর্থ ও ব্যাখ্যাসহ প্রশ্ন</div>
+        </div>
+        <div class="p-3 rounded-2xl" style="background: var(--badge-bg);">
+          <div class="text-xl sm:text-2xl font-bold en-text" style="color: var(--accent-secondary);">100%</div>
+          <div class="text-xs sm:text-sm" style="color: var(--text-secondary);">ইন্টারেক্টিভ লার্নিং</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12 pb-20">
+
+    <!-- ========================================================================
+         CHAPTER 1: পূর্ণাঙ্গ ধারণা, বৈশিষ্ট্য ও Adjective-এর সাথে পার্থক্য
+         ======================================================================== -->
+    <section id="chapter-1" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-white shadow-lg" style="background: linear-gradient(135deg, #0ea5e9, #2563eb);">১</span>
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold"><span class="en-text">Determiner</span>-এর পূর্ণাঙ্গ ধারণা ও মৌলিক বৈশিষ্ট্য</h2>
+          <p class="text-sm" style="color: var(--text-muted);">অধ্যায় ১: সংজ্ঞা, অবস্থান এবং Adjective-এর সাথে মূল পার্থক্য</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Definition & Core Rules -->
+        <div class="theme-card rgb-border-card tilt-3d rounded-3xl p-6">
+          <h3 class="text-xl font-bold mb-3" style="color: var(--accent-primary);">📌 Determiner কী?</h3>
+          <p class="mb-4" style="color: var(--text-secondary);">
+            ইংরেজি ব্যাকরণে <strong class="en-text">Determiner</strong> (নির্ধারক) হলো এমন এক শ্রেণির শব্দ, যা কোনো <strong class="en-text">Noun</strong> বা <strong class="en-text">Noun Phrase</strong>-এর ঠিক পূর্বে বসে সেই Noun-টিকে নির্দিষ্ট করে, অনির্দিষ্ট করে, কিংবা তার সংখ্যা, পরিমাণ, দূরত্ব বা মালিকানা নির্দেশ করে।
+          </p>
+          
+          <div class="space-y-3 mt-4">
+            <div class="p-3.5 rounded-2xl border" style="background: var(--bg-secondary); border-color: var(--border-color);">
+              <strong style="color: var(--accent-secondary);">১. সবার আগে অবস্থান:</strong> Noun Phrase-এ Adjective বা Adverb থাকলেও Determiner সবার আগে বসে।<br>
+              <span class="en-text text-sm block mt-1">✅ <strong>The</strong> very intelligent boy won the prize.</span>
+            </div>
+            <div class="p-3.5 rounded-2xl border" style="background: var(--bg-secondary); border-color: var(--border-color);">
+              <strong style="color: var(--accent-secondary);">২. Singular Countable Noun-এর বাধ্যবাধকতা:</strong> একবচন গণনাযোগ্য বিশেষ্য সাধারণত Determiner ছাড়া একা বসতে পারে না।<br>
+              <span class="en-text text-sm block mt-1">❌ Boy is running. &nbsp;|&nbsp; ✅ <strong>A / The / This</strong> boy is running.</span>
+            </div>
+            <div class="p-3.5 rounded-2xl border" style="background: var(--bg-secondary); border-color: var(--border-color);">
+              <strong style="color: var(--accent-secondary);">৩. Zero Determiner (শূন্য নির্ধারক):</strong> সাধারণ অর্থে Plural ও Uncountable Noun-এর আগে Determiner নাও বসতে পারে।<br>
+              <span class="en-text text-sm block mt-1">✅ <strong>Dogs</strong> bark. (সাধারণভাবে) &nbsp;|&nbsp; ✅ <strong>The dogs</strong> in our street bark. (নির্দিষ্টভাবে)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Determiner vs Adjective Table -->
+        <div class="theme-card rgb-border-card tilt-3d rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-3" style="color: var(--accent-secondary);">⚖️ Determiner বনাম Adjective</h3>
+            <p class="text-sm mb-4" style="color: var(--text-secondary);">অনেকে Determiner-কে Adjective মনে করেন, কিন্তু আধুনিক ইংরেজি ব্যাকরণে এদের মধ্যে ৪টি স্পষ্ট পার্থক্য রয়েছে:</p>
+            
+            <div class="overflow-x-auto rounded-2xl border" style="border-color: var(--border-color);">
+              <table class="w-full text-left text-sm">
+                <thead style="background: var(--badge-bg); color: var(--badge-text);">
+                  <tr>
+                    <th class="p-3">তুলনার বিষয়</th>
+                    <th class="p-3 en-text">Determiner</th>
+                    <th class="p-3 en-text">Adjective</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y" style="border-color: var(--border-color);">
+                  <tr>
+                    <td class="p-3 font-semibold">অবস্থান</td>
+                    <td class="p-3">সবসময় Adjective-এর আগে বসে (<span class="en-text"><strong>Those</strong> beautiful flowers</span>)</td>
+                    <td class="p-3">Determiner-এর পরে ও Noun-এর আগে বসে (<span class="en-text">Those <strong>beautiful</strong> flowers</span>)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">রূপ পরিবর্তন</td>
+                    <td class="p-3">Comparative বা Superlative হয় না</td>
+                    <td class="p-3">রূপ বদলায় (<span class="en-text">good - better - best</span>)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">মূল কাজ</td>
+                    <td class="p-3">কোনটি, কার বা কয়টি তা চিহ্নিত করে</td>
+                    <td class="p-3">Noun-এর দোষ, গুণ বা অবস্থা প্রকাশ করে</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">শব্দভাণ্ডার</td>
+                    <td class="p-3">সীমিত শ্রেণি (Closed Class)</td>
+                    <td class="p-3">অসীম শ্রেণি (Open Class — নতুন শব্দ যুক্ত হয়)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-4 p-3 rounded-2xl text-xs sm:text-sm" style="background: var(--badge-bg); color: var(--badge-text);">
+            💡 <strong>মনে রাখার কৌশল:</strong> একটি Noun-এর আগে সাধারণত পাশাপাশি দুটি Central Determiner বসে না (যেমন: <span class="en-text">my the book</span> ভুল)।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         CHAPTER 2: Determiner-এর ৬টি প্রধান শ্রেণিবিন্যাস
+         ======================================================================== -->
+    <section id="chapter-2" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-white shadow-lg" style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">২</span>
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold"><span class="en-text">Determiner</span>-এর ৬টি প্রধান শ্রেণিবিন্যাস</h2>
+          <p class="text-sm" style="color: var(--text-muted);">অধ্যায় ২: প্রতিটি শ্রেণির বিস্তারিত নিয়ম ও বাংলা অর্থসহ উদাহরণ</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1. Articles -->
+        <div class="theme-card rgb-border-card tilt-3d rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold en-text" style="background: var(--badge-bg); color: var(--badge-text);">01. Articles</span>
+            <span class="text-xl">🅰️</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2">আর্টিকেল (a, an, the)</h3>
+          <ul class="space-y-2 text-sm" style="color: var(--text-secondary);">
+            <li>• <strong>Indefinite (a, an):</strong> অনির্দিষ্ট একবচন গণনাযোগ্য বিশেষ্যের আগে বসে।</li>
+            <li>• উচ্চারণে Consonant sound থাকলে <strong>a</strong> (<span class="en-text">a university, a one-eyed man, a European</span>)।</li>
+            <li>• উচ্চারণে Vowel sound থাকলে <strong>an</strong> (<span class="en-text">an honest man, an hour, an M.A.</span>)।</li>
+            <li>• <strong>Definite (the):</strong> নির্দিষ্ট Singular, Plural বা Uncountable Noun-এর আগে বসে (<span class="en-text">The sun, The water in this jug</span>)।</li>
+          </ul>
+        </div>
+
+        <!-- 2. Demonstratives -->
+        <div class="theme-card rgb-border-card tilt-3d rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold en-text" style="background: var(--badge-bg); color: var(--badge-text);">02. Demonstratives</span>
+            <span class="text-xl">👉</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2">নির্দেশক (this, that, these, those)</h3>
+          <ul class="space-y-2 text-sm" style="color: var(--text-secondary);">
+            <li>• <strong class="en-text">This:</strong> কাছে থাকা Singular Noun (<span class="en-text">This pen is blue</span> — এই কলমটি নীল)।</li>
+            <li>• <strong class="en-text">That:</strong> দূরে থাকা Singular Noun (<span class="en-text">That house is old</span> — ওই বাড়িটি পুরনো)।</li>
+            <li>• <strong class="en-text">These:</strong> কাছে থাকা Plural Noun (<span class="en-text">These mangoes are sweet</span> — এই আমগুলো মিষ্টি)।</li>
+            <li>• <strong class="en-text">Those:</strong> দূরে থাকা Plural Noun (<span class="en-text">Those stars are bright</span> — ওই তারাগুলো উজ্জ্বল)।</li>
+          </ul>
+        </div>
+
+        <!-- 3. Possessives -->
+        <div class="theme-card rgb-border-card tilt-3d rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold en-text" style="background: var(--badge-bg); color: var(--badge-text);">03. Possessives</span>
+            <span class="text-xl">🔑</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2">মালিকানাসূচক (my, our, your, his...)</h3>
+          <p class="text-sm mb-2" style="color: var(--text-secondary);">
+            <span class="en-text font-semibold">my, our, your, his, her, its, their, whose</span> এবং <span class="en-text font-semibold">Noun's</span> (যেমন: <span class="en-text">Rahim's</span>)।
+          </p>
+          <div class="p-3 rounded-2xl text-xs sm:text-sm" style="background: var(--bg-secondary);">
+            ⚠️ <strong>সতর্কতা:</strong> <span class="en-text">mine, ours, yours, hers, theirs</span> হলো Possessive Pronoun—এগুলো Noun-এর আগে Determiner হিসেবে বসে না।
+          </div>
+        </div>
+
+        <!-- 4. Quantifiers -->
+        <div class="theme-card rgb-border-card tilt-3d rounded-3xl p-6 md:col-span-2 lg:col-span-2">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold en-text" style="background: var(--badge-bg); color: var(--badge-text);">04. Quantifiers (পরিমাণ ও সংখ্যাবাচক)</span>
+            <span class="text-xl">📊</span>
+          </div>
+          <h3 class="text-lg font-bold mb-3">Noun-এর ধরন অনুযায়ী Quantifier-এর ৩টি শ্রেণি</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <div class="p-3.5 rounded-2xl border" style="background: var(--bg-secondary); border-color: var(--border-color);">
+              <div class="font-bold mb-1" style="color: var(--accent-primary);">শুধু Countable-এর আগে</div>
+              <p class="en-text text-xs leading-relaxed">many, a few, few, the few, several, a great many, a number of, both, each, every, either, neither</p>
+              <p class="text-xs mt-2" style="color: var(--text-muted);">উদা: <span class="en-text"><strong>Several</strong> students passed.</span></p>
+            </div>
+            <div class="p-3.5 rounded-2xl border" style="background: var(--bg-secondary); border-color: var(--border-color);">
+              <div class="font-bold mb-1" style="color: var(--accent-secondary);">শুধু Uncountable-এর আগে</div>
+              <p class="en-text text-xs leading-relaxed">much, a little, little, the little, a great deal of, a large amount of, less</p>
+              <p class="text-xs mt-2" style="color: var(--text-muted);">উদা: <span class="en-text">Too <strong>much</strong> noise.</span></p>
+            </div>
+            <div class="p-3.5 rounded-2xl border" style="background: var(--bg-secondary); border-color: var(--border-color);">
+              <div class="font-bold mb-1 rgb-text">উভয়ের আগে বসে (Both)</div>
+              <p class="en-text text-xs leading-relaxed">some, any, no, a lot of, lots of, plenty of, all, most, enough, more, half</p>
+              <p class="text-xs mt-2" style="color: var(--text-muted);">উদা: <span class="en-text"><strong>Plenty of</strong> time / books.</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Numbers & 6. Distributives/Interrogatives -->
+        <div class="theme-card rgb-border-card tilt-3d rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold en-text" style="background: var(--badge-bg); color: var(--badge-text);">05 & 06. Numbers & Others</span>
+            <span class="text-xl">🔢</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2">সংখ্যা, বণ্টন ও প্রশ্নবোধক</h3>
+          <ul class="space-y-2 text-sm" style="color: var(--text-secondary);">
+            <li>• <strong>Cardinal:</strong> <span class="en-text">one, two, three...</span> (নির্দিষ্ট সংখ্যা)</li>
+            <li>• <strong>Ordinal:</strong> <span class="en-text">first, second, next, last...</span> (ক্রম)</li>
+            <li>• <strong>Fractions:</strong> <span class="en-text">half, double, twice, one-third</span></li>
+            <li>• <strong>Distributives:</strong> <span class="en-text">each, every, either, neither</span></li>
+            <li>• <strong>Interrogatives:</strong> <span class="en-text">which, what, whose</span> (<span class="en-text"><strong>Whose</strong> bag is this?</span>)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         CHAPTER 3: Determiner-এর বসার সঠিক ক্রম (Order of Determiners)
+         ======================================================================== -->
+    <section id="chapter-3" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-white shadow-lg" style="background: linear-gradient(135deg, #10b981, #059669);">৩</span>
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold"><span class="en-text">Determiner</span> বসার ক্রম (<span class="en-text">Order of Determiners</span>)</h2>
+          <p class="text-sm" style="color: var(--text-muted);">অধ্যায় ৩: একটি Noun Phrase-এ একাধিক Determiner এলে কোনটি কার আগে বসবে</p>
+        </div>
+      </div>
+
+      <div class="theme-card rgb-border-card rounded-3xl p-6 sm:p-8">
+        <!-- 3D Visual Formula Pipeline -->
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-stretch text-center mb-6">
+          <div class="pipeline-block p-4 rounded-2xl border shadow-md flex flex-col justify-between" style="background: linear-gradient(145deg, rgba(236,72,153,0.18), rgba(236,72,153,0.05)); border-color: rgba(236,72,153,0.4);">
+            <span class="text-xs font-bold uppercase tracking-wider text-pink-400 en-text">1. Pre-Determiner</span>
+            <p class="text-xs mt-2 en-text font-semibold">all, both, half, double, twice, such, what</p>
+            <span class="mt-2 inline-block px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 font-bold en-text text-sm">All</span>
+          </div>
+
+          <div class="pipeline-block p-4 rounded-2xl border shadow-md flex flex-col justify-between" style="background: linear-gradient(145deg, rgba(14,165,233,0.18), rgba(14,165,233,0.05)); border-color: rgba(14,165,233,0.4);">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400 en-text">2. Central Determiner</span>
+            <p class="text-xs mt-2 en-text font-semibold">a, an, the, this, that, my, your, his, their</p>
+            <span class="mt-2 inline-block px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold en-text text-sm">the</span>
+          </div>
+
+          <div class="pipeline-block p-4 rounded-2xl border shadow-md flex flex-col justify-between" style="background: linear-gradient(145deg, rgba(168,85,247,0.18), rgba(168,85,247,0.05)); border-color: rgba(168,85,247,0.4);">
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-400 en-text">3. Post-Determiner</span>
+            <p class="text-xs mt-2 en-text font-semibold">first, last, next, one, two, few, many, other</p>
+            <span class="mt-2 inline-block px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold en-text text-sm">first three</span>
+          </div>
+
+          <div class="pipeline-block p-4 rounded-2xl border shadow-md flex flex-col justify-between" style="background: linear-gradient(145deg, rgba(245,158,11,0.18), rgba(245,158,11,0.05)); border-color: rgba(245,158,11,0.4);">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 en-text">4. Adjective(s)</span>
+            <p class="text-xs mt-2 en-text font-semibold">good, intelligent, important, new</p>
+            <span class="mt-2 inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold en-text text-sm">important</span>
+          </div>
+
+          <div class="pipeline-block p-4 rounded-2xl border shadow-md flex flex-col justify-between" style="background: linear-gradient(145deg, rgba(16,185,129,0.18), rgba(16,185,129,0.05)); border-color: rgba(16,185,129,0.4);">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 en-text">5. Head Noun</span>
+            <p class="text-xs mt-2 en-text font-semibold">chapters, students, books</p>
+            <span class="mt-2 inline-block px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold en-text text-sm">chapters</span>
+          </div>
+        </div>
+
+        <!-- Combined Examples -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-2xl border" style="background: var(--bg-secondary); border-color: var(--border-color);">
+            <span class="text-xs font-bold" style="color: var(--accent-primary);">উদাহরণ ১:</span>
+            <p class="en-text font-semibold mt-1">All (Pre) + the (Central) + first three (Post) + chapters</p>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">অর্থ: প্রথম তিনটি অধ্যায়ের সবকটি।</p>
+          </div>
+          <div class="p-4 rounded-2xl border" style="background: var(--bg-secondary); border-color: var(--border-color);">
+            <span class="text-xs font-bold" style="color: var(--accent-secondary);">উদাহরণ ২:</span>
+            <p class="en-text font-semibold mt-1">Both (Pre) + my (Central) + younger (Adj) + sisters</p>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">অর্থ: আমার ছোট দুই বোনের উভয়ই।</p>
+          </div>
+          <div class="p-4 rounded-2xl border" style="background: var(--bg-secondary); border-color: var(--border-color);">
+            <span class="text-xs font-bold rgb-text">উদাহরণ ৩:</span>
+            <p class="en-text font-semibold mt-1">Twice (Pre) + his (Central) + current (Adj) + salary</p>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">অর্থ: তার বর্তমান বেতনের দ্বিগুণ।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         CHAPTER 4: সূক্ষ্ম পার্থক্য ও বিশেষ নিয়মাবলি
+         ======================================================================== -->
+    <section id="chapter-4" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-white shadow-lg" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">৪</span>
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold">সূক্ষ্ম পার্থক্য ও পরীক্ষায় আসা বিশেষ নিয়মাবলি</h2>
+          <p class="text-sm" style="color: var(--text-muted);">অধ্যায় ৪: যে শব্দগুলোর ব্যবহারে শিক্ষার্থীরা সবচেয়ে বেশি ভুল করে</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1: Few / A few / The few -->
+        <div class="theme-card rgb-border-card tilt-3d rounded-3xl p-6">
+          <h3 class="text-lg font-bold mb-3 en-text" style="color: var(--accent-primary);">1. Few vs. A few vs. The few (Countable Noun)</h3>
+          <div class="space-y-3 text-sm">
+            <div class="p-3 rounded-2xl border-l-4 border-rose-500" style="background: var(--bg-secondary);">
+              <strong class="en-text text-rose-400">Few (নেই বললেই চলে — Negative):</strong>
+              <p class="en-text mt-1">He has <strong>few</strong> friends in this city.</p>
+              <p class="text-xs" style="color: var(--text-muted);">বাংলা অর্থ: এই শহরে তার কোনো বন্ধু নেই বললেই চলে।</p>
+            </div>
+            <div class="p-3 rounded-2xl border-l-4 border-emerald-500" style="background: var(--bg-secondary);">
+              <strong class="en-text text-emerald-400">A few (অল্প কিছু আছে — Positive):</strong>
+              <p class="en-text mt-1">He has <strong>a few</strong> good friends.</p>
+              <p class="text-xs" style="color: var(--text-muted);">বাংলা অর্থ: তার অল্প কিছু ভালো বন্ধু আছে।</p>
+            </div>
+            <div class="p-3 rounded-2xl border-l-4 border-sky-500" style="background: var(--bg-secondary);">
+              <strong class="en-text text-sky-400">The few (কম হলেও যা আছে তার সবটুকু):</strong>
+              <p class="en-text mt-1">She donated <strong>the few</strong> books she had.</p>
+              <p class="text-xs" style="color: var(--text-muted);">বাংলা অর্থ: তার কাছে যে অল্প কয়টি বই ছিল, তার সবকটিই সে দান করে দিয়েছে।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Little / A little / The little -->
+        <div class="theme-card rgb-border-card tilt-3d rounded-3xl p-6">
+          <h3 class="text-lg font-bold mb-3 en-text" style="color: var(--accent-secondary);">2. Little vs. A little vs. The little (Uncountable Noun)</h3>
+          <div class="space-y-3 text-sm">
+            <div class="p-3 rounded-2xl border-l-4 border-rose-500" style="background: var(--bg-secondary);">
+              <strong class="en-text text-rose-400">Little (নেই বললেই চলে — Negative):</strong>
+              <p class="en-text mt-1">There is <strong>little</strong> water left in the bottle.</p>
+              <p class="text-xs" style="color: var(--text-muted);">বাংলা অর্থ: বোতলে পানি নেই বললেই চলে।</p>
+            </div>
+            <div class="p-3 rounded-2xl border-l-4 border-emerald-500" style="background: var(--bg-secondary);">
+              <strong class="en-text text-emerald-400">A little (সামান্য কিছু আছে — Positive):</strong>
+              <p class="en-text mt-1">We still have <strong>a little</strong> time before the train leaves.</p>
+              <p class="text-xs" style="color: var(--text-muted);">বাংলা অর্থ: ট্রেন ছাড়ার আগে আমাদের হাতে এখনো সামান্য সময় আছে।</p>
+            </div>
+            <div class="p-3 rounded-2xl border-l-4 border-sky-500" style="background: var(--bg-secondary);">
+              <strong class="en-text text-sky-400">The little (সামান্য যা আছে তার পুরোটাই):</strong>
+              <p class="en-text mt-1">He wasted <strong>the little</strong> energy he had.</p>
+              <p class="text-xs" style="color: var(--text-muted);">বাংলা অর্থ: তার যে সামান্য শক্তি ছিল, তার পুরোটাই সে নষ্ট করল।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Some vs Any -->
+        <div class="theme-card rgb-border-card tilt-3d rounded-3xl p-6">
+          <h3 class="text-lg font-bold mb-3 en-text" style="color: var(--accent-primary);">3. Some vs. Any</h3>
+          <ul class="space-y-2.5 text-sm" style="color: var(--text-secondary);">
+            <li>• <strong class="en-text">Some:</strong> সাধারণত হ্যাঁ-বোধক (Affirmative) বাক্যে বসে। এছাড়া প্রশ্নবোধক বাক্যে কাউকে কিছু <strong>Offer (প্রস্তাব)</strong> বা <strong>Request (অনুরোধ)</strong> করলে <strong>some</strong> বসে।<br>
+            <span class="en-text text-xs" style="color: var(--text-muted);">উদা: Would you like <strong>some</strong> coffee? (আপনি কি একটু কফি খাবেন?)</span></li>
+            <li>• <strong class="en-text">Any:</strong> না-বোধক (Negative), <span class="en-text">hardly/scarcely</span> যুক্ত বাক্যে এবং সাধারণ প্রশ্নবোধক (Interrogative) বাক্যে বসে।<br>
+            <span class="en-text text-xs" style="color: var(--text-muted);">উদা: I don't have <strong>any</strong> sugar. (আমার কাছে কোনো চিনি নেই।)</span></li>
+          </ul>
+        </div>
+
+        <!-- Card 4: Each vs Every & Fewer vs Less & No vs Not any -->
+        <div class="theme-card rgb-border-card tilt-3d rounded-3xl p-6">
+          <h3 class="text-lg font-bold mb-3 en-text" style="color: var(--accent-secondary);">4. Each vs. Every | Fewer vs. Less | No vs. Not any</h3>
+          <ul class="space-y-2.5 text-sm" style="color: var(--text-secondary);">
+            <li>• <strong class="en-text">Each vs. Every:</strong> <strong>Each</strong> দুই বা ততোধিকের মধ্যে স্বতন্ত্রভাবে জোর দেয় (<span class="en-text">each of the boys</span> হয়, কিন্তু <span class="en-text">every of the boys</span> ভুল—হবে <span class="en-text">every one of the boys</span>)। <strong>Every</strong> সাধারণত ৩ বা ততোধিকের সমষ্টি বোঝায়।</li>
+            <li>• <strong class="en-text">Fewer vs. Less:</strong> Countable Plural Noun-এর আগে <strong>fewer</strong> (<span class="en-text">fewer mistakes</span>), আর Uncountable Noun-এর আগে <strong>less</strong> (<span class="en-text">less noise</span>) বসে।</li>
+            <li>• <strong class="en-text">No vs. Not any:</strong> সরাসরি Noun-এর আগে <strong>no</strong> (<span class="en-text">I have <strong>no</strong> doubt</span>), আর ক্রিয়ার সাথে <strong>not</strong> থাকলে Noun-এর আগে <strong>any</strong> (<span class="en-text">I do <strong>not</strong> have <strong>any</strong> doubt</span>) বসে।</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         CHAPTER 5: ৫০টি ইন্টারেক্টিভ অনুশীলন (অর্থ, নির্দেশনা ও ক্লিক-ব্যাখ্যাসহ)
+         ======================================================================== -->
+    <section id="chapter-5" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-white shadow-lg" style="background: linear-gradient(135deg, #2563eb, #9333ea);">৫</span>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold">৫০টি ইন্টারেক্টিভ অনুশীলন (<span class="en-text">Practice Lab</span>)</h2>
+            <p class="text-sm" style="color: var(--text-muted);">প্রতিটি প্রশ্নে বাংলা অর্থ, কোন ধরনের Determiner বসবে তার নির্দেশনা এবং ক্লিক করলে সঠিক উত্তর ও ব্যাখ্যা রয়েছে</p>
+          </div>
+        </div>
+
+        <!-- Score / Progress Pill -->
+        <div class="theme-card px-4 py-2.5 rounded-2xl flex items-center gap-4 text-sm font-semibold">
+          <div>উন্মোচিত উত্তর: <span id="revealed-count" class="en-text font-bold" style="color: var(--accent-primary);">0</span> / 50</div>
+          <div class="w-24 h-2 rounded-full overflow-hidden bg-slate-700">
+            <div id="progress-bar" class="h-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #0ea5e9, #a855f7);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Bulk Controls Bar -->
+      <div class="theme-card rounded-3xl p-4 mb-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 no-print">
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center gap-1.5" id="filter-buttons">
+          <button onclick="filterExercises('all')" data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white cursor-pointer transition" style="background: linear-gradient(135deg, #0284c7, #7c3aed);">সবগুলো (৫০)</button>
+          <button onclick="filterExercises('Article')" data-filter="Article" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border cursor-pointer transition" style="background: var(--bg-secondary); border-color: var(--border-color);">Articles</button>
+          <button onclick="filterExercises('Quantifier')" data-filter="Quantifier" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border cursor-pointer transition" style="background: var(--bg-secondary); border-color: var(--border-color);">Quantifiers</button>
+          <button onclick="filterExercises('Distributive')" data-filter="Distributive" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border cursor-pointer transition" style="background: var(--bg-secondary); border-color: var(--border-color);">Distributives & Interrogatives</button>
+          <button onclick="filterExercises('Order')" data-filter="Order" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border cursor-pointer transition" style="background: var(--bg-secondary); border-color: var(--border-color);">Pre/Post & Demonstratives</button>
+        </div>
+
+        <!-- Show All / Hide All -->
+        <div class="flex items-center gap-2 self-end lg:self-auto">
+          <button onclick="toggleAllAnswers(true)" class="btn-3d px-3.5 py-2 rounded-xl text-xs font-bold border cursor-pointer" style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-color);">👁️ সব উত্তর দেখুন</button>
+          <button onclick="toggleAllAnswers(false)" class="btn-3d px-3.5 py-2 rounded-xl text-xs font-bold border cursor-pointer" style="background: var(--bg-secondary); border-color: var(--border-color);">🙈 সব লুকান</button>
+        </div>
+      </div>
+
+      <!-- 50 Questions Grid Container -->
+      <div id="exercises-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="border-t py-8 text-center text-sm" style="background: var(--bg-secondary); border-color: var(--border-color); color: var(--text-muted);">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="font-bold text-base mb-1" style="color: var(--text-primary);">Determiner (A to Z) — সম্পূর্ণ ইন্টারেক্টিভ লার্নিং প্ল্যাটফর্ম</p>
+      <p>তিরো বাংলা ফন্ট ও আধুনিক 3D ইন্টারেক্টিভ ডিজাইনে নির্মিত। শিক্ষার্থীদের অনুশীলনের জন্য উন্মুক্ত।</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: DATA (50 EXERCISES), INTERACTIVITY, THEME ENGINE & 3D PARTICLES
+       ========================================================================== -->
+  <script>
+    // --------------------------------------------------------------------------
+    // 1. COMPLETE 50 EXERCISES DATASET (WITH BENGALI MEANING, HINT, ANSWER & EXPLANATION)
+    // --------------------------------------------------------------------------
+    const exercisesData = [
+      {
+        id: 1,
+        category: "Article",
+        sentence: "He is ______ honest officer.",
+        meaning: "তিনি একজন সৎ কর্মকর্তা।",
+        hint: "নির্দেশনা: Indefinite Article (a / an) — উচ্চারণের শুরুতে Vowel sound আছে কি না দেখুন।",
+        options: ["a", "an", "the", "many"],
+        answer: "an",
+        explanation: "'honest' শব্দের শুরুতে 'h' অনুচ্চারিত থাকে এবং এর উচ্চারণ 'অনেস্ট' (Vowel sound 'অ') দিয়ে শুরু হয়। তাই এর আগে 'an' বসবে।"
+      },
+      {
+        id: 2,
+        category: "Article",
+        sentence: "______ sun shines brightly in the sky.",
+        meaning: "সূর্য আকাশে উজ্জ্বলভাবে কিরণ দেয়।",
+        hint: "নির্দেশনা: Definite Article — পৃথিবীতে অদ্বিতীয় বা অনন্য বস্তুর আগে কী বসে?",
+        options: ["A", "An", "The", "Some"],
+        answer: "The",
+        explanation: "সূর্য (sun), চন্দ্র, পৃথিবী ইত্যাদি মহাজাগতিক ও অদ্বিতীয় বস্তুর নামের পূর্বে সর্বদা Definite Article 'The' বসে।"
+      },
+      {
+        id: 3,
+        category: "Article",
+        sentence: "I saw ______ one-eyed man near the station.",
+        meaning: "আমি স্টেশনের কাছে একজন একচোখা লোককে দেখেছিলাম।",
+        hint: "নির্দেশনা: Indefinite Article (a / an) — 'one' শব্দটির উচ্চারণ খেয়াল করুন।",
+        options: ["a", "an", "the", "few"],
+        answer: "a",
+        explanation: "'one' শব্দের শুরুতে 'o' থাকলেও এর উচ্চারণ 'ওয়া' (Consonant sound 'w')। তাই 'an' না বসে 'a' বসবে।"
+      },
+      {
+        id: 4,
+        category: "Order",
+        sentence: "______ book on that table belongs to Rina.",
+        meaning: "ওই টেবিলের ওপরের বইটি রিনার।",
+        hint: "নির্দেশনা: Demonstrative Determiner — দূরের Singular Noun নির্দেশ করতে কী বসে?",
+        options: ["This", "That", "These", "Those"],
+        answer: "That",
+        explanation: "দূরে থাকা একবচন বিশেষ্য (Singular Noun: book) নির্দেশ করতে 'That' বসে।"
+      },
+      {
+        id: 5,
+        category: "Article",
+        sentence: "Look at ______ stars in the clear night sky.",
+        meaning: "পরিষ্কার রাতের আকাশের তারাগুলোর দিকে তাকাও।",
+        hint: "নির্দেশনা: Definite Article — নির্দিষ্ট আকাশের তারাগুলো বোঝাচ্ছে।",
+        options: ["a", "an", "the", "much"],
+        answer: "the",
+        explanation: "এখানে রাতের আকাশের নির্দিষ্ট তারাগুলোর (stars) কথা বলা হচ্ছে, তাই Definite Article 'the' বসবে।"
+      },
+      {
+        id: 6,
+        category: "Order",
+        sentence: "______ my parents are retired teachers.",
+        meaning: "আমার বাবা-মা দুজনেই অবসরপ্রাপ্ত শিক্ষক।",
+        hint: "নির্দেশনা: Pre-determiner — দুজন অভিভাবক বোঝাতে Central Determiner 'my'-এর আগে কী বসবে?",
+        options: ["All", "Both", "Every", "Each"],
+        answer: "Both",
+        explanation: "বাবা-মা দুজন ব্যক্তি, তাই Central Determiner 'my'-এর পূর্বে Pre-determiner হিসেবে 'Both' বসবে।"
+      },
+      {
+        id: 7,
+        category: "Order",
+        sentence: "She spent ______ the money she earned.",
+        meaning: "সে যা টাকা উপার্জন করেছিল, তার সবটাই খরচ করে ফেলেছে।",
+        hint: "নির্দেশনা: Pre-determiner — 'the money'-এর আগে সামগ্রিক পরিমাণ বোঝাতে কী বসে?",
+        options: ["all", "many", "few", "several"],
+        answer: "all",
+        explanation: "Uncountable Noun 'the money'-এর আগে সমুদয় পরিমাণ বোঝাতে Pre-determiner হিসেবে 'all' বসে।"
+      },
+      {
+        id: 8,
+        category: "Quantifier",
+        sentence: "There is ______ water left in the bottle; we must buy some.",
+        meaning: "বোতলে পানি নেই বললেই চলে; আমাদের অবশ্যই কিছু পানি কিনতে হবে।",
+        hint: "নির্দেশনা: Quantifier (Uncountable) — নেতিবাচক অর্থে 'নেই বললেই চলে' বোঝাতে কী বসে?",
+        options: ["little", "a little", "few", "many"],
+        answer: "little",
+        explanation: "'water' হলো Uncountable Noun এবং পরের অংশে বলা হয়েছে পানি কিনতে হবে—অর্থাৎ পানি নেই বললেই চলে। তাই নেতিবাচক অর্থে 'little' বসবে।"
+      },
+      {
+        id: 9,
+        category: "Quantifier",
+        sentence: "Don't worry, we still have ______ time before the train leaves.",
+        meaning: "চিন্তা করো না, ট্রেন ছাড়ার আগে আমাদের হাতে এখনো সামান্য সময় আছে।",
+        hint: "নির্দেশনা: Quantifier (Uncountable) — ইতিবাচক অর্থে 'সামান্য কিছু আছে' বোঝাতে কী বসে?",
+        options: ["little", "a little", "few", "a few"],
+        answer: "a little",
+        explanation: "'time' এখানে Uncountable Noun এবং বাক্যটি ইতিবাচক ('চিন্তা করো না, সময় আছে')। তাই 'a little' বসবে।"
+      },
+      {
+        id: 10,
+        category: "Order",
+        sentence: "He gave away ______ the few coins he had in his pocket.",
+        meaning: "তার পকেটে যে অল্প কয়টি মুদ্রা ছিল, তার সবকটিই সে দিয়ে দিল।",
+        hint: "নির্দেশনা: Pre-determiner — 'the few coins'-এর আগে জোর দিতে কী বসে?",
+        options: ["all", "much", "little", "every"],
+        answer: "all",
+        explanation: "'the few coins'-এর পূর্বে Pre-determiner হিসেবে 'all' বসে 'যা ছিল তার সবকটি' অর্থ প্রকাশ করে।"
+      },
+      {
+        id: 11,
+        category: "Quantifier",
+        sentence: "______ students in this batch passed with distinction.",
+        meaning: "এই ব্যাচের অনেক / অধিকাংশ শিক্ষার্থী কৃতিত্বের সাথে পাস করেছে।",
+        hint: "নির্দেশনা: Quantifier (Countable Plural) — 'students'-এর আগে বসে এমন সংখ্যাবাচক শব্দ।",
+        options: ["Many", "Much", "Little", "A little"],
+        answer: "Many",
+        explanation: "'students' হলো Countable Plural Noun, তাই এর আগে 'Many' (বা Most / Several) বসবে। 'Much' বা 'Little' বসে না।"
+      },
+      {
+        id: 12,
+        category: "Quantifier",
+        sentence: "I don't have ______ sugar left for tea.",
+        meaning: "চায়ের জন্য আমার কাছে আর কোনো চিনি অবশিষ্ট নেই।",
+        hint: "নির্দেশনা: Quantifier (Negative বাক্য) — 'don't' যুক্ত না-বোধক বাক্যে কী বসে?",
+        options: ["some", "any", "few", "many"],
+        answer: "any",
+        explanation: "বাক্যটি না-বোধক (don't have) এবং 'sugar' Uncountable Noun হওয়ায় এখানে 'any' বসবে।"
+      },
+      {
+        id: 13,
+        category: "Quantifier",
+        sentence: "Would you like ______ coffee?",
+        meaning: "আপনি কি একটু কফি খাবেন?",
+        hint: "নির্দেশনা: Quantifier (Offer / প্রস্তাব) — প্রশ্নবোধক বাক্যে কাউকে কিছু অফার করলে কী বসে?",
+        options: ["any", "some", "few", "many"],
+        answer: "some",
+        explanation: "বাক্যটি প্রশ্নবোধক হলেও এর মাধ্যমে কাউকে কফি খাওয়ার প্রস্তাব (Offer) দেওয়া হচ্ছে। Offer বা Request বোঝালে প্রশ্নে 'some' বসে।"
+      },
+      {
+        id: 14,
+        category: "Distributive",
+        sentence: "______ person in the room stood up to welcome the guest.",
+        meaning: "কক্ষের প্রত্যেক ব্যক্তি অতিথিকে স্বাগত জানাতে দাঁড়িয়ে গেলেন।",
+        hint: "নির্দেশনা: Distributive Determiner — সমষ্টিগতভাবে প্রত্যেকে বোঝাতে Singular Noun-এর আগে কী বসে?",
+        options: ["Every", "All", "Both", "Many"],
+        answer: "Every",
+        explanation: "Singular Countable Noun 'person'-এর আগে সমষ্টিগতভাবে প্রত্যেকে বোঝাতে 'Every' বসে।"
+      },
+      {
+        id: 15,
+        category: "Distributive",
+        sentence: "______ twin has a different personality.",
+        meaning: "যমজ দুজনের প্রত্যেকেরই আলাদা ব্যক্তিত্ব রয়েছে।",
+        hint: "নির্দেশনা: Distributive Determiner — দুজনের মধ্যে স্বতন্ত্রভাবে প্রত্যেককে বোঝাতে কী বসে?",
+        options: ["Each", "Every", "All", "Both"],
+        answer: "Each",
+        explanation: "যমজ (twin) বলতে দুজনকে বোঝায়। দুই বা নির্দিষ্ট ছোট সংখ্যার মধ্যে স্বতন্ত্রভাবে প্রত্যেককে বোঝাতে 'Each' ব্যবহৃত হয়।"
+      },
+      {
+        id: 16,
+        category: "Distributive",
+        sentence: "You may choose ______ of the two routes.",
+        meaning: "তুমি দুটি রাস্তার যেকোনো একটি বেছে নিতে পারো।",
+        hint: "নির্দেশনা: Distributive Determiner — দুটির মধ্যে যেকোনো একটি বোঝাতে কী বসে?",
+        options: ["either", "neither", "every", "all"],
+        answer: "either",
+        explanation: "দুটি বিকল্পের (two routes) মধ্যে যেকোনো একটি বেছে নেওয়ার সুযোগ বোঝাতে 'either' বসে।"
+      },
+      {
+        id: 17,
+        category: "Distributive",
+        sentence: "______ candidate was selected because both failed the test.",
+        meaning: "কোনো প্রার্থীই নির্বাচিত হননি কারণ দুজনেই পরীক্ষায় অকৃতকার্য হয়েছেন।",
+        hint: "নির্দেশনা: Distributive Determiner — দুজনের কেউই নয় (নেতিবাচক অর্থ) বোঝাতে কী বসে?",
+        options: ["Neither", "Either", "Every", "Both"],
+        answer: "Neither",
+        explanation: "দুজনের কেউই নয় বোঝাতে এবং ইতিবাচক ক্রিয়ার (was) সাথে নেতিবাচক অর্থ দিতে 'Neither' বসে।"
+      },
+      {
+        id: 18,
+        category: "Distributive",
+        sentence: "______ umbrella is this?",
+        meaning: "এটি কার ছাতা?",
+        hint: "নির্দেশনা: Interrogative Determiner — মালিকানা জানতে প্রশ্ন করার সময় Noun-এর আগে কী বসে?",
+        options: ["Whose", "Who", "Whom", "Which"],
+        answer: "Whose",
+        explanation: "কোনো বস্তুর মালিকানা জানতে Noun-এর পূর্বে Interrogative Determiner হিসেবে 'Whose' বসে।"
+      },
+      {
+        id: 19,
+        category: "Distributive",
+        sentence: "______ subject do you enjoy the most?",
+        meaning: "তুমি কোন বিষয়টি সবচেয়ে বেশি উপভোগ করো?",
+        hint: "নির্দেশনা: Interrogative Determiner — নির্দিষ্ট পছন্দের বিষয় জানতে কী বসে?",
+        options: ["Which", "Whose", "How", "Where"],
+        answer: "Which",
+        explanation: "একাধিক বিষয়ের মধ্য থেকে নির্দিষ্ট কোনো বিষয় বেছে নেওয়ার প্রশ্ন করতে 'Which' (বা What) বসে।"
+      },
+      {
+        id: 20,
+        category: "Article",
+        sentence: "The tortoise moved slowly, and ______ rabbit fell asleep.",
+        meaning: "কচ্ছপটি ধীরে ধীরে চলল, আর খরগোশটি ঘুমিয়ে পড়ল।",
+        hint: "নির্দেশনা: Definite Article — গল্পের পরিচিত বা নির্দিষ্ট প্রাণী বোঝাচ্ছে।",
+        options: ["a", "an", "the", "any"],
+        answer: "the",
+        explanation: "গল্পের পরিচিত খরগোশটির কথা নির্দিষ্ট করে বলা হচ্ছে, তাই এর আগে 'the' বসবে।"
+      },
+      {
+        id: 21,
+        category: "Quantifier",
+        sentence: "He has lived in this city for ______ years.",
+        meaning: "সে এই শহরে বেশ কয়েক বছর ধরে বাস করছে।",
+        hint: "নির্দেশনা: Quantifier (Countable Plural) — 'কয়েক' বা 'অনেক' বছর বোঝাতে কী বসে?",
+        options: ["several", "much", "little", "a little"],
+        answer: "several",
+        explanation: "'years' হলো Countable Plural Noun, তাই এর আগে 'several' (কয়েক) বা 'many' বসবে।"
+      },
+      {
+        id: 22,
+        category: "Quantifier",
+        sentence: "There is too ______ noise in this street.",
+        meaning: "এই রাস্তায় অত্যধিক কোলাহল রয়েছে।",
+        hint: "নির্দেশনা: Quantifier (Uncountable) — 'noise' গণনা করা যায় না, এর আগে কী বসবে?",
+        options: ["much", "many", "few", "several"],
+        answer: "much",
+        explanation: "'noise' হলো Uncountable Noun, তাই পরিমাণ বোঝাতে এর আগে 'much' বসবে।"
+      },
+      {
+        id: 23,
+        category: "Quantifier",
+        sentence: "There are too ______ vehicles on the road during rush hour.",
+        meaning: "ব্যস্ত সময়ে রাস্তায় অত্যধিক যানবাহন থাকে।",
+        hint: "নির্দেশনা: Quantifier (Countable Plural) — 'vehicles' গণনাযোগ্য বহুবচন বিশেষ্য।",
+        options: ["many", "much", "little", "less"],
+        answer: "many",
+        explanation: "'vehicles' হলো Countable Plural Noun, তাই এর আগে 'many' বসবে।"
+      },
+      {
+        id: 24,
+        category: "Quantifier",
+        sentence: "______ knowledge is a dangerous thing.",
+        meaning: "অল্প বিদ্যা ভয়ংকরী।",
+        hint: "নির্দেশনা: Quantifier (Uncountable) — প্রচলিত প্রবাদ বাক্যটি সম্পূর্ণ করুন।",
+        options: ["A little", "Little", "Few", "A few"],
+        answer: "A little",
+        explanation: "প্রচলিত ইংরেজি প্রবাদ হলো 'A little learning/knowledge is a dangerous thing' (অল্প বিদ্যা ভয়ংকরী)।"
+      },
+      {
+        id: 25,
+        category: "Article",
+        sentence: "______ knowledge he gained helped him crack the interview.",
+        meaning: "সে যে জ্ঞান অর্জন করেছিল, তা তাকে ইন্টারভিউতে সফল হতে সাহায্য করেছিল।",
+        hint: "নির্দেশনা: Definite Article — এখানে সাধারণ জ্ঞান নয়, বরং তার অর্জিত নির্দিষ্ট জ্ঞান বোঝাচ্ছে।",
+        options: ["The", "A", "An", "Many"],
+        answer: "The",
+        explanation: "'knowledge' Uncountable হলেও পরের অংশ (he gained) দ্বারা তা নির্দিষ্ট করা হয়েছে। তাই 'The' বসবে।"
+      },
+      {
+        id: 26,
+        category: "Article",
+        sentence: "She bought ______ expensive silk saree.",
+        meaning: "সে একটি দামি সিল্কের শাড়ি কিনেছিল।",
+        hint: "নির্দেশনা: Indefinite Article — 'expensive' শব্দটির প্রথম ধ্বনি খেয়াল করুন।",
+        options: ["an", "a", "the", "few"],
+        answer: "an",
+        explanation: "Adjective 'expensive'-এর শুরুতে Vowel sound ('এ') থাকায় এর আগে 'an' বসবে।"
+      },
+      {
+        id: 27,
+        category: "Article",
+        sentence: "We visited ______ museum yesterday.",
+        meaning: "আমরা গতকাল একটি জাদুঘর পরিদর্শন করেছিলাম।",
+        hint: "নির্দেশনা: Indefinite Article — অনির্দিষ্ট একটি জাদুঘর বোঝাতে কী বসে?",
+        options: ["a", "an", "many", "few"],
+        answer: "a",
+        explanation: "অনির্দিষ্ট একটি জাদুঘর (Singular Countable Noun) বোঝাতে 'a' বসবে।"
+      },
+      {
+        id: 28,
+        category: "Article",
+        sentence: "______ earth revolves around the sun.",
+        meaning: "পৃথিবী সূর্যের চারদিকে ঘোরে।",
+        hint: "নির্দেশনা: Definite Article — মহাজাগতিক গ্রহের নামের আগে কী বসে?",
+        options: ["The", "A", "An", "Some"],
+        answer: "The",
+        explanation: "পৃথিবী (earth) একটি অনন্য গ্রহ, তাই এর পূর্বে Definite Article 'The' বসে।"
+      },
+      {
+        id: 29,
+        category: "Distributive",
+        sentence: "______ child needs love and care.",
+        meaning: "প্রতিটি শিশুরই ভালোবাসা ও যত্নের প্রয়োজন।",
+        hint: "নির্দেশনা: Distributive Determiner — সাধারণভাবে প্রতিটি শিশু বোঝাতে Singular Noun-এর আগে কী বসে?",
+        options: ["Every", "All", "Both", "Many"],
+        answer: "Every",
+        explanation: "সাধারণ সত্য বা নিয়ম হিসেবে প্রতিটি শিশুকে বোঝাতে Singular Noun 'child'-এর আগে 'Every' (বা 'A') বসে।"
+      },
+      {
+        id: 30,
+        category: "Order",
+        sentence: "I have read ______ first five chapters of this novel.",
+        meaning: "আমি এই উপন্যাসের প্রথম পাঁচটি অধ্যায় পড়েছি।",
+        hint: "নির্দেশনা: Central Determiner — Ordinal number (first)-এর আগে কী বসে?",
+        options: ["the", "a", "an", "any"],
+        answer: "the",
+        explanation: "Ordinal number (first, second, last) এবং Post-determiner-এর পূর্বে নির্দিষ্টতা বোঝাতে 'the' বসে।"
+      },
+      {
+        id: 31,
+        category: "Order",
+        sentence: "______ of the mangoes were ripe.",
+        meaning: "আমগুলোর অর্ধেকই পাকা ছিল।",
+        hint: "নির্দেশনা: Fraction / Pre-determiner — 'অর্ধেক' বোঝাতে কী বসে?",
+        options: ["Half", "Twice", "Double", "Every"],
+        answer: "Half",
+        explanation: "ভগ্নাংশ বা অর্ধেক পরিমাণ বোঝাতে 'Half' (Half of the mangoes) ব্যবহৃত হয়।"
+      },
+      {
+        id: 32,
+        category: "Order",
+        sentence: "He earns ______ as much as his brother.",
+        meaning: "সে তার ভাইয়ের চেয়ে দ্বিগুণ উপার্জন করে।",
+        hint: "নির্দেশনা: Multiplicative Pre-determiner — 'as much as'-এর আগে দ্বিগুণ বোঝাতে কোন শব্দটি মানানসই?",
+        options: ["twice", "double", "two", "second"],
+        answer: "twice",
+        explanation: "'as much as'-এর পূর্বে তুলনামূলকভাবে দ্বিগুণ পরিমাণ বোঝাতে 'twice' (twice as much as) ব্যবহৃত হয়।"
+      },
+      {
+        id: 33,
+        category: "Order",
+        sentence: "______ other members agreed with the proposal.",
+        meaning: "অন্য সদস্যরা প্রস্তাবটিতে সম্মত হয়েছিলেন।",
+        hint: "নির্দেশনা: Central Determiner — Post-determiner 'other'-এর আগে নির্দিষ্ট করে বোঝাতে কী বসে?",
+        options: ["The", "A", "An", "Much"],
+        answer: "The",
+        explanation: "Post-determiner 'other' এবং Plural Noun 'members'-এর আগে নির্দিষ্টতা বোঝাতে 'The' বসে।"
+      },
+      {
+        id: 34,
+        category: "Quantifier",
+        sentence: "There are ______ apples in the basket, not many.",
+        meaning: "ঝুড়িতে অল্প কিছু আপেল আছে, খুব বেশি নয়।",
+        hint: "নির্দেশনা: Quantifier (Countable Plural) — 'not many' থেকে বোঝা যাচ্ছে অল্প কিছু আছে।",
+        options: ["a few", "few", "a little", "little"],
+        answer: "a few",
+        explanation: "'apples' হলো Countable Plural Noun এবং ঝুড়িতে অল্প কিছু আপেল আছে (ইতিবাচক), তাই 'a few' বসবে।"
+      },
+      {
+        id: 35,
+        category: "Quantifier",
+        sentence: "Hardly ______ student knew the answer to that tough question.",
+        meaning: "খুব কম শিক্ষার্থীই ওই কঠিন প্রশ্নটির উত্তর জানত।",
+        hint: "নির্দেশনা: Quantifier — 'Hardly' একটি নেতিবাচক অর্থবোধক শব্দ, এর পরে কী বসে?",
+        options: ["any", "some", "many", "few"],
+        answer: "any",
+        explanation: "'Hardly', 'scarcely', 'seldom' ইত্যাদি শব্দ নেতিবাচক অর্থ প্রকাশ করে বলে এদের পরে 'any' বসে।"
+      },
+      {
+        id: 36,
+        category: "Article",
+        sentence: "______ European tourist visited the heritage site today.",
+        meaning: "আজ একজন ইউরোপীয় পর্যটক ঐতিহ্যবাহী স্থানটি পরিদর্শন করেছেন।",
+        hint: "নির্দেশনা: Indefinite Article — 'European'-এর উচ্চারণ 'ইউ'-এর মতো।",
+        options: ["A", "An", "The", "Many"],
+        answer: "A",
+        explanation: "'European' শব্দের শুরুতে 'E' থাকলেও এর উচ্চারণ 'ইউ' (Consonant sound 'Y'), তাই 'An' না বসে 'A' বসবে।"
+      },
+      {
+        id: 37,
+        category: "Article",
+        sentence: "She is ______ M.A. in English Literature.",
+        meaning: "তিনি ইংরেজি সাহিত্যে একজন এম.এ. (স্নাতকোত্তর)।",
+        hint: "নির্দেশনা: Indefinite Article — 'M' বর্ণটি উচ্চারণ করতে শুরুতে কোন ধ্বনি আসে?",
+        options: ["an", "a", "the", "some"],
+        answer: "an",
+        explanation: "সংক্ষিপ্ত রূপ 'M.A.'-এর 'M' উচ্চারণ করতে শুরুতে 'এ' (এম — Vowel sound) আসে, তাই 'an' বসবে।"
+      },
+      {
+        id: 38,
+        category: "Article",
+        sentence: "______ dogs are loyal animals.",
+        meaning: "কুকুর বিশ্বস্ত প্রাণী।",
+        hint: "নির্দেশনা: Zero Determiner — সমগ্র প্রজাতি বোঝাতে Plural Noun-এর আগে আর্টিকেল বসে কি?",
+        options: ["Ø (কোনো Determiner বসবে না)", "The", "A", "An"],
+        answer: "Ø (কোনো Determiner বসবে না)",
+        explanation: "সাধারণভাবে সমগ্র জাতি বা প্রজাতি বোঝাতে Plural Countable Noun (dogs)-এর আগে কোনো Determiner বসে না (Zero Determiner)।"
+      },
+      {
+        id: 39,
+        category: "Article",
+        sentence: "______ dogs you adopted yesterday are very playful.",
+        meaning: "তুমি গতকাল যে কুকুরগুলো দত্তক নিয়েছ, সেগুলো খুব চঞ্চল।",
+        hint: "নির্দেশনা: Definite Article — এখানে সাধারণ কুকুর নয়, গতকাল দত্তক নেওয়া নির্দিষ্ট কুকুরগুলো বোঝাচ্ছে।",
+        options: ["The", "A", "An", "Ø (কিছু বসবে না)"],
+        answer: "The",
+        explanation: "যেহেতু গতকাল দত্তক নেওয়া নির্দিষ্ট কুকুরগুলোর কথা বলা হচ্ছে, তাই Plural Noun-এর আগে 'The' বসবে।"
+      },
+      {
+        id: 40,
+        category: "Quantifier",
+        sentence: "I have ______ doubt about his sincerity.",
+        meaning: "তার আন্তরিকতা নিয়ে আমার কোনো সন্দেহ নেই।",
+        hint: "নির্দেশনা: Negative Determiner — ক্রিয়ায় 'not' না থাকলে সরাসরি Noun-এর আগে নেতিবাচক অর্থ দিতে কী বসে?",
+        options: ["no", "any", "not", "few"],
+        answer: "no",
+        explanation: "বাক্যে 'not' না থাকায় সরাসরি Noun 'doubt'-এর পূর্বে নেতিবাচক Determiner হিসেবে 'no' বসবে।"
+      },
+      {
+        id: 41,
+        category: "Quantifier",
+        sentence: "I do not have ______ doubt about his sincerity.",
+        meaning: "তার আন্তরিকতা নিয়ে আমার কোনো সন্দেহ নেই।",
+        hint: "নির্দেশনা: Quantifier — বাক্যে ইতিমধ্যে 'do not' আছে, এবার Noun-এর আগে কী বসবে?",
+        options: ["any", "no", "some", "many"],
+        answer: "any",
+        explanation: "বাক্যে ইতিমধ্যে 'do not' থাকায় পরবর্তীতে 'no' না বসে 'any' বসবে (Double negative পরিহার করতে)।"
+      },
+      {
+        id: 42,
+        category: "Distributive",
+        sentence: "______ student must submit the assignment by Friday.",
+        meaning: "প্রত্যেক শিক্ষার্থীকে অবশ্যই শুক্রবারের মধ্যে অ্যাসাইনমেন্ট জমা দিতে হবে।",
+        hint: "নির্দেশনা: Distributive Determiner — বাধ্যতামূলক নিয়ম হিসেবে সবাইকে বোঝাতে Singular Noun-এর আগে কী বসে?",
+        options: ["Every", "All", "Both", "Several"],
+        answer: "Every",
+        explanation: "Singular Noun 'student'-এর আগে সমষ্টিগতভাবে সকল শিক্ষার্থীকে নির্দেশ করতে 'Every' বসবে।"
+      },
+      {
+        id: 43,
+        category: "Order",
+        sentence: "She bought two dozen eggs, and ______ of them was cracked.",
+        meaning: "সে দুই ডজন ডিম কিনেছিল, এবং সেগুলোর মধ্যে একটি ফাটা ছিল।",
+        hint: "নির্দেশনা: Cardinal Number — ক্রিয়া 'was' (Singular) দেখে সংখ্যাটি নির্বাচন করুন।",
+        options: ["one", "two", "both", "many"],
+        answer: "one",
+        explanation: "বাক্যের ক্রিয়া 'was' একবচন হওয়ায় এবং 'of them'-এর পূর্বে একক সংখ্যা বোঝাতে 'one' বসবে।"
+      },
+      {
+        id: 44,
+        category: "Article",
+        sentence: "______ time is precious; do not waste it.",
+        meaning: "সময় মূল্যবান; এটি নষ্ট করো না।",
+        hint: "নির্দেশনা: Zero Determiner — সাধারণ অর্থে Uncountable Noun 'time'-এর আগে কিছু বসে কি?",
+        options: ["Ø (কোনো Determiner বসবে না)", "The", "A", "An"],
+        answer: "Ø (কোনো Determiner বসবে না)",
+        explanation: "সাধারণ ও ব্যাপক অর্থে 'time' (Uncountable Noun)-এর আগে কোনো Determiner বসে না।"
+      },
+      {
+        id: 45,
+        category: "Article",
+        sentence: "______ time we spent together was memorable.",
+        meaning: "আমরা একসাথে যে সময়টা কাটিয়েছিলাম, তা স্মরণীয় ছিল।",
+        hint: "নির্দেশনা: Definite Article — একসাথে কাটানো নির্দিষ্ট সময় বোঝাচ্ছে।",
+        options: ["The", "A", "An", "Ø (কিছু বসবে না)"],
+        answer: "The",
+        explanation: "এখানে সাধারণ সময় নয়, বরং একসাথে কাটানো নির্দিষ্ট সময়ের (we spent together) কথা বলা হচ্ছে, তাই 'The' বসবে।"
+      },
+      {
+        id: 46,
+        category: "Quantifier",
+        sentence: "He made ______ mistakes than last time.",
+        meaning: "সে গতবারের চেয়ে কম ভুল করেছে।",
+        hint: "নির্দেশনা: Comparative Quantifier — 'mistakes' Countable Plural Noun, এর আগে 'কম' বোঝাতে কী বসে?",
+        options: ["fewer", "less", "little", "much"],
+        answer: "fewer",
+        explanation: "'mistakes' হলো Countable Plural Noun, তাই এর আগে তুলনামূলক কম বোঝাতে 'fewer' বসবে ('less' বসে Uncountable-এর আগে)।"
+      },
+      {
+        id: 47,
+        category: "Quantifier",
+        sentence: "She drinks ______ milk every morning.",
+        meaning: "সে প্রতিদিন সকালে কিছুটা / সামান্য দুধ পান করে।",
+        hint: "নির্দেশনা: Quantifier (Uncountable) — 'milk' গণনা করা যায় না, এর আগে কী বসবে?",
+        options: ["some", "many", "few", "several"],
+        answer: "some",
+        explanation: "'milk' হলো Uncountable Noun এবং বাক্যটি Affirmative, তাই এখানে 'some' (বা 'a little') বসবে।"
+      },
+      {
+        id: 48,
+        category: "Distributive",
+        sentence: "______ house on this lane has a garden.",
+        meaning: "এই গলির প্রতিটি বাড়িতে একটি করে বাগান আছে।",
+        hint: "নির্দেশনা: Distributive Determiner — গলির প্রতিটি বাড়ি বোঝাতে Singular Noun-এর আগে কী বসে?",
+        options: ["Every", "All", "Many", "Few"],
+        answer: "Every",
+        explanation: "Singular Countable Noun 'house'-এর আগে প্রতিটি বাড়ি বোঝাতে 'Every' (বা 'Each') বসবে।"
+      },
+      {
+        id: 49,
+        category: "Distributive",
+        sentence: "______ way you solve this puzzle, the result is the same.",
+        meaning: "তুমি যে উপায়েই এই ধাঁধাটি সমাধান করো না কেন, ফলাফল একই হবে।",
+        hint: "নির্দেশনা: Relative/Interrogative Determiner — 'যে কোনো উপায়েই' অর্থে কী বসে?",
+        options: ["Whichever", "Whose", "Who", "Whom"],
+        answer: "Whichever",
+        explanation: "একাধিক বিকল্প পদ্ধতির মধ্যে 'যে কোনো উপায়েই' অর্থ প্রকাশ করতে Noun 'way'-এর পূর্বে 'Whichever' বসে।"
+      },
+      {
+        id: 50,
+        category: "Order",
+        sentence: "______ that you said is true.",
+        meaning: "তুমি যা বলেছ তার সবই সত্য।",
+        hint: "নির্দেশনা: Pre-determiner — সামগ্রিক বিষয় বোঝাতে 'that you said'-এর আগে কী বসে?",
+        options: ["All", "Every", "Each", "Many"],
+        answer: "All",
+        explanation: "সমগ্র বক্তব্য বা বিষয়কে একত্রে বোঝাতে 'All' (All that you said) ব্যবহৃত হয়।"
+      }
+    ];
+
+    // --------------------------------------------------------------------------
+    // 2. RENDER EXERCISES & INTERACTIVE LOGIC
+    // --------------------------------------------------------------------------
+    let currentFilter = 'all';
+    const revealedSet = new Set();
+
+    function renderExercises() {
+      const container = document.getElementById('exercises-container');
+      container.innerHTML = '';
+
+      const filtered = currentFilter === 'all' 
+        ? exercisesData 
+        : exercisesData.filter(item => item.category === currentFilter);
+
+      filtered.forEach(q => {
+        const isRevealed = revealedSet.has(q.id);
+        const card = document.createElement('div');
+        card.className = 'theme-card rgb-border-card rounded-3xl p-5 flex flex-col justify-between transition-all duration-300';
+        card.id = `q-card-${q.id}`;
+
+        // Category label in Bengali
+        const catLabels = {
+          'Article': 'Article (আর্টিকেল)',
+          'Quantifier': 'Quantifier (পরিমাণ/সংখ্যা)',
+          'Distributive': 'Distributive / Interrogative',
+          'Order': 'Order / Demonstrative'
+        };
+
+        // Build MCQ option pills
+        const optionsHtml = q.options.map(opt => {
+          const isCorrect = opt === q.answer;
+          let btnStyle = `background: var(--bg-secondary); border-color: var(--border-color); color: var(--text-primary);`;
+          if (isRevealed && isCorrect) {
+            btnStyle = `background: linear-gradient(135deg, #059669, #10b981); border-color: #34d399; color: #ffffff;`;
+          }
+          return `
+            <button 
+              onclick="selectOption(${q.id}, '${opt.replace(/'/g, "\\'")}')" 
+              id="opt-${q.id}-${opt.replace(/\s+/g, '_')}"
+              class="opt-btn-${q.id} px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer en-text"
+              style="${btnStyle}">
+              ${opt}
+            </button>
+          `;
+        }).join('');
+
+        // Sentence with filled blank if revealed
+        const displaySentence = isRevealed 
+          ? q.sentence.replace('______', `<span class="px-2 py-0.5 rounded-lg font-bold text-white shadow" style="background: linear-gradient(135deg, #0284c7, #9333ea);">${q.answer}</span>`)
+          : q.sentence.replace('______', `<span class="inline-block w-16 border-b-2 border-dashed mx-1" style="border-color: var(--accent-primary);"></span>`);
+
+        card.innerHTML = `
+          <div>
+            <!-- Top Row: Question Number & Determiner Type Clue -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-xl text-xs font-bold text-white en-text" style="background: linear-gradient(135deg, #0ea5e9, #6366f1);">
+                Q-${q.id}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background: var(--badge-bg); color: var(--badge-text);">
+                ধরন: ${catLabels[q.category] || q.category}
+              </span>
+            </div>
+
+            <!-- English Sentence -->
+            <p class="en-text text-base sm:text-lg font-semibold mb-2 leading-relaxed" id="sentence-${q.id}">
+              ${displaySentence}
+            </p>
+
+            <!-- Bengali Meaning -->
+            <p class="text-sm mb-2.5" style="color: var(--text-secondary);">
+              <span class="font-bold" style="color: var(--accent-primary);">বাংলা অর্থ:</span> ${q.meaning}
+            </p>
+
+            <!-- Hint / Instruction Badge -->
+            <div class="p-2.5 rounded-xl text-xs mb-4 border" style="background: var(--bg-secondary); border-color: var(--border-color); color: var(--text-muted);">
+              💡 ${q.hint}
+            </div>
+
+            <!-- Interactive Options -->
+            <div class="flex flex-wrap gap-2 mb-4">
+              ${optionsHtml}
+            </div>
+          </div>
+
+          <!-- Action Button & Collapsible Answer + Explanation Drawer -->
+          <div>
+            <button 
+              onclick="toggleAnswer(${q.id})" 
+              class="btn-3d w-full py-2.5 px-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer border"
+              style="background: var(--badge-bg); color: var(--badge-text); border-color: var(--border-color);">
+              <span>${isRevealed ? '🔼 উত্তর ও ব্যাখ্যা লুকান' : '🔽 উত্তর ও ব্যাখ্যা দেখুন (Click)'}</span>
+            </button>
+
+            <div id="ans-box-${q.id}" class="answer-drawer mt-3 p-3.5 rounded-2xl border text-sm transition-all ${isRevealed ? 'block' : 'hidden'}" style="background: var(--bg-secondary); border-color: var(--accent-secondary);">
+              <div class="font-bold mb-1" style="color: var(--accent-secondary);">
+                ✅ সঠিক উত্তর: <span class="en-text underline">${q.answer}</span>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-primary);">
+                <strong>ব্যাখ্যা:</strong> ${q.explanation}
+              </p>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    // Handle clicking an MCQ option directly
+    function selectOption(id, chosenOpt) {
+      const q = exercisesData.find(item => item.id === id);
+      if (!q) return;
+
+      revealedSet.add(id);
+      renderExercises();
+
+      // Highlight wrong selection in red if user clicked wrong option
+      if (chosenOpt !== q.answer) {
+        const wrongBtn = document.getElementById(`opt-${id}-${chosenOpt.replace(/\s+/g, '_')}`);
+        if (wrongBtn) {
+          wrongBtn.style.background = '#e11d48';
+          wrongBtn.style.borderColor = '#fb7185';
+          wrongBtn.style.color = '#ffffff';
+          wrongBtn.innerHTML = `${chosenOpt} ✕`;
+        }
+      }
+    }
+
+    // Toggle individual answer box
+    function toggleAnswer(id) {
+      if (revealedSet.has(id)) {
+        revealedSet.delete(id);
+      } else {
+        revealedSet.add(id);
+      }
+      renderExercises();
+    }
+
+    // Show or Hide All Answers
+    function toggleAllAnswers(show) {
+      if (show) {
+        exercisesData.forEach(q => revealedSet.add(q.id));
+      } else {
+        revealedSet.clear();
+      }
+      renderExercises();
+    }
+
+    // Filter exercises by category
+    function filterExercises(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.style.background = 'linear-gradient(135deg, #0284c7, #7c3aed)';
+          btn.style.color = '#ffffff';
+          btn.style.borderColor = 'transparent';
+        } else {
+          btn.style.background = 'var(--bg-secondary)';
+          btn.style.color = 'var(--text-primary)';
+          btn.style.borderColor = 'var(--border-color)';
+        }
+      });
+      renderExercises();
+    }
+
+    // Update progress counter
+    function updateProgress() {
+      const count = revealedSet.size;
+      document.getElementById('revealed-count').textContent = count;
+      const pct = Math.round((count / exercisesData.length) * 100);
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    // --------------------------------------------------------------------------
+    // 3. THEME ENGINE & FONT SIZE CONTROLS
+    // --------------------------------------------------------------------------
+    function setTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      localStorage.setItem('determiner_theme', themeName);
+
+      document.querySelectorAll('.theme-pill').forEach(pill => {
+        if (pill.dataset.themeBtn === themeName) {
+          pill.style.background = 'var(--accent-primary)';
+          pill.style.color = themeName === 'light' || themeName === 'emerald' ? '#0f172a' : '#0f172a';
+        } else {
+          pill.style.background = 'transparent';
+          pill.style.color = 'var(--text-primary)';
+        }
+      });
+    }
+
+    let currentFontSize = 16;
+    function changeFontSize(delta) {
+      currentFontSize = Math.min(20, Math.max(14, currentFontSize + delta));
+      document.documentElement.style.setProperty('--base-size', `${currentFontSize}px`);
+    }
+
+    // --------------------------------------------------------------------------
+    // 4. 3-LINE SLIDE-OUT DRAWER & SMART AUTO-HIDE HEADER
+    // --------------------------------------------------------------------------
+    const drawer = document.getElementById('side-drawer');
+    const overlay = document.getElementById('drawer-overlay');
+    const openDrawerBtn = document.getElementById('open-drawer-btn');
+    const closeDrawerBtn = document.getElementById('close-drawer-btn');
+
+    function openDrawer() {
+      overlay.classList.remove('hidden');
+      setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+      drawer.classList.remove('-translate-x-full');
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('-translate-x-full');
+      overlay.classList.add('opacity-0');
+      setTimeout(() => overlay.classList.add('hidden'), 300);
+    }
+
+    openDrawerBtn.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    overlay.addEventListener('click', closeDrawer);
+
+    // --------------------------------------------------------------------------
+    // 5. SUBTLE 3D FLOATING GRAMMAR TOKENS BACKGROUND CANVAS
+    // --------------------------------------------------------------------------
+    function initBackgroundCanvas() {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      const tokens = ['a', 'an', 'the', 'this', 'that', 'my', 'some', 'any', 'few', 'little', 'each', 'every', 'all', 'both'];
+      const particles = Array.from({ length: 24 }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        z: Math.random() * 0.8 + 0.3,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        text: tokens[i % tokens.length],
+        hue: (i * 25) % 360
+      }));
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        const theme = document.documentElement.getAttribute('data-theme');
+
+        particles.forEach(p => {
+          p.x += p.vx * p.z;
+          p.y += p.vy * p.z;
+          p.hue = (p.hue + 0.3) % 360;
+
+          if (p.x < -50) p.x = width + 50;
+          if (p.x > width + 50) p.x = -50;
+          if (p.y < -50) p.y = height + 50;
+          if (p.y > height + 50) p.y = -50;
+
+          ctx.font = `600 ${Math.round(14 + p.z * 14)}px Poppins, serif`;
+          if (theme === 'rgb') {
+            ctx.fillStyle = `hsla(${p.hue}, 90%, 60%, ${0.08 + p.z * 0.08})`;
+          } else if (theme === 'light') {
+            ctx.fillStyle = `rgba(37, 99, 235, ${0.05 + p.z * 0.04})`;
+          } else if (theme === 'emerald') {
+            ctx.fillStyle = `rgba(251, 191, 36, ${0.06 + p.z * 0.05})`;
+          } else {
+            ctx.fillStyle = `rgba(96, 165, 250, ${0.06 + p.z * 0.05})`;
+          }
+          ctx.fillText(p.text, p.x, p.y);
+        });
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // --------------------------------------------------------------------------
+    // 6. INITIALIZATION ON WINDOW LOAD
+    // --------------------------------------------------------------------------
+    window.onload = function() {
+      const savedTheme = localStorage.getItem('determiner_theme') || 'rgb';
+      setTheme(savedTheme);
+      renderExercises();
+      initBackgroundCanvas();
+    };
+  </script>
+</body>
+</html>
