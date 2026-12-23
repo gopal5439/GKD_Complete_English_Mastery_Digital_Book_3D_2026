@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="rgb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Coaching & Office OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --font-bn: 'Tiro Bangla', serif;
+      --font-ui: 'Tiro Bangla', serif;
+      --font-num: 'Times New Roman', serif;
+
+      --bg: #eef2ff;
+      --bg-grad: radial-gradient(circle at 12% 15%, rgba(59,130,246,0.18), transparent 40%),
+                 radial-gradient(circle at 88% 20%, rgba(139,92,246,0.16), transparent 42%),
+                 radial-gradient(circle at 50% 95%, rgba(16,185,129,0.14), transparent 45%),
+                 #f1f5f9;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --primary: #2563eb;
+      --primary-2: #4f46e5;
+      --success: #059669;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --shadow-3d: 0 6px 0 rgba(15, 23, 42, 0.1), 0 12px 24px rgba(15, 23, 42, 0.08);
+      --shadow-btn: 0 4px 0 #1d4ed8, 0 8px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    html[data-theme="white"] {
+      --bg-grad: #f8fafc;
+      --surface: #ffffff;
+      --surface-solid: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f172a;
+      --primary-2: #1e293b;
+      --shadow-3d: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-btn: 0 3px 0 #020617;
+    }
+
+    html[data-theme="dark"] {
+      --bg-grad: radial-gradient(circle at 15% 15%, rgba(37,99,235,0.22), transparent 38%),
+                 radial-gradient(circle at 85% 80%, rgba(16,185,129,0.14), transparent 40%),
+                 #090d16;
+      --surface: rgba(17, 24, 39, 0.88);
+      --surface-solid: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --primary: #3b82f6;
+      --primary-2: #6366f1;
+      --shadow-3d: 0 6px 0 rgba(0, 0, 0, 0.45), 0 14px 28px rgba(0, 0, 0, 0.35);
+      --shadow-btn: 0 4px 0 #1e40af, 0 10px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-grad);
+      color: var(--text);
+      font-family: var(--font-bn);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+    input, select, textarea, button { font-family: var(--font-bn); }
+    .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+    .title-bn { font-family: var(--font-bn); }
+
+    /* Auto-hiding Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 900;
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 18px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.28s ease;
+    }
+    .topbar.hidden { transform: translateY(-100%); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+    .brand-logo-wrap {
+      width: 42px; height: 42px; border-radius: 12px; overflow: hidden;
+      display: grid; place-items: center; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; font-weight: 700; border: 1px solid var(--border);
+    }
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .search-box { flex: 1; max-width: 420px; position: relative; }
+    .search-box input {
+      width: 100%; padding: 9px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-solid); color: var(--text);
+      outline: none; font-size: 0.95rem;
+    }
+    .search-results {
+      position: absolute; top: 112%; left: 0; right: 0; display: none;
+      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: var(--shadow-3d); max-height: 320px; overflow-y: auto; z-index: 999;
+    }
+    .search-results.open { display: block; }
+    .search-item {
+      padding: 10px 14px; border-bottom: 1px solid var(--border); cursor: pointer;
+      font-size: 0.92rem; display: flex; align-items: center; gap: 10px;
+    }
+    .search-item:hover { background: rgba(37,99,235,0.08); }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 999px; font-size: 0.85rem; border: 1px solid var(--border);
+      background: var(--surface-solid); cursor: pointer;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+    .dot.ok { background: var(--success); }
+    .dot.err { background: var(--danger); }
+
+    /* 3D Buttons */
+    .btn-3d {
+      border: none; border-radius: 10px; padding: 8px 15px; cursor: pointer;
+      font-weight: 600; font-size: 0.92rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff;
+      box-shadow: var(--shadow-btn); transition: transform 0.12s ease, box-shadow 0.12s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-3d:hover { transform: translateY(-2px); }
+    .btn-3d:active { transform: translateY(2px); box-shadow: 0 1px 0 #1d4ed8; }
+    .btn-ghost {
+      border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; cursor: pointer;
+      background: var(--surface-solid); color: var(--text); font-weight: 600; font-size: 0.9rem;
+      transition: transform 0.12s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost:active { transform: scale(0.97); }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, #991b1b); box-shadow: 0 3px 0 #7f1d1d;
+      color: #fff; border: none; cursor: pointer; border-radius: 8px;
+    }
+    .btn-ok {
+      background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 3px 0 #064e3b;
+      color: #fff; border: none; cursor: pointer; border-radius: 8px;
+    }
+
+    /* Drawer Menu */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.55); display: none; z-index: 1200; }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; left: -310px; width: 300px; height: 100vh; z-index: 1300;
+      background: var(--surface-solid); border-right: 1px solid var(--border);
+      padding: 20px 14px; display: flex; flex-direction: column; gap: 6px;
+      transition: left 0.25s ease; overflow-y: auto;
+    }
+    .drawer.open { left: 0; }
+    .nav-btn {
+      width: 100%; text-align: left; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid transparent; background: transparent; color: var(--text);
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-btn:hover { background: rgba(37,99,235,0.1); }
+    .nav-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
+
+    /* Main Workspace */
+    .main { max-width: 1380px; margin: 22px auto; padding: 0 18px 60px; }
+    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    .view-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .view-head h2 { margin: 0; font-size: 1.6rem; }
+
+    .card {
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+      box-shadow: var(--shadow-3d); margin-bottom: 18px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .kpi-label { font-size: 0.95rem; color: var(--muted); }
+    .kpi-value { font-size: 2rem; font-weight: 700; margin-top: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-solid); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: rgba(37,99,235,0.07); font-weight: 700; white-space: nowrap; }
+
+    /* Avatars & Photo Upload */
+    .avatar {
+      width: 48px; height: 48px; border-radius: 14px; object-fit: cover; flex-shrink: 0;
+      border: 2px solid var(--border); background: rgba(37,99,235,0.12);
+      display: grid; place-items: center; font-weight: 700; color: var(--primary); overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-sm { width: 34px; height: 34px; border-radius: 10px; font-size: 0.85rem; }
+    .photo-upload-box {
+      display: flex; align-items: center; gap: 14px; padding: 12px;
+      border: 1.5px dashed var(--border); border-radius: 14px; background: var(--bg);
+    }
+    .photo-preview {
+      width: 68px; height: 68px; border-radius: 14px; object-fit: cover;
+      border: 1px solid var(--border); background: var(--surface-solid);
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
+    }
+    .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; display: inline-block; }
+    .badge-due { background: rgba(220,38,38,0.14); color: #ef4444; }
+    .badge-paid { background: rgba(5,150,105,0.15); color: #10b981; }
+    .badge-warn { background: rgba(217,119,6,0.16); color: #f59e0b; }
+
+    /* Slide-over Panel */
+    .panel-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.48); display: none; z-index: 1400; }
+    .panel-backdrop.open { display: block; }
+    .panel {
+      position: fixed; top: 0; right: -540px; width: min(520px, 100vw); height: 100vh; z-index: 1500;
+      background: var(--surface-solid); border-left: 1px solid var(--border);
+      padding: 22px; overflow-y: auto; transition: right 0.26s ease;
+    }
+    .panel.open { right: 0; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    /* Routine & Notes Cards */
+    .routine-card {
+      border-left: 5px solid var(--primary); padding: 14px; border-radius: 14px;
+      background: var(--surface-solid); border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .note-card {
+      padding: 15px; border-radius: 14px; background: var(--surface-solid);
+      border: 1px solid var(--border); position: relative;
+    }
+    .note-card.urgent { border-top: 4px solid var(--danger); }
+    .todo-item {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface-solid); margin-bottom: 8px;
+    }
+    .todo-item.done span { text-decoration: line-through; opacity: 0.6; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 2200;
+      background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.28); font-size: 0.95rem;
+      transform: translateY(120%); opacity: 0; transition: all 0.25s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Laser Cursor Trail */
+    #laserCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 2000; display: none; }
+    #laserCanvas.active { display: block; }
+
+    /* Receipt Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.65); display: none;
+      place-items: center; z-index: 1800; padding: 16px; overflow-y: auto;
+    }
+    .modal-backdrop.open { display: grid; }
+    .receipt-box {
+      width: min(700px, 100%); background: #fff; color: #0f172a;
+      border-radius: 16px; padding: 24px; font-family: var(--font-bn);
+    }
+    .receipt-copy { border: 1.5px dashed #334155; padding: 16px; border-radius: 12px; margin-bottom: 14px; }
+
+    /* Print Rules */
+    @media print {
+      .topbar, .drawer, .drawer-backdrop, .panel, .panel-backdrop, .no-print, #laserCanvas, .toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .main { max-width: 100%; margin: 0; padding: 0; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+      body.printing-receipt .main { display: none !important; }
+      body.printing-receipt .modal-backdrop { display: block !important; position: static; background: none; padding: 0; }
+      body.printing-receipt .receipt-box { width: 100%; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="laserCanvas"></canvas>
+<div class="toast" id="toast"></div>
+
+<!-- Top Auto-Hiding Command Bar -->
+<header class="topbar" id="topbar">
+  <button class="btn-ghost" onclick="toggleDrawer(true)" title="মেনু">☰</button>
+  <div class="brand">
+    <div class="brand-logo-wrap" id="headerLogoWrap">N</div>
+    <div>
+      <div class="title-bn" id="orgNameDisplay">নেক্সাস কোচিং ও অফিস</div>
+      <div style="font-size:0.78rem; color:var(--muted);" id="orgSubDisplay">Smart Sheet OS</div>
+    </div>
+  </div>
+
+  <div class="search-box no-print">
+    <input id="globalSearch" placeholder="🔍 শিক্ষার্থী, আইডি, ফোন বা রসিদ খুঁজুন..." oninput="handleSearch(this.value)" onfocus="handleSearch(this.value)" />
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <div class="top-actions no-print">
+    <div class="sync-pill" onclick="syncData(true)" title="ক্লিক করে সিঙ্ক করুন"><span class="dot" id="syncDot"></span><span id="syncText">অপেক্ষমান</span></div>
+    <select class="btn-ghost" id="themeSelect" onchange="setTheme(this.value)" title="থিম">
+      <option value="rgb">🌈 RGB Glass</option>
+      <option value="white">☀️ Clean White</option>
+      <option value="dark">🌙 Dark Pro</option>
+    </select>
+    <button class="btn-ghost" id="laserBtn" onclick="toggleLaser()" title="লেজার কার্সর">✨ লেজার</button>
+    <button class="btn-3d btn-sm" onclick="window.print()">🖨️ প্রিন্ট</button>
+  </div>
+</header>
+
+<!-- Drawer Menu -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+<aside class="drawer" id="drawer">
+  <div style="padding:6px 10px 14px; border-bottom:1px solid var(--border); margin-bottom:8px; display:flex; align-items:center; gap:10px;">
+    <div class="brand-logo-wrap" style="width:36px; height:36px;" id="drawerLogoWrap">N</div>
+    <div>
+      <strong class="title-bn" style="font-size:1.1rem; display:block;" id="drawerOrgName">নেক্সাস অফিস</strong>
+      <small style="color:var(--muted);">ম্যানেজমেন্ট মেনু</small>
+    </div>
+  </div>
+  <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">📊 কমান্ড ড্যাশবোর্ড</button>
+  <button class="nav-btn" data-view="fees" onclick="switchView('fees')">💰 বেতন ও বকেয়া</button>
+  <button class="nav-btn" data-view="people" onclick="switchView('people')">👨‍🎓 শিক্ষার্থী ও স্টাফ</button>
+  <button class="nav-btn" data-view="expenses" onclick="switchView('expenses')">🧾 আয়-ব্যয় ও ক্যাশবুক</button>
+  <button class="nav-btn" data-view="routine" onclick="switchView('routine')">📅 স্মার্ট রুটিন</button>
+  <button class="nav-btn" data-view="notes" onclick="switchView('notes')">📝 নোট ও টু-ডু বোর্ড</button>
+  <button class="nav-btn" data-view="settings" onclick="switchView('settings')">⚙️ সেটিংস ও কাস্টোমাইজেশন</button>
+  <div style="margin-top:auto; padding-top:12px;">
+    <button class="btn-3d" style="width:100%;" onclick="syncData(true)">🔄 Google Sheet সিঙ্ক</button>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main">
+  <!-- 1. DASHBOARD -->
+  <section class="view active" id="view-dashboard">
+    <div class="view-head">
+      <div>
+        <h2 class="title-bn">কমান্ড ড্যাশবোর্ড</h2>
+        <div style="color:var(--muted); font-size:0.95rem;">লাইভ আর্থিক সারসংক্ষেপ, বকেয়া সতর্কতা ও আজকের শিডিউল</div>
+      </div>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <select class="btn-ghost" id="monthFilter" onchange="renderDashboard()">
+          <option value="ALL">সকল মাস</option>
+        </select>
+        <button class="btn-ghost" onclick="openPanel('person')">+ নতুন সদস্য</button>
+        <button class="btn-3d" onclick="openFeePanel()">+ নতুন ফি নিন</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="card"><div class="kpi-label">মোট আদায় (Collection)</div><div class="kpi-value num" style="color:var(--success)" id="kpiPaid">৳ 0</div></div>
+      <div class="card"><div class="kpi-label">মোট বকেয়া (Due)</div><div class="kpi-value num" style="color:var(--danger)" id="kpiDue">৳ 0</div></div>
+      <div class="card"><div class="kpi-label">মোট খরচ (Expense)</div><div class="kpi-value num" style="color:var(--warn)" id="kpiExp">৳ 0</div></div>
+      <div class="card"><div class="kpi-label">নিট ক্যাশ ব্যালেন্স</div><div class="kpi-value num" style="color:var(--primary)" id="kpiNet">৳ 0</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card"><h3>আয় বনাম বকেয়া ও খরচ</h3><canvas id="barChart"></canvas></div>
+      <div class="card"><h3>খাতওয়ারি খরচ বণ্টন</h3><canvas id="doughnutChart"></canvas></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>⚠️ বকেয়া সতর্কতা তালিকা</h3>
+        <div class="table-wrap"><table id="dashDueTable"></table></div>
+      </div>
+      <div class="card">
+        <h3>📅 আজকের রুটিন ও জরুরি নোট</h3>
+        <div id="dashRoutineList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FEES & DUE -->
+  <section class="view" id="view-fees">
+    <div class="view-head">
+      <h2 class="title-bn">বেতন ও বকেয়া ম্যানেজার</h2>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input class="btn-ghost" style="cursor:text;" id="feeSearchInput" placeholder="নাম বা রসিদ ফিল্টার..." oninput="renderFees()" />
+        <button class="btn-ghost" onclick="setFeeFilter('ALL')">সব</button>
+        <button class="btn-ghost" onclick="setFeeFilter('DUE')">বকেয়া আছে</button>
+        <button class="btn-ghost" onclick="setFeeFilter('PAID')">পরিশোধিত</button>
+        <button class="btn-3d" onclick="openFeePanel()">+ ফি কালেকশন</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="table-wrap"><table id="feeTable"></table></div>
+    </div>
+  </section>
+
+  <!-- 3. STUDENTS & STAFF -->
+  <section class="view" id="view-people">
+    <div class="view-head">
+      <h2 class="title-bn">শিক্ষার্থী ও স্টাফ ডিরেক্টরি</h2>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input class="btn-ghost" style="cursor:text;" id="peopleSearchInput" placeholder="নাম, আইডি বা ব্যাচ খুঁজুন..." oninput="renderPeople()" />
+        <button class="btn-ghost" onclick="togglePeopleMode()">কার্ড / টেবিল</button>
+        <button class="btn-3d" onclick="openPanel('person')">+ নতুন যুক্ত করুন</button>
+      </div>
+    </div>
+    <div id="peopleCards" class="grid-3"></div>
+    <div class="card" id="peopleTableCard" style="display:none;">
+      <div class="table-wrap"><table id="peopleTable"></table></div>
+    </div>
+  </section>
+
+  <!-- 4. EXPENSES -->
+  <section class="view" id="view-expenses">
+    <div class="view-head">
+      <h2 class="title-bn">আয়-ব্যয় ও ক্যাশবুক</h2>
+      <button class="btn-3d no-print" onclick="openPanel('expense')">+ খরচ যোগ করুন</button>
+    </div>
+    <div class="card"><div class="table-wrap"><table id="expenseTable"></table></div></div>
+  </section>
+
+  <!-- 5. ROUTINE -->
+  <section class="view" id="view-routine">
+    <div class="view-head">
+      <h2 class="title-bn">স্মার্ট সাপ্তাহিক রুটিন</h2>
+      <button class="btn-3d no-print" onclick="openPanel('routine')">+ রুটিন যোগ করুন</button>
+    </div>
+    <div class="no-print" id="dayTabs" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;"></div>
+    <div class="grid-3" id="routineGrid"></div>
+  </section>
+
+  <!-- 6. NOTES & TODO -->
+  <section class="view" id="view-notes">
+    <div class="view-head">
+      <h2 class="title-bn">নোটবুক ও টু-ডু বোর্ড</h2>
+      <div class="no-print" style="display:flex; gap:8px;">
+        <button class="btn-3d" onclick="openPanel('note')">+ নতুন নোট</button>
+        <button class="btn-ghost" onclick="openPanel('todo')">+ নতুন টাস্ক</button>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>📌 সংরক্ষিত নোট</h3>
+        <div class="grid-2" id="notesGrid"></div>
+      </div>
+      <div class="card">
+        <h3>✅ কাজের লিস্ট (To-Do)</h3>
+        <div id="todoList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SETTINGS & CUSTOMIZATION -->
+  <section class="view" id="view-settings">
+    <div class="view-head"><h2 class="title-bn">সেটিংস ও সহজ কাস্টোমাইজেশন</h2></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>🏢 প্রতিষ্ঠানের ব্র্যান্ডিং ও লোগো</h3>
+        <div class="field">
+          <label>প্রতিষ্ঠানের লোগো আপলোড করুন (হেডার ও রসিদে দেখাবে)</label>
+          <div class="photo-upload-box">
+            <div class="photo-preview" id="logoPreviewBox">N</div>
+            <div style="flex:1;">
+              <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoUpload(this)" />
+              <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">PNG, JPG বা WebP (অটো অপ্টিমাইজড)</div>
+              <button type="button" class="btn-ghost btn-sm" style="margin-top:6px;" onclick="removeOrgLogo()">লোগো মুছুন</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>প্রতিষ্ঠানের নাম</label>
+          <input id="cfgOrgName" />
+        </div>
+        <div class="field">
+          <label>ঠিকানা, স্লোগান ও হেল্পলাইন (রসিদে বসবে)</label>
+          <input id="cfgOrgSub" />
+        </div>
+        <div class="field">
+          <label>মুদ্রার চিহ্ন (Currency Symbol)</label>
+          <input id="cfgCurrency" value="৳" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🔗 Google Apps Script ও ডেটা ব্যাকআপ</h3>
+        <div class="field">
+          <label>Google Apps Script Web App URL</label>
+          <input id="cfgScriptUrl" />
+        </div>
+        <div class="field">
+          <label>রসিদে স্বাক্ষর লেবেল</label>
+          <input id="cfgSignLabel" value="কর্তৃপক্ষের স্বাক্ষর" />
+        </div>
+        <button class="btn-3d" style="width:100%; margin-bottom:14px;" onclick="saveSettings()">✅ সব পরিবর্তন সংরক্ষণ ও সিঙ্ক করুন</button>
+
+        <div style="border-top:1px solid var(--border); padding-top:14px;">
+          <label style="font-weight:700; display:block; margin-bottom:8px;">📦 লোকাল ব্যাকআপ ও রিস্টোর</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-ghost" onclick="exportBackup()">⬇️ ব্যাকআপ ডাউনলোড (JSON)</button>
+            <label class="btn-ghost" style="cursor:pointer;">
+              ⬆️ ব্যাকআপ রিস্টোর
+              <input type="file" accept=".json" style="display:none;" onchange="importBackup(this)" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Slide-over Form / Ledger Panel -->
+<div class="panel-backdrop" id="panelBackdrop" onclick="closePanel()"></div>
+<aside class="panel" id="panel">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+    <h3 id="panelTitle" style="margin:0;">এন্ট্রি</h3>
+    <button class="btn-ghost" onclick="closePanel()">✕</button>
+  </div>
+  <div id="panelBody"></div>
+</aside>
+
+<!-- Money Receipt Modal -->
+<div class="modal-backdrop" id="receiptModal" onclick="if(event.target===this) closeReceipt()">
+  <div class="receipt-box">
+    <div id="receiptContent"></div>
+    <div class="no-print" style="display:flex; gap:10px; justify-content:flex-end;">
+      <button class="btn-ghost" onclick="closeReceipt()">বন্ধ করুন</button>
+      <button class="btn-3d" onclick="printReceipt()">🖨️ রসিদ প্রিন্ট</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* =========================================================================
+     সহজ কাস্টোমাইজেশন কনফিগারেশন (এখান থেকে বা Settings মেনু থেকে সব বদলান)
+     ========================================================================= */
+  const APP_CONFIG = {
+    scriptUrl: 'https://script.google.com/macros/s/AKfycbwfMM2BfMKkzmrVatYBQrvRCJmQWm7aexZKLDOHTBPr00TfaM7G4v9ZIs8zJCwHj5HI/exec',
+    orgName: 'নেক্সাস কোচিং ও অফিস',
+    orgSub: 'রাজাহাট, কুড়িগ্রাম | হেল্পলাইন: 01XXXXXXXXX',
+    orgLogo: '', // ডিফল্ট লোগো না থাকলে নামের প্রথম অক্ষর দেখাবে
+    currency: '৳',
+    signLabel: 'কর্তৃপক্ষের স্বাক্ষর',
+    defaultTheme: 'rgb',
+    days: ['শনিবার', 'রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার'],
+    expenseCategories: ['অফিস ভাড়া', 'স্টাফ স্যালারি', 'বিদ্যুৎ ও ইন্টারনেট', 'প্রিন্টিং ও স্টেশনারি', 'আপ্যায়ন', 'অন্যান্য'],
+    paymentMethods: ['Cash', 'bKash', 'Nagad', 'Rocket', 'Bank']
+  };
+
+  let state = {
+    scriptUrl: localStorage.getItem('nexus_script_url') || APP_CONFIG.scriptUrl,
+    orgName: localStorage.getItem('nexus_org_name') || APP_CONFIG.orgName,
+    orgSub: localStorage.getItem('nexus_org_sub') || APP_CONFIG.orgSub,
+    orgLogo: localStorage.getItem('nexus_org_logo') || APP_CONFIG.orgLogo,
+    currency: localStorage.getItem('nexus_currency') || APP_CONFIG.currency,
+    signLabel: localStorage.getItem('nexus_sign_label') || APP_CONFIG.signLabel,
+    theme: localStorage.getItem('nexus_theme') || APP_CONFIG.defaultTheme,
+    feeFilter: 'ALL',
+    routineDay: APP_CONFIG.days[0],
+    peopleCardsMode: true,
+    tempPhotoBase64: '',
+    DB: JSON.parse(localStorage.getItem('nexus_db_cache') || 'null') || {
+      Students: [], Fee_Collection: [], Expenses: [], Routine: [], Notes: [], Todo_List: []
+    }
+  };
+
+  let barChart, doughnutChart;
+
+  function init() {
+    setTheme(state.theme, false);
+    applyOrgBranding();
+    buildDayTabs();
+    setupAutoHideHeader();
+    setupLaserTrail();
+    renderAll();
+    syncData(false);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function getLogoHtml(size = 42) {
+    if (state.orgLogo) {
+      return `<img src="${state.orgLogo}" alt="Logo" />`;
+    }
+    return `<span>${(state.orgName || 'N').trim().charAt(0)}</span>`;
+  }
+
+  function applyOrgBranding() {
+    document.title = state.orgName;
+    document.getElementById('orgNameDisplay').textContent = state.orgName;
+    document.getElementById('orgSubDisplay').textContent = state.orgSub;
+    document.getElementById('drawerOrgName').textContent = state.orgName;
+
+    const logoHtml = getLogoHtml();
+    document.getElementById('headerLogoWrap').innerHTML = logoHtml;
+    document.getElementById('drawerLogoWrap').innerHTML = logoHtml;
+    document.getElementById('logoPreviewBox').innerHTML = logoHtml;
+
+    document.getElementById('cfgOrgName').value = state.orgName;
+    document.getElementById('cfgOrgSub').value = state.orgSub;
+    document.getElementById('cfgScriptUrl').value = state.scriptUrl;
+    document.getElementById('cfgCurrency').value = state.currency;
+    document.getElementById('cfgSignLabel').value = state.signLabel;
+  }
+
+  // Image Compressor (Logo & Member Photos)
+  function compressImageFile(file, maxSize = 240, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width, h = img.height;
+          if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+          else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleLogoUpload(input) {
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageFile(file, 220, 0.85);
+      state.orgLogo = dataUrl;
+      localStorage.setItem('nexus_org_logo', dataUrl);
+      applyOrgBranding();
+      showToast('প্রতিষ্ঠানের লোগো আপডেট হয়েছে।');
+    } catch (e) {
+      alert('লোগো প্রসেস করা যায়নি। অন্য ছবি চেষ্টা করুন।');
+    }
+  }
+
+  function removeOrgLogo() {
+    state.orgLogo = '';
+    localStorage.removeItem('nexus_org_logo');
+    applyOrgBranding();
+    showToast('লোগো মুছে ফেলা হয়েছে।');
+  }
+
+  async function handleMemberPhotoUpload(input) {
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageFile(file, 220, 0.75);
+      state.tempPhotoBase64 = dataUrl;
+      document.getElementById('memberPhotoPreview').innerHTML = `<img src="${dataUrl}" alt="Photo" />`;
+    } catch (e) {
+      alert('ছবি আপলোড ব্যর্থ হয়েছে।');
+    }
+  }
+
+  function setTheme(theme, save = true) {
+    state.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('themeSelect').value = theme;
+    if (save) localStorage.setItem('nexus_theme', theme);
+    renderDashboard();
+  }
+
+  function saveSettings() {
+    state.orgName = document.getElementById('cfgOrgName').value.trim() || APP_CONFIG.orgName;
+    state.orgSub = document.getElementById('cfgOrgSub').value.trim();
+    state.scriptUrl = document.getElementById('cfgScriptUrl').value.trim() || APP_CONFIG.scriptUrl;
+    state.currency = document.getElementById('cfgCurrency').value.trim() || '৳';
+    state.signLabel = document.getElementById('cfgSignLabel').value.trim() || 'কর্তৃপক্ষের স্বাক্ষর';
+
+    localStorage.setItem('nexus_org_name', state.orgName);
+    localStorage.setItem('nexus_org_sub', state.orgSub);
+    localStorage.setItem('nexus_script_url', state.scriptUrl);
+    localStorage.setItem('nexus_currency', state.currency);
+    localStorage.setItem('nexus_sign_label', state.signLabel);
+
+    applyOrgBranding();
+    renderAll();
+    syncData(true);
+  }
+
+  function exportBackup() {
+    const payload = {
+      settings: { orgName: state.orgName, orgSub: state.orgSub, orgLogo: state.orgLogo, currency: state.currency, scriptUrl: state.scriptUrl },
+      DB: state.DB
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+  }
+
+  function importBackup(input) {
+    const file = input.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (data.DB) {
+          state.DB = data.DB;
+          localStorage.setItem('nexus_db_cache', JSON.stringify(state.DB));
+        }
+        if (data.settings) {
+          Object.assign(state, data.settings);
+          localStorage.setItem('nexus_org_name', state.orgName);
+          localStorage.setItem('nexus_org_sub', state.orgSub);
+          if (state.orgLogo) localStorage.setItem('nexus_org_logo', state.orgLogo);
+        }
+        applyOrgBranding();
+        renderAll();
+        showToast('ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!');
+      } catch (err) {
+        alert('সঠিক ব্যাকআপ ফাইল নির্বাচন করুন।');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function setSync(status, text) {
+    const dot = document.getElementById('syncDot');
+    dot.className = 'dot ' + (status === 'ok' ? 'ok' : status === 'err' ? 'err' : '');
+    document.getElementById('syncText').textContent = text;
+  }
+
+  function toggleDrawer(open) {
+    document.getElementById('drawer').classList.toggle('open', open);
+    document.getElementById('drawerBackdrop').classList.toggle('open', open);
+  }
+
+  function switchView(view) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+    document.getElementById('view-' + view).classList.add('active');
+    toggleDrawer(false);
+  }
+
+  function setupAutoHideHeader() {
+    let lastY = 0;
+    const bar = document.getElementById('topbar');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > 120 && y > lastY) bar.classList.add('hidden');
+      else bar.classList.remove('hidden');
+      lastY = y;
+    }, { passive: true });
+  }
+
+  // Laser Cursor Trail
+  let laserOn = false;
+  function toggleLaser() {
+    laserOn = !laserOn;
+    document.getElementById('laserCanvas').classList.toggle('active', laserOn);
+    document.getElementById('laserBtn').style.outline = laserOn ? '2px solid var(--primary)' : 'none';
+  }
+  function setupLaserTrail() {
+    const canvas = document.getElementById('laserCanvas');
+    const ctx = canvas.getContext('2d');
+    const pts = [];
+    const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+    resize(); addEventListener('resize', resize);
+    addEventListener('pointermove', e => { if (laserOn) pts.push({ x: e.clientX, y: e.clientY, t: Date.now() }); });
+    (function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const now = Date.now();
+      while (pts.length && now - pts[0].t > 240) pts.shift();
+      if (pts.length > 1) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+        ctx.shadowBlur = 12; ctx.shadowColor = '#f43f5e'; ctx.stroke();
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // Google Sheet API
+  async function syncData(showMsg) {
+    if (!state.scriptUrl) {
+      setSync('err', 'URL নেই');
+      renderAll();
+      return;
+    }
+    setSync('', 'সিঙ্ক হচ্ছে...');
+    try {
+      const res = await fetch(state.scriptUrl);
+      const json = await res.json();
+      if (json.status === 'success') {
+        state.DB = Object.assign({ Students: [], Fee_Collection: [], Expenses: [], Routine: [], Notes: [], Todo_List: [] }, json.data);
+        localStorage.setItem('nexus_db_cache', JSON.stringify(state.DB));
+        setSync('ok', 'লাইভ সিঙ্কড');
+        renderAll();
+        if (showMsg) showToast('Google Sheet থেকে সব ডেটা আপডেট হয়েছে।');
+      } else {
+        setSync('err', 'ত্রুটি');
+      }
+    } catch (e) {
+      setSync('err', 'অফলাইন ক্যাশ');
+      renderAll();
+    }
+  }
+
+  async function apiPost(payload) {
+    if (!state.scriptUrl) {
+      alert('প্রথমে সেটিংস মডিউলে Google Apps Script Web App URL বসান।');
+      return false;
+    }
+    setSync('', 'সেভ হচ্ছে...');
+    try {
+      await fetch(state.scriptUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      await syncData(false);
+      showToast('সফলভাবে সংরক্ষিত হয়েছে!');
+      return true;
+    } catch (err) {
+      setSync('err', 'সেভ ত্রুটি');
+      alert('সার্ভারে ডেটা পাঠাতে সমস্যা হয়েছে। ইন্টারনেট বা Script পারমিশন চেক করুন।');
+      return false;
+    }
+  }
+
+  function genId(prefix) { return prefix + '-' + Date.now().toString().slice(-5); }
+
+  function renderAvatar(photo, name, small = false) {
+    const cls = small ? 'avatar avatar-sm' : 'avatar';
+    if (photo && photo.startsWith('data:image')) {
+      return `<div class="${cls}"><img src="${photo}" alt="${name}" /></div>`;
+    }
+    const letter = (name || '?').trim().charAt(0);
+    return `<div class="${cls}">${letter}</div>`;
+  }
+
+  // Global Search
+  function handleSearch(q) {
+    const box = document.getElementById('searchResults');
+    const term = q.trim().toLowerCase();
+    if (!term) { box.classList.remove('open'); return; }
+    const hits = [];
+    state.DB.Students.forEach(s => {
+      if (`${s.Student_ID} ${s.Name} ${s.Phone} ${s.Batch_Dept}`.toLowerCase().includes(term)) {
+        hits.push({
+          html: `${renderAvatar(s.Photo, s.Name, true)} <div><strong>${s.Name}</strong> (${s.Student_ID})<div style="font-size:0.8rem; color:var(--muted);">${s.Batch_Dept} · ${s.Phone}</div></div>`,
+          fn: () => openLedger(s.Student_ID)
+        });
+      }
+    });
+    state.DB.Fee_Collection.forEach(f => {
+      if (`${f.Receipt_ID} ${f.Name} ${f.Month}`.toLowerCase().includes(term)) {
+        hits.push({
+          html: `<div>🧾 রসিদ <strong>${f.Receipt_ID}</strong> — ${f.Name} (${f.Month})</div>`,
+          fn: () => openReceipt(f.Receipt_ID)
+        });
+      }
+    });
+    box.innerHTML = hits.length
+      ? hits.slice(0, 8).map((h, i) => `<div class="search-item" onclick="runHit(${i})">${h.html}</div>`).join('')
+      : '<div class="search-item">কোনো তথ্য পাওয়া যায়নি</div>';
+    window._hits = hits;
+    box.classList.add('open');
+  }
+  function runHit(i) { document.getElementById('searchResults').classList.remove('open'); window._hits[i]?.fn(); }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.search-box')) document.getElementById('searchResults')?.classList.remove('open');
+  });
+
+  // Rendering
+  function renderAll() {
+    populateMonthFilter();
+    renderDashboard();
+    renderFees();
+    renderPeople();
+    renderExpenses();
+    renderRoutine();
+    renderNotesAndTodos();
+  }
+
+  function populateMonthFilter() {
+    const sel = document.getElementById('monthFilter');
+    const cur = sel.value;
+    const months = [...new Set(state.DB.Fee_Collection.map(f => f.Month).filter(Boolean))];
+    sel.innerHTML = '<option value="ALL">সকল মাস</option>' + months.map(m => `<option value="${m}">${m}</option>`).join('');
+    if (months.includes(cur)) sel.value = cur;
+  }
+
+  function renderDashboard() {
+    const m = document.getElementById('monthFilter').value;
+    const fees = m === 'ALL' ? state.DB.Fee_Collection : state.DB.Fee_Collection.filter(f => f.Month === m);
+    const exps = state.DB.Expenses;
+    const cur = state.currency;
+
+    const paid = fees.reduce((s, r) => s + Number(r.Paid || 0), 0);
+    const due = fees.reduce((s, r) => s + Number(r.Due || 0), 0);
+    const exp = exps.reduce((s, r) => s + Number(r.Amount || 0), 0);
+
+    document.getElementById('kpiPaid').textContent = `${cur} ${paid.toLocaleString()}`;
+    document.getElementById('kpiDue').textContent = `${cur} ${due.toLocaleString()}`;
+    document.getElementById('kpiExp').textContent = `${cur} ${exp.toLocaleString()}`;
+    document.getElementById('kpiNet').textContent = `${cur} ${(paid - exp).toLocaleString()}`;
+
+    const dueRows = fees.filter(r => Number(r.Due) > 0);
+    document.getElementById('dashDueTable').innerHTML = dueRows.length
+      ? `<thead><tr><th>নাম</th><th>মাস</th><th>বকেয়া</th><th>অ্যাকশন</th></tr></thead><tbody>` +
+        dueRows.slice(0, 8).map(r => `<tr>
+          <td>${r.Name}</td><td>${r.Month}</td>
+          <td><span class="badge badge-due num">${cur} ${r.Due}</span></td>
+          <td><button class="btn-ok btn-sm" onclick="openFeePanel('${r.Student_ID}', '${r.Month}', ${r.Due})">পরিশোধ</button></td>
+        </tr>`).join('') + '</tbody>'
+      : '<tr><td style="padding:14px;">কোনো বকেয়া নেই 🎉</td></tr>';
+
+    const todayIdx = (new Date().getDay() + 1) % 7;
+    const todayName = APP_CONFIG.days[todayIdx] || APP_CONFIG.days[0];
+    const todayR = state.DB.Routine.filter(r => r.Day === todayName);
+    document.getElementById('dashRoutineList').innerHTML = todayR.length
+      ? todayR.map(r => `<div class="routine-card" style="margin-bottom:8px;"><strong>${r.Time_Slot}</strong> — ${r.Batch_Dept} (${r.Subject_Task}) · ${r.Teacher_Lead}</div>`).join('')
+      : `<div style="color:var(--muted);">আজ (${todayName}) কোনো রুটিন যুক্ত করা হয়নি।</div>`;
+
+    renderCharts(paid, due, exp);
+  }
+
+  function renderCharts(paid = 0, due = 0, exp = 0) {
+    const isDark = state.theme === 'dark';
+    const color = isDark ? '#e2e8f0' : '#0f172a';
+    barChart?.destroy();
+    doughnutChart?.destroy();
+
+    const bCtx = document.getElementById('barChart');
+    if (bCtx) {
+      barChart = new Chart(bCtx, {
+        type: 'bar',
+        data: {
+          labels: ['মোট আদায়', 'মোট বকেয়া', 'মোট খরচ'],
+          datasets: [{ data: [paid, due, exp], backgroundColor: ['#059669', '#dc2626', '#d97706'], borderRadius: 8 }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { color } }, y: { ticks: { color } } } }
+      });
+    }
+
+    const catMap = {};
+    state.DB.Expenses.forEach(e => { catMap[e.Category || 'অন্যান্য'] = (catMap[e.Category || 'অন্যান্য'] || 0) + Number(e.Amount || 0); });
+    const dCtx = document.getElementById('doughnutChart');
+    if (dCtx) {
+      doughnutChart = new Chart(dCtx, {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(catMap).length ? Object.keys(catMap) : ['খরচ নেই'],
+          datasets: [{ data: Object.keys(catMap).length ? Object.values(catMap) : [1], backgroundColor: ['#2563eb','#7c3aed','#db2777','#ea580c','#0d9488'] }]
+        },
+        options: { plugins: { legend: { labels: { color } } } }
+      });
+    }
+  }
+
+  function setFeeFilter(f) { state.feeFilter = f; renderFees(); }
+  function renderFees() {
+    const q = (document.getElementById('feeSearchInput')?.value || '').trim().toLowerCase();
+    const cur = state.currency;
+    let rows = state.DB.Fee_Collection;
+    if (state.feeFilter === 'DUE') rows = rows.filter(r => Number(r.Due) > 0);
+    if (state.feeFilter === 'PAID') rows = rows.filter(r => Number(r.Due) === 0);
+    if (q) rows = rows.filter(r => `${r.Receipt_ID} ${r.Name} ${r.Month} ${r.Batch_Dept}`.toLowerCase().includes(q));
+
+    document.getElementById('feeTable').innerHTML = rows.length
+      ? `<thead><tr><th>রসিদ</th><th>তারিখ</th><th>মাস</th><th>নাম</th><th>ব্যাচ</th><th>নির্ধারিত</th><th>জমা</th><th>বকেয়া</th><th class="no-print">অ্যাকশন</th></tr></thead><tbody>` +
+        rows.map(r => `<tr>
+          <td class="num">${r.Receipt_ID}</td><td>${r.Date}</td><td>${r.Month}</td><td>${r.Name}</td><td>${r.Batch_Dept}</td>
+          <td class="num">${cur} ${r.Payable}</td><td class="num">${cur} ${r.Paid}</td>
+          <td>${Number(r.Due) > 0 ? `<span class="badge badge-due num">${cur} ${r.Due}</span>` : `<span class="badge badge-paid">পরিশোধিত</span>`}</td>
+          <td class="no-print" style="display:flex; gap:6px;">
+            <button class="btn-ghost btn-sm" onclick="openReceipt('${r.Receipt_ID}')">রসিদ</button>
+            <button class="btn-danger btn-sm" onclick="delRow('Fee_Collection', ${r._row})">✕</button>
+          </td>
+        </tr>`).join('') + '</tbody>'
+      : '<tr><td style="padding:14px;">কোনো ফি রেকর্ড নেই</td></tr>';
+  }
+
+  function togglePeopleMode() {
+    state.peopleCardsMode = !state.peopleCardsMode;
+    renderPeople();
+  }
+
+  function renderPeople() {
+    const q = (document.getElementById('peopleSearchInput')?.value || '').trim().toLowerCase();
+    const cur = state.currency;
+    const list = q
+      ? state.DB.Students.filter(s => `${s.Student_ID} ${s.Name} ${s.Batch_Dept} ${s.Phone}`.toLowerCase().includes(q))
+      : state.DB.Students;
+
+    const cards = document.getElementById('peopleCards');
+    const tblCard = document.getElementById('peopleTableCard');
+
+    if (state.peopleCardsMode) {
+      tblCard.style.display = 'none';
+      cards.style.display = 'grid';
+      cards.innerHTML = list.length ? list.map(s => {
+        const dueSum = state.DB.Fee_Collection.filter(f => f.Student_ID === s.Student_ID).reduce((a, b) => a + Number(b.Due || 0), 0);
+        return `<div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:start; gap:10px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              ${renderAvatar(s.Photo, s.Name)}
+              <div>
+                <strong style="font-size:1.05rem;">${s.Name}</strong>
+                <div style="font-size:0.85rem; color:var(--muted);">${s.Student_ID} · ${s.Batch_Dept}</div>
+              </div>
+            </div>
+            <span class="badge ${dueSum > 0 ? 'badge-due' : 'badge-paid'} num">${dueSum > 0 ? 'বকেয়া ' + cur + dueSum : 'ক্লিয়ার'}</span>
+          </div>
+          <div style="margin-top:12px; font-size:0.92rem;">📞 ${s.Phone} · মাসিক: <span class="num">${cur} ${s.Monthly_Fee}</span></div>
+          <div style="margin-top:12px; display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-3d btn-sm" onclick="openFeePanel('${s.Student_ID}')">ফি নিন</button>
+            <button class="btn-ghost btn-sm" onclick="openLedger('${s.Student_ID}')">লেজার</button>
+            <button class="btn-ghost btn-sm" onclick="openEditPerson('${s.Student_ID}')">✏️ এডিট</button>
+            <button class="btn-danger btn-sm" onclick="delRow('Students', ${s._row})">মুছুন</button>
+          </div>
+        </div>`;
+      }).join('') : '<div class="card">কোনো শিক্ষার্থী বা স্টাফ পাওয়া যায়নি।</div>';
+    } else {
+      cards.style.display = 'none';
+      tblCard.style.display = 'block';
+      document.getElementById('peopleTable').innerHTML = `<thead><tr><th>ছবি</th><th>ID</th><th>নাম</th><th>ব্যাচ/পদবি</th><th>ফোন</th><th>মাসিক ফি</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody>` +
+        list.map(s => `<tr>
+          <td>${renderAvatar(s.Photo, s.Name, true)}</td>
+          <td>${s.Student_ID}</td><td>${s.Name}</td><td>${s.Batch_Dept}</td><td>${s.Phone}</td>
+          <td class="num">${cur} ${s.Monthly_Fee}</td><td>${s.Status}</td>
+          <td><button class="btn-ghost btn-sm" onclick="openEditPerson('${s.Student_ID}')">এডিট</button></td>
+        </tr>`).join('') + '</tbody>';
+    }
+  }
+
+  function renderExpenses() {
+    const rows = state.DB.Expenses;
+    const cur = state.currency;
+    document.getElementById('expenseTable').innerHTML = rows.length
+      ? `<thead><tr><th>ID</th><th>তারিখ</th><th>খাত</th><th>বিবরণ</th><th>পরিমাণ</th><th>পরিশোধকারী</th><th class="no-print">অ্যাকশন</th></tr></thead><tbody>` +
+        rows.map(r => `<tr>
+          <td>${r.Exp_ID}</td><td>${r.Date}</td><td>${r.Category}</td><td>${r.Description}</td>
+          <td class="num" style="color:var(--warn); font-weight:700;">${cur} ${r.Amount}</td><td>${r.Paid_By || '-'}</td>
+          <td class="no-print"><button class="btn-danger btn-sm" onclick="delRow('Expenses', ${r._row})">✕</button></td>
+        </tr>`).join('') + '</tbody>'
+      : '<tr><td style="padding:14px;">কোনো খরচ নেই</td></tr>';
+  }
+
+  function buildDayTabs() {
+    document.getElementById('dayTabs').innerHTML = APP_CONFIG.days.map(d =>
+      `<button class="btn-ghost ${d === state.routineDay ? 'btn-3d' : ''}" onclick="selectDay('${d}')">${d}</button>`
+    ).join('');
+  }
+  function selectDay(d) { state.routineDay = d; buildDayTabs(); renderRoutine(); }
+  function renderRoutine() {
+    const rows = state.DB.Routine.filter(r => r.Day === state.routineDay);
+    document.getElementById('routineGrid').innerHTML = rows.length
+      ? rows.map(r => `<div class="routine-card">
+          <div style="font-weight:700; color:var(--primary);">${r.Time_Slot}</div>
+          <div style="font-size:1.05rem; font-weight:700; margin:4px 0;">${r.Batch_Dept} — ${r.Subject_Task}</div>
+          <div style="font-size:0.88rem; color:var(--muted);">👨‍🏫 ${r.Teacher_Lead} · 🚪 ${r.Room || 'N/A'}</div>
+          <button class="btn-danger btn-sm" style="margin-top:10px;" onclick="delRow('Routine', ${r._row})">মুছুন</button>
+        </div>`).join('')
+      : `<div class="card">${state.routineDay}-এর কোনো রুটিন নেই।</div>`;
+  }
+
+  function renderNotesAndTodos() {
+    const notes = state.DB.Notes;
+    document.getElementById('notesGrid').innerHTML = notes.length
+      ? notes.map(n => `<div class="note-card ${n.Priority === 'Urgent' ? 'urgent' : ''}">
+          <div style="display:flex; justify-content:space-between;"><span class="badge badge-warn">${n.Category}</span><small>${n.Date}</small></div>
+          <h4 style="margin:8px 0 4px;">${n.Title}</h4>
+          <p style="margin:0; font-size:0.9rem; color:var(--muted);">${n.Content}</p>
+          <button class="btn-danger btn-sm" style="margin-top:10px;" onclick="delRow('Notes', ${n._row})">মুছুন</button>
+        </div>`).join('')
+      : '<div>কোনো নোট নেই।</div>';
+
+    const todos = state.DB.Todo_List;
+    document.getElementById('todoList').innerHTML = todos.length
+      ? todos.map(t => `<div class="todo-item ${t.Status === 'Done' ? 'done' : ''}">
+          <input type="checkbox" ${t.Status === 'Done' ? 'checked' : ''} onchange="toggleTodo(${t._row}, this.checked)" />
+          <div style="flex:1;"><span><strong>${t.Task}</strong></span><div style="font-size:0.82rem; color:var(--muted);">${t.Assigned_To || ''} · ডেডলাইন: ${t.Deadline || '-'}</div></div>
+          <button class="btn-danger btn-sm" onclick="delRow('Todo_List', ${t._row})">✕</button>
+        </div>`).join('')
+      : '<div>কোনো টাস্ক নেই।</div>';
+  }
+
+  async function toggleTodo(rowNumber, done) {
+    await apiPost({ action: 'update', tab: 'Todo_List', rowNumber, record: { Status: done ? 'Done' : 'Pending' } });
+  }
+
+  async function delRow(tab, rowNumber) {
+    if (!confirm('আপনি কি নিশ্চিতভাবে এটি মুছে ফেলতে চান?')) return;
+    await apiPost({ action: 'delete', tab, rowNumber });
+  }
+
+  // Slide-over Panels
+  function openPanel(type) {
+    const body = document.getElementById('panelBody');
+    const title = document.getElementById('panelTitle');
+    const today = new Date().toISOString().slice(0, 10);
+    state.tempPhotoBase64 = '';
+
+    if (type === 'person') {
+      title.textContent = 'নতুন শিক্ষার্থী / স্টাফ যুক্ত করুন';
+      body.innerHTML = `<form onsubmit="submitPerson(event)">
+        <div class="field">
+          <label>সদস্যের ছবি (ঐচ্ছিক)</label>
+          <div class="photo-upload-box">
+            <div class="photo-preview" id="memberPhotoPreview">👤</div>
+            <div>
+              <input type="file" accept="image/*" onchange="handleMemberPhotoUpload(this)" />
+              <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">ছবি দিলে আইডি কার্ড ও প্রোফাইলে দেখাবে</div>
+            </div>
+          </div>
+        </div>
+        <div class="field"><label>পূর্ণ নাম</label><input name="Name" required /></div>
+        <div class="field"><label>ব্যাচ / পদবি</label><input name="Batch_Dept" required /></div>
+        <div class="field"><label>মোবাইল নম্বর</label><input name="Phone" required /></div>
+        <div class="field"><label>মাসিক ফি / বেতন</label><input name="Monthly_Fee" type="number" required /></div>
+        <div class="field"><label>যোগদানের তারিখ</label><input name="Join_Date" type="date" value="${today}" required /></div>
+        <div class="field"><label>স্ট্যাটাস</label><select name="Status"><option>Active</option><option>Inactive</option></select></div>
+        <button class="btn-3d" style="width:100%;">সেভ করুন</button>
+      </form>`;
+    } else if (type === 'expense') {
+      title.textContent = 'নতুন খরচ এন্ট্রি';
+      body.innerHTML = `<form onsubmit="submitSimple(event,'Expenses','EXP')">
+        <div class="field"><label>তারিখ</label><input name="Date" type="date" value="${today}" required /></div>
+        <div class="field"><label>খাত</label><select name="Category">${APP_CONFIG.expenseCategories.map(c=>`<option>${c}</option>`).join('')}</select></div>
+        <div class="field"><label>বিবরণ</label><input name="Description" required /></div>
+        <div class="field"><label>পরিমাণ (${state.currency})</label><input name="Amount" type="number" required /></div>
+        <div class="field"><label>পরিশোধকারী</label><input name="Paid_By" /></div>
+        <div class="field"><label>নোট</label><input name="Note" /></div>
+        <button class="btn-3d" style="width:100%;">খরচ সেভ করুন</button>
+      </form>`;
+    } else if (type === 'routine') {
+      title.textContent = 'রুটিন যোগ করুন';
+      body.innerHTML = `<form onsubmit="submitSimple(event,'Routine','RTN')">
+        <div class="field"><label>দিন</label><select name="Day">${APP_CONFIG.days.map(d=>`<option>${d}</option>`).join('')}</select></div>
+        <div class="field"><label>সময়</label><input name="Time_Slot" placeholder="10:00 AM - 11:30 AM" required /></div>
+        <div class="field"><label>ব্যাচ / বিভাগ</label><input name="Batch_Dept" required /></div>
+        <div class="field"><label>বিষয় / কাজ</label><input name="Subject_Task" required /></div>
+        <div class="field"><label>শিক্ষক / দায়িত্বপ্রাপ্ত</label><input name="Teacher_Lead" required /></div>
+        <div class="field"><label>রুম</label><input name="Room" /></div>
+        <button class="btn-3d" style="width:100%;">রুটিন সেভ করুন</button>
+      </form>`;
+    } else if (type === 'note') {
+      title.textContent = 'নতুন নোট';
+      body.innerHTML = `<form onsubmit="submitSimple(event,'Notes','NOT')">
+        <div class="field"><label>তারিখ</label><input name="Date" type="date" value="${today}" required /></div>
+        <div class="field"><label>শিরোনাম</label><input name="Title" required /></div>
+        <div class="field"><label>ক্যাটাগরি</label><select name="Category"><option>সাধারণ</option><option>মিটিং</option><option>পরীক্ষা</option><option>হিসাব</option></select></div>
+        <div class="field"><label>অগ্রাধিকার</label><select name="Priority"><option>Normal</option><option>Urgent</option></select></div>
+        <div class="field"><label>বিস্তারিত</label><textarea name="Content" rows="4" required></textarea></div>
+        <button class="btn-3d" style="width:100%;">নোট সেভ করুন</button>
+      </form>`;
+    } else if (type === 'todo') {
+      title.textContent = 'নতুন টাস্ক';
+      body.innerHTML = `<form onsubmit="submitSimple(event,'Todo_List','TSK')">
+        <div class="field"><label>তারিখ</label><input name="Created_Date" type="date" value="${today}" required /></div>
+        <div class="field"><label>কাজ</label><input name="Task" required /></div>
+        <div class="field"><label>দায়িত্বপ্রাপ্ত</label><input name="Assigned_To" /></div>
+        <div class="field"><label>ডেডলাইন</label><input name="Deadline" type="date" /></div>
+        <input type="hidden" name="Status" value="Pending" />
+        <button class="btn-3d" style="width:100%;">টাস্ক যোগ করুন</button>
+      </form>`;
+    }
+    document.getElementById('panel').classList.add('open');
+    document.getElementById('panelBackdrop').classList.add('open');
+  }
+
+  function openEditPerson(studentId) {
+    const s = state.DB.Students.find(x => x.Student_ID === studentId);
+    if (!s) return;
+    state.tempPhotoBase64 = s.Photo || '';
+    document.getElementById('panelTitle').textContent = `তথ্য এডিট: ${s.Name}`;
+    document.getElementById('panelBody').innerHTML = `<form onsubmit="submitEditPerson(event, ${s._row})">
+      <div class="field">
+        <label>ছবি পরিবর্তন করুন</label>
+        <div class="photo-upload-box">
+          <div class="photo-preview" id="memberPhotoPreview">${s.Photo ? `<img src="${s.Photo}" />` : '👤'}</div>
+          <div>
+            <input type="file" accept="image/*" onchange="handleMemberPhotoUpload(this)" />
+          </div>
+        </div>
+      </div>
+      <div class="field"><label>পূর্ণ নাম</label><input name="Name" value="${s.Name || ''}" required /></div>
+      <div class="field"><label>ব্যাচ / পদবি</label><input name="Batch_Dept" value="${s.Batch_Dept || ''}" required /></div>
+      <div class="field"><label>মোবাইল নম্বর</label><input name="Phone" value="${s.Phone || ''}" required /></div>
+      <div class="field"><label>মাসিক ফি / বেতন</label><input name="Monthly_Fee" type="number" value="${s.Monthly_Fee || 0}" required /></div>
+      <div class="field"><label>স্ট্যাটাস</label>
+        <select name="Status">
+          <option ${s.Status==='Active'?'selected':''}>Active</option>
+          <option ${s.Status==='Inactive'?'selected':''}>Inactive</option>
+        </select>
+      </div>
+      <button class="btn-3d" style="width:100%;">আপডেট সেভ করুন</button>
+    </form>`;
+    document.getElementById('panel').classList.add('open');
+    document.getElementById('panelBackdrop').classList.add('open');
+  }
+
+  function openFeePanel(studentId = '', month = '', presetPayable = '') {
+    const today = new Date().toISOString().slice(0, 10);
+    const body = document.getElementById('panelBody');
+    document.getElementById('panelTitle').textContent = 'বেতন / ফি কালেকশন';
+    body.innerHTML = `<form onsubmit="submitFee(event)">
+      <div class="field"><label>তারিখ</label><input name="Date" type="date" value="${today}" required /></div>
+      <div class="field"><label>মাস</label><input name="Month" value="${month}" placeholder="Dec-2026" required /></div>
+      <div class="field"><label>শিক্ষার্থী / স্টাফ</label>
+        <select name="Student_ID" id="pStudent" onchange="onPickStudent(this.value)" required>
+          <option value="">-- নির্বাচন করুন --</option>
+          ${state.DB.Students.map(s => `<option value="${s.Student_ID}" ${s.Student_ID===studentId?'selected':''}>${s.Student_ID} - ${s.Name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field"><label>নাম</label><input name="Name" id="pName" readonly /></div>
+      <div class="field"><label>ব্যাচ / বিভাগ</label><input name="Batch_Dept" id="pBatch" readonly /></div>
+      <div class="field"><label>নির্ধারিত ফি (${state.currency})</label><input name="Payable" id="pPayable" type="number" value="${presetPayable}" oninput="calcPanelDue()" required /></div>
+      <div class="field"><label>জমা দিল (${state.currency})</label><input name="Paid" id="pPaid" type="number" oninput="calcPanelDue()" required /></div>
+      <div class="field"><label>বকেয়া (অটো)</label><input name="Due" id="pDue" type="number" readonly /></div>
+      <div class="field"><label>মাধ্যম</label><select name="Method">${APP_CONFIG.paymentMethods.map(m=>`<option>${m}</option>`).join('')}</select></div>
+      <div class="field"><label>মন্তব্য</label><input name="Note" /></div>
+      <button class="btn-3d" style="width:100%;">সেভ ও রসিদ তৈরি করুন</button>
+    </form>`;
+    if (studentId) onPickStudent(studentId, presetPayable);
+    document.getElementById('panel').classList.add('open');
+    document.getElementById('panelBackdrop').classList.add('open');
+  }
+
+  function onPickStudent(id, presetPayable) {
+    const s = state.DB.Students.find(x => x.Student_ID === id);
+    if (!s) return;
+    document.getElementById('pName').value = s.Name || '';
+    document.getElementById('pBatch').value = s.Batch_Dept || '';
+    document.getElementById('pPayable').value = presetPayable || s.Monthly_Fee || 0;
+    calcPanelDue();
+  }
+  function calcPanelDue() {
+    const p = Number(document.getElementById('pPayable').value || 0);
+    const paid = Number(document.getElementById('pPaid').value || 0);
+    document.getElementById('pDue').value = Math.max(0, p - paid);
+  }
+
+  async function submitPerson(e) {
+    e.preventDefault();
+    const rec = Object.fromEntries(new FormData(e.target).entries());
+    rec.Student_ID = genId('STD');
+    rec.Photo = state.tempPhotoBase64 || '';
+    if (await apiPost({ action: 'add', tab: 'Students', record: rec })) closePanel();
+  }
+
+  async function submitEditPerson(e, rowNumber) {
+    e.preventDefault();
+    const rec = Object.fromEntries(new FormData(e.target).entries());
+    rec.Photo = state.tempPhotoBase64 || '';
+    if (await apiPost({ action: 'update', tab: 'Students', rowNumber, record: rec })) closePanel();
+  }
+
+  async function submitSimple(e, tab, prefix) {
+    e.preventDefault();
+    const rec = Object.fromEntries(new FormData(e.target).entries());
+    const idCol = { Expenses: 'Exp_ID', Routine: 'Routine_ID', Notes: 'Note_ID', Todo_List: 'Task_ID' }[tab];
+    rec[idCol] = genId(prefix);
+    if (await apiPost({ action: 'add', tab, record: rec })) closePanel();
+  }
+
+  async function submitFee(e) {
+    e.preventDefault();
+    const rec = Object.fromEntries(new FormData(e.target).entries());
+    rec.Receipt_ID = genId('RCP');
+    if (await apiPost({ action: 'add', tab: 'Fee_Collection', record: rec })) {
+      closePanel();
+      openReceipt(rec.Receipt_ID);
+    }
+  }
+
+  function openLedger(studentId) {
+    const s = state.DB.Students.find(x => x.Student_ID === studentId);
+    const rows = state.DB.Fee_Collection.filter(f => f.Student_ID === studentId);
+    const cur = state.currency;
+    document.getElementById('panelTitle').textContent = `লেজার: ${s?.Name || studentId}`;
+    document.getElementById('panelBody').innerHTML = `
+      <div class="card" style="display:flex; align-items:center; gap:14px;">
+        ${renderAvatar(s?.Photo, s?.Name)}
+        <div>
+          <div><strong>ID:</strong> ${studentId}</div>
+          <div><strong>ব্যাচ/পদবি:</strong> ${s?.Batch_Dept || '-'}</div>
+          <div><strong>ফোন:</strong> ${s?.Phone || '-'}</div>
+        </div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>মাস</th><th>নির্ধারিত</th><th>জমা</th><th>বকেয়া</th></tr></thead><tbody>
+        ${rows.map(r => `<tr><td>${r.Month}</td><td class="num">${cur}${r.Payable}</td><td class="num">${cur}${r.Paid}</td><td class="num">${cur}${r.Due}</td></tr>`).join('') || '<tr><td colspan="4">কোনো রেকর্ড নেই</td></tr>'}
+      </tbody></table></div>`;
+    document.getElementById('panel').classList.add('open');
+    document.getElementById('panelBackdrop').classList.add('open');
+  }
+
+  function openReceipt(receiptId) {
+    const f = state.DB.Fee_Collection.find(x => x.Receipt_ID === receiptId);
+    if (!f) return;
+    const cur = state.currency;
+    const logoImg = state.orgLogo ? `<img src="${state.orgLogo}" style="width:44px; height:44px; border-radius:10px; object-fit:cover;" />` : '';
+    const copyHtml = (copyTitle) => `<div class="receipt-copy">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          ${logoImg}
+          <div>
+            <strong style="font-size:1.25rem;">${state.orgName}</strong>
+            <div style="font-size:0.84rem;">${state.orgSub}</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <span class="badge badge-paid">${copyTitle}</span>
+          <div style="font-size:0.85rem; margin-top:4px;">রসিদ: <strong class="num">${f.Receipt_ID}</strong></div>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px; font-size:0.95rem;">
+        <div>নাম: <strong>${f.Name}</strong> (${f.Student_ID})</div>
+        <div>তারিখ: <strong class="num">${f.Date}</strong></div>
+        <div>ব্যাচ/বিভাগ: <strong>${f.Batch_Dept}</strong></div>
+        <div>মাস: <strong>${f.Month}</strong></div>
+        <div>নির্ধারিত: <strong class="num">${cur} ${f.Payable}</strong></div>
+        <div>জমা: <strong class="num">${cur} ${f.Paid}</strong></div>
+        <div>বকেয়া: <strong class="num">${cur} ${f.Due}</strong></div>
+        <div>মাধ্যম: <strong>${f.Method}</strong></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-top:18px; font-size:0.85rem; color:#475569;">
+        <span>মন্তব্য: ${f.Note || 'ধন্যবাদ'}</span>
+        <span style="border-top:1px solid #64748b; padding-top:2px;">${state.signLabel}</span>
+      </div>
+    </div>`;
+    document.getElementById('receiptContent').innerHTML = copyHtml('অফিস কপি') + copyHtml('শিক্ষার্থী / গ্রাহক কপি');
+    document.getElementById('receiptModal').classList.add('open');
+  }
+  function closeReceipt() { document.getElementById('receiptModal').classList.remove('open'); }
+  function printReceipt() {
+    document.body.classList.add('printing-receipt');
+    window.print();
+    document.body.classList.remove('printing-receipt');
+  }
+  function closePanel() {
+    document.getElementById('panel').classList.remove('open');
+    document.getElementById('panelBackdrop').classList.remove('open');
+  }
+
+  init();
+</script>
+</body>
+</html>
